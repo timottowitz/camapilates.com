@@ -150,13 +150,17 @@ export const CertificacionPilatesCity: React.FC = () => {
         },
         {
           question: `¿Qué otras academias de Pilates certifican en ${shortCityName}?`,
-          answer: `En ${shortCityName} contamos con ${partners.length} academias aliadas indexadas en nuestro directorio, incluyendo ${partners.map(p => p.partnerName).join(', ')}.`,
+          answer: partners.length > 0
+            ? `En ${shortCityName} contamos con ${partners.length} academias aliadas indexadas en nuestro directorio, incluyendo ${partners.map(p => p.partnerName).join(', ')}.`
+            : `Actualmente no tenemos otras academias registradas en ${shortCityName} además de nuestra convocatoria.`,
         },
       ]
     : [
         {
           question: `¿Qué escuelas y academias de Pilates certifican en ${shortCityName}?`,
-          answer: `En ${shortCityName} están activas las academias: ${partners.map(p => `${p.partnerName} (${p.leadPerson})`).join(', ')}. Cada una ofrece programas desde 30h hasta más de 550h en Reformer y Mat.`,
+          answer: partners.length > 0
+            ? `En ${shortCityName} están activas las academias: ${partners.map(p => `${p.partnerName} (${p.leadPerson})`).join(', ')}. Cada una ofrece programas desde 30h hasta más de 550h en Reformer y Mat.`
+            : `Actualmente no hay academias registradas en ${shortCityName}. Puedes consultar otras sedes activas en el directorio nacional de certificaciones.`,
         },
         {
           question: `¿Qué validez tienen los certificados en ${shortCityName}?`,
@@ -291,14 +295,23 @@ export const CertificacionPilatesCity: React.FC = () => {
                 </>
               ) : (
                 <>
-                  <a
-                    href="#academias"
-                    data-rybbit-event="click_hero_ver_escuelas"
-                    data-rybbit-prop-city={shortCityName}
-                    className="inline-flex items-center px-8 py-4 bg-[#2A2624] text-[#EAE8E4] rounded-full text-xs uppercase tracking-[0.2em] hover:bg-[#3E2723] transition-colors shadow-md"
-                  >
-                    Ver Escuelas en {shortCityName} ({partners.length})
-                  </a>
+                  {partners.length > 0 ? (
+                    <a
+                      href="#academias"
+                      data-rybbit-event="click_hero_ver_escuelas"
+                      data-rybbit-prop-city={shortCityName}
+                      className="inline-flex items-center px-8 py-4 bg-[#2A2624] text-[#EAE8E4] rounded-full text-xs uppercase tracking-[0.2em] hover:bg-[#3E2723] transition-colors shadow-md"
+                    >
+                      Ver Escuelas en {shortCityName} ({partners.length})
+                    </a>
+                  ) : (
+                    <Link
+                      to="/certificacion-pilates"
+                      className="inline-flex items-center px-8 py-4 bg-[#2A2624] text-[#EAE8E4] rounded-full text-xs uppercase tracking-[0.2em] hover:bg-[#3E2723] transition-colors shadow-md"
+                    >
+                      Explorar otras ciudades
+                    </Link>
+                  )}
                   <a
                     href={wa}
                     target="_blank"
@@ -487,15 +500,34 @@ export const CertificacionPilatesCity: React.FC = () => {
             Escuelas y Academias de Certificación en {shortCityName}
           </h2>
           <p className="text-base text-[#5D5550] font-light leading-relaxed">
-            Hemos investigado y verificado a los formadores, master trainers y centros con aval oficial en {shortCityName}. Consulta su linaje, programas (Reformer, Mat, Implementos), dirección y contacta directamente a la dirección académica:
+            {partners.length > 0
+              ? `Hemos investigado y verificado a los formadores, master trainers y centros con aval oficial en ${shortCityName}. Consulta su linaje, programas (Reformer, Mat, Implementos), dirección y contacta directamente a la dirección académica:`
+              : `Actualmente no hay academias publicadas en ${shortCityName}.`}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
-          {partners.map((partner) => (
-            <CertificationPartnerCard key={partner.id} partner={partner} />
-          ))}
-        </div>
+        {partners.length > 0 ? (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+            {partners.map((partner) => (
+              <CertificationPartnerCard key={partner.id} partner={partner} />
+            ))}
+          </div>
+        ) : (
+          <div className="rounded-2xl border border-[#2A2624]/15 bg-white p-8 md:p-10 mb-16 max-w-2xl">
+            <p className="text-base text-[#2A2624] font-medium mb-2">
+              Sin fichas activas en {shortCityName}
+            </p>
+            <p className="text-sm text-[#5D5550] font-light leading-relaxed mb-6">
+              El directorio de esta sede está en actualización. Puedes consultar las escuelas activas en otras ciudades de México.
+            </p>
+            <Link
+              to="/certificacion-pilates"
+              className="inline-flex items-center px-6 py-3 bg-[#2A2624] text-[#EAE8E4] rounded-full text-xs uppercase tracking-[0.2em] hover:bg-[#3E2723] transition-colors"
+            >
+              Ver directorio nacional
+            </Link>
+          </div>
+        )}
       </section>
 
       {/* Requirements & Investment Guide */}
