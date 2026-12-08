@@ -51,6 +51,11 @@ const Blog: React.FC = () => {
         const staticP = getContentPost(p.slug);
         return {
           ...p,
+          title: staticP?.title || p.title,
+          excerpt: staticP?.excerpt || p.excerpt,
+          category: staticP?.category || p.category,
+          featured: staticP?.featured ?? p.featured,
+          tags: staticP?.tags?.length ? staticP.tags : (p as any).tags,
           date: staticP?.date || (p as any).publishDate || (p as any).date,
           readTime: staticP?.readTime || (p as any).readTime || '5 min de lectura',
           heroImage: staticP?.heroImage || (p as any).heroImage,
@@ -68,9 +73,13 @@ const Blog: React.FC = () => {
           category: sp.category,
           author: sp.author,
           featured: sp.featured,
+          tags: sp.tags,
           heroImage: sp.heroImage,
         }));
-      setPosts([...merged, ...staticOnly] as BlogPostMeta[]);
+      const combined = ([...merged, ...staticOnly] as BlogPostMeta[]).sort(
+        (a, b) => (Date.parse(b.date || '') || 0) - (Date.parse(a.date || '') || 0)
+      );
+      setPosts(combined);
       setLoading(false);
     }
   }, [postsData]);

@@ -34,21 +34,31 @@ const BlogCategory: React.FC = () => {
 
   useEffect(() => {
     if (blogs) {
-      const filtered = blogs
-        .filter(p => slugify(p.category) === normalized)
+      const merged = blogs
         .map(p => {
           const staticP = getContentPost(p.slug);
           return {
             ...p,
+            title: staticP?.title || p.title,
+            excerpt: staticP?.excerpt || p.excerpt,
+            category: staticP?.category || p.category,
+            featured: staticP?.featured ?? p.featured,
             date: staticP?.date || (p as any).publishDate || (p as any).date,
             readTime: staticP?.readTime || (p as any).readTime || '5 min de lectura',
             heroImage: staticP?.heroImage || (p as any).heroImage,
           };
-        });
-      setPosts(filtered as any);
+        })
+        .filter(p => slugify(p.category) === normalized);
+      const convexSlugs = new Set(merged.map(p => p.slug));
+      const staticOnly = (category ? getPostsByCategory(category) : [])
+        .filter(sp => !convexSlugs.has(sp.slug));
+      const combined = [...merged, ...staticOnly].sort(
+        (a, b) => (Date.parse(b.date || '') || 0) - (Date.parse(a.date || '') || 0)
+      );
+      setPosts(combined as any);
       setLoading(false);
     }
-  }, [blogs, normalized]);
+  }, [blogs, category, normalized]);
 
   // Normalize URL to ASCII slug to avoid diacritics in path
   useEffect(() => {

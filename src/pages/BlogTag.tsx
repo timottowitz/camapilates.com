@@ -35,17 +35,29 @@ const BlogTag: React.FC = () => {
 
   useEffect(() => {
     if (blogs) {
-      const filtered = (tag ? blogs.filter(p => p.tags.some(t => slugify(t) === normalized)) : blogs)
+      const merged = blogs
         .map(p => {
           const staticP = getContentPost(p.slug);
           return {
             ...p,
+            title: staticP?.title || p.title,
+            excerpt: staticP?.excerpt || p.excerpt,
+            category: staticP?.category || p.category,
+            featured: staticP?.featured ?? p.featured,
+            tags: staticP?.tags?.length ? staticP.tags : p.tags,
             date: staticP?.date || (p as any).publishDate || (p as any).date,
             readTime: staticP?.readTime || (p as any).readTime || '5 min de lectura',
             heroImage: staticP?.heroImage || (p as any).heroImage,
           };
-        });
-      setPosts(filtered as any);
+        })
+        .filter(p => !tag || (p.tags || []).some(t => slugify(t) === normalized));
+      const convexSlugs = new Set(merged.map(p => p.slug));
+      const staticOnly = (tag ? getPostsByTag(tag) : [])
+        .filter(sp => !convexSlugs.has(sp.slug));
+      const combined = [...merged, ...staticOnly].sort(
+        (a, b) => (Date.parse(b.date || '') || 0) - (Date.parse(a.date || '') || 0)
+      );
+      setPosts(combined as any);
       setLoading(false);
     }
   }, [blogs, normalized, tag]);

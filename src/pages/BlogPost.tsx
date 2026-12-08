@@ -77,10 +77,14 @@ const BlogPost = () => {
       setContent(finalContent);
       setPostMeta({
         ...meta,
+        title: staticPost?.title || meta.title,
+        excerpt: staticPost?.excerpt || meta.excerpt,
+        category: staticPost?.category || meta.category,
+        tags: staticPost?.tags?.length ? staticPost.tags : meta.tags,
         heroImage: finalHero,
         date: staticPost?.date || publishDate,
         readTime,
-        updatedDate: new Date(updatedAt).toISOString(),
+        updatedDate: staticPost?.updatedDate || new Date(updatedAt).toISOString(),
       });
       setLoading(false);
     } else {
