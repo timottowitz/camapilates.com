@@ -162,7 +162,6 @@ function OrderFlow({ product }: { product: Product }) {
 
   const finish = (orderResult: OrderResult, via: 'stored' | 'whatsapp') => {
     orderStepCompleted('contacto', product, pricing.quantity, pricing.subtotal, {
-      channel: draft.contact.channel,
       invoice: draft.invoiceRequired,
     });
     orderSubmitted(product, pricing.quantity, pricing.subtotal, state, via);
@@ -188,7 +187,8 @@ function OrderFlow({ product }: { product: Product }) {
           productSlug: product.slug,
           quantity: draft.quantity,
           upholstery: hasUpholsteryChoice(product) ? draft.upholstery : undefined,
-          contact: draft.contact,
+          // The form only asks for WhatsApp now; a draft saved before may still say otherwise.
+          contact: { ...draft.contact, channel: 'WhatsApp' },
           delivery: draft.delivery,
           invoiceRequired: draft.invoiceRequired,
           sourcePath: window.location.pathname,

@@ -137,7 +137,7 @@ export function validateDelivery(delivery: OrderDelivery): FieldErrors<OrderDeli
 
 export function validateContact(contact: OrderContact): FieldErrors<OrderContact> {
   const errors: FieldErrors<OrderContact> = {};
-  if (contact.name.trim().length < 3) errors.name = 'Escribe tu nombre completo.';
+  if (contact.name.trim().length < 3) errors.name = 'Escribe tu nombre.';
   if (normalizePhone(contact.phone).length !== 10) errors.phone = 'Escribe los 10 dígitos de tu número.';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact.email.trim())) errors.email = 'Revisa tu correo electrónico.';
   return errors;

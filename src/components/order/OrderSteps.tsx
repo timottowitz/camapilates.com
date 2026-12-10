@@ -6,7 +6,6 @@ import { isReformerBed } from '@/lib/shop/bundles';
 import { QuantityPicker } from '@/components/shop/QuantityPicker';
 import {
   ACCESS_TYPES,
-  CONTACT_CHANNELS,
   MAX_ACCESSORY_QUANTITY,
   PLACE_TYPES,
   QUOTE_RESPONSE_TIME,
@@ -287,17 +286,17 @@ export function StepContact({
       }}
     >
       <StepHeading
-        title="¿A quién le enviamos la cotización?"
+        title="¿A qué WhatsApp te enviamos la cotización?"
         lead={<>Último paso. Te contactamos solo por este pedido; entrega en {shopPolicy.deliveryWindow} una vez confirmado.</>}
       />
 
       <div className="space-y-5">
         <TextField
-          label="Nombre completo"
+          label="Tu nombre"
           // Not name="name": a field with that name replaces form.name, and the analytics
           // script's form tracking then chokes on it.
-          name="full-name"
-          autoComplete="name"
+          name="given-name"
+          autoComplete="given-name"
           value={contact.name}
           onChange={(event) => set('name', event.target.value)}
           error={errors.name}
@@ -326,14 +325,6 @@ export function StepContact({
             error={errors.email}
           />
         </div>
-
-        <ChoiceGroup
-          legend="¿Por dónde prefieres recibirla?"
-          name="channel"
-          value={contact.channel}
-          onChange={(value) => set('channel', value)}
-          options={CONTACT_CHANNELS.map((value) => ({ value, label: value }))}
-        />
 
         <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-[#2A2624]/12 bg-white/60 p-4">
           <input
