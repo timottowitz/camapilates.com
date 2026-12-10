@@ -6,7 +6,12 @@ test('order flow: product, delivery and contact steps', async ({ page }) => {
   await page.goto('/pedido/reformer-clasico-maple-pl001?cantidad=4');
 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tu pedido');
-  await expect(page.getByRole('radio', { name: /Pack 4/ })).toBeChecked();
+  // The quantity from the product page carries over, and the counter moves it one at a time.
+  const quantity = page.getByRole('textbox', { name: 'Cantidad' });
+  await expect(quantity).toHaveValue('4');
+  await expect(page.getByRole('button', { name: /^4/ })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Agregar una unidad' }).click();
+  await expect(quantity).toHaveValue('5');
   await page.getByRole('button', { name: /Continuar con la entrega/ }).click();
 
   // Continuing with an empty address lists what is missing and stays on the step.
