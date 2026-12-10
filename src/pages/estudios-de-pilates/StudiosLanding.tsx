@@ -11,6 +11,7 @@ import { citySlug } from '@/utils/slug';
 import LuxuryLayout from '@/components/layout/LuxuryLayout';
 import { generateStudiosLandingSchema } from '@/lib/seo';
 import BackLink from '@/components/ui/back-link';
+import { ReformerSalesBlock } from '@/components/shop/ReformerSalesBlock';
 
 // Mirrors the city records in src/data/studios.json, which is also the shape the
 // Convex query returns. The previous declaration omitted half the fields the card
@@ -229,6 +230,8 @@ const StudiosLanding: React.FC = () => {
           </div>
         </div>
       </section>
+
+      <ReformerSalesBlock audience="home" placement="studios_landing" />
 
       {featuredStudios.length > 0 && (
         <section className="py-24 px-8 md:px-24 border-t border-[#2A2624]/10">

@@ -32,6 +32,8 @@ import LuxuryLayout from "@/components/layout/LuxuryLayout";
 import { DEFAULTS, generateCityDirectorySchema, getOrigin } from "@/lib/seo";
 import { hasConvex } from "@/lib/convexProvider";
 import localData from "@/data/studios.json";
+import { ReformerSalesBlock } from "@/components/shop/ReformerSalesBlock";
+import { CATALOG_MIN } from "@/lib/shop/priceRanges";
 
 type StudioRecord = (typeof localData.studios)[number] & {
   contact?: {
@@ -301,6 +303,18 @@ const CityDirectory: React.FC = () => {
         </div>
 
         <div className="max-w-3xl mx-auto mb-16">
+          <Link
+            to="/shop/category/reformers"
+            data-rybbit-event="click_sales_strip"
+            data-rybbit-prop-placement="studios_city_top"
+            className="mb-6 flex items-center justify-between gap-4 rounded-full border border-[#2A2624]/10 bg-white px-5 py-3 text-sm text-[#5D5550] transition-colors hover:border-[#2A2624]/30"
+          >
+            <span>
+              ¿Practicas seguido? Ten tu Reformer en casa desde{' '}
+              <strong translate="no" className="notranslate text-[#2A2624]">{CATALOG_MIN} MXN</strong>
+            </span>
+            <span className="shrink-0 font-semibold text-[#EB4C42]">Ver modelos →</span>
+          </Link>
           <StudioSearch
             value={searchTerm}
             onChange={setSearchTerm}
@@ -436,6 +450,12 @@ const CityDirectory: React.FC = () => {
           </div>
         </div>
       </section>
+
+      <ReformerSalesBlock
+        audience="home"
+        placement="studios_city"
+        title={`Entre clase y clase en ${cityName}, practica en casa`}
+      />
 
       <section className="px-8 md:px-24 pb-24">
         <div className="max-w-4xl mx-auto border-t border-[#2A2624]/10 pt-12">

@@ -4,6 +4,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { DEFAULTS, getOrigin } from '@/lib/seo';
 import { Calendar, MapPin, ArrowLeft, Award, Clock, Sparkles, Building2, MessageCircle, CheckCircle2 } from 'lucide-react';
 import LuxuryLayout from '@/components/layout/LuxuryLayout';
+import { ReformerSalesBlock } from '@/components/shop/ReformerSalesBlock';
 import PreRegistrationModal from '@/components/certification/PreRegistrationModal';
 import StottPremiumProgram from '@/components/certification/StottPremiumProgram';
 import CertificationWebinarBanner from '@/components/certification/CertificationWebinarBanner';
@@ -571,6 +572,19 @@ export const CertificacionPilatesCity: React.FC = () => {
         </div>
       </section>
 
+      <ReformerSalesBlock
+        audience="studio"
+        placement="certification_city"
+        title={`¿Vas a abrir tu estudio en ${shortCityName}?`}
+        description={`Los Reformers que eligen los estudios, con envío asegurado a ${shortCityName} y a todo México, 1 año de garantía y refacciones en 1 semana. Precio por unidad con 4 Reformers.`}
+      >
+        <nav aria-label="Más sobre camas de Pilates" className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-[#5D5550]">
+          <Link to="/cama-de-pilates" className="underline decoration-[#2A2624]/20 underline-offset-4 hover:text-[#2A2624]">Camas de Pilates Reformer en México</Link>
+          <Link to="/cama-de-pilates/precio" className="underline decoration-[#2A2624]/20 underline-offset-4 hover:text-[#2A2624]">Precios de camas de Pilates</Link>
+          <Link to="/reformer-para-estudio" className="underline decoration-[#2A2624]/20 underline-offset-4 hover:text-[#2A2624]">Packs comerciales para estudio</Link>
+        </nav>
+      </ReformerSalesBlock>
+
       {/* Frequently Asked Questions */}
       <section className="py-20 px-6 md:px-16 border-t border-[#2A2624]/10 bg-white">
         <div className="max-w-4xl mx-auto">
@@ -612,40 +626,6 @@ export const CertificacionPilatesCity: React.FC = () => {
         </div>
       </section>
 
-      {/* Internal Linking / Equipment Section for Future Studio Owners */}
-      <section className="py-16 px-6 md:px-16 bg-[#F5F4F0] border-t border-[#2A2624]/10">
-        <div className="max-w-4xl mx-auto text-center md:text-left">
-          <span className="text-xs font-bold font-sans tracking-[0.25em] uppercase text-[#3E2723] mb-3 block opacity-70">
-            Equipamiento para Nuevos Estudios & Entrenadores en {shortCityName}
-          </span>
-          <h2 className="text-2xl md:text-3xl font-serif italic text-[#2A2624] mb-4">
-            ¿Planeas abrir un estudio boutique o equipar tu espacio en {shortCityName}?
-          </h2>
-          <p className="text-sm md:text-base text-[#5D5550] font-light leading-relaxed mb-8">
-            Ofrecemos camas de Pilates Reformer profesionales con ingeniería alemana, en roble, maple y aluminio. Envíos directos a {shortCityName} y a todo México con 1 año de garantía y refacciones en 1 semana.
-          </p>
-          <div className="flex flex-wrap justify-center md:justify-start gap-3">
-            <Link
-              to="/cama-de-pilates"
-              className="inline-flex items-center px-6 py-3 rounded-full bg-[#2A2624] text-[#EAE8E4] text-xs font-bold uppercase tracking-[0.15em] hover:bg-[#3E2723] hover:scale-105 transition-all"
-            >
-              Camas de Pilates Reformer en México
-            </Link>
-            <Link
-              to="/cama-de-pilates/precio"
-              className="inline-flex items-center px-6 py-3 rounded-full border border-[#2A2624]/20 bg-white text-[#2A2624] text-xs font-bold uppercase tracking-[0.15em] hover:bg-[#EAE8E4] transition-all"
-            >
-              Precios de Camas de Pilates
-            </Link>
-            <Link
-              to="/reformer-para-estudio"
-              className="inline-flex items-center px-6 py-3 rounded-full border border-[#2A2624]/20 bg-white text-[#2A2624] text-xs font-bold uppercase tracking-[0.15em] hover:bg-[#EAE8E4] transition-all"
-            >
-              Packs Comerciales para Estudio
-            </Link>
-          </div>
-        </div>
-      </section>
 
       <PreRegistrationModal
         isOpen={modalOpen}

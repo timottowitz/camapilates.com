@@ -6,8 +6,7 @@ import EdelweissNav from '@/components/layout/EdelweissNav';
 import CityListicleNav from '@/components/certification/CityListicleNav';
 import CertificationCityGrid from '@/components/certification/CertificationCityGrid';
 import StottCdmxSection from '@/components/certification/StottCdmxSection';
-import CTASection from '@/components/ui/cta-section';
-import { STUDIO_CTA_DESCRIPTION, STUDIO_CTA_TITLE } from '@/components/blog/topicCta';
+import { ReformerSalesBlock } from '@/components/shop/ReformerSalesBlock';
 import { CERTIFICATION_CITIES, CERTIFICATION_PARTNERS } from '@/content/certification/certificationsData';
 import { DEFAULTS, getOrigin } from '@/lib/seo';
 import routeMeta from '@/content/route-meta.json';
@@ -115,22 +114,11 @@ const CertificacionDirectorio: React.FC = () => {
 
       <StottCdmxSection />
 
-      <section className="py-16 px-6 bg-white border-t border-neutral-200">
-        <div className="max-w-3xl mx-auto">
-          <span className="block text-xs font-mono tracking-widest uppercase text-neutral-500 mb-2">
-            // DESPUÉS DE CERTIFICARTE
-          </span>
-          <CTASection
-            variant="compact"
-            className="my-0"
-            title={STUDIO_CTA_TITLE}
-            description={STUDIO_CTA_DESCRIPTION}
-            whatsappMessage="Hola, vi el directorio de certificaciones en camadepilates.com y quiero cotizar Reformers para mi estudio."
-            secondaryHref="/packs/estudio"
-            secondaryLabel="Calcular mi pack"
-          />
-        </div>
-      </section>
+      <ReformerSalesBlock
+        audience="studio"
+        placement="certification_landing"
+        title="Después de certificarte, equipa tu estudio"
+      />
 
       <section className="py-16 px-6 border-t border-neutral-200">
         <div className="max-w-3xl mx-auto">

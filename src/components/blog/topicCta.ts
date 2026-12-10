@@ -13,8 +13,8 @@ export type BlogCta = {
 const STUDIO_CATEGORIES = new Set(['Estudio', 'Hacer Crecer tu Negocio de Pilates']);
 const INSTRUCTOR_CATEGORIES = new Set(['Tips para Instructores de Pilates']);
 
-export const STUDIO_CTA_TITLE = 'La renta del local es la misma con 4 Reformers que con 8';
-export const STUDIO_CTA_DESCRIPTION =
+const STUDIO_CTA_TITLE = 'La renta del local es la misma con 4 Reformers que con 8';
+const STUDIO_CTA_DESCRIPTION =
   'Lo que cambia es cuántas alumnas caben en cada clase. Si estás armando o creciendo tu estudio, te ayudamos a ver cuántas camas caben en tu espacio; a partir de 8, el pack lleva 15% de descuento.';
 
 export function blogCta(category: string | undefined, articleTitle: string): BlogCta {
