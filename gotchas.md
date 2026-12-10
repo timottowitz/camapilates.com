@@ -162,3 +162,13 @@ side with the source before using it.
 
 ## Never build free delivery into prices without asking
 In the VOG pricing model I folded delivery into the product price and called it "free delivery" because the carrier quotes came out cheap. The owner doesn't offer free delivery. **Rule:** delivery is always a separate fee the customer pays, at our cost plus IVA, by postal code. Never move a cost out of the customer's bill and into the margin (free delivery, free assembly, absorbed fees) unless the owner asks for it.
+
+---
+
+## Don't trim the order form for conversion
+
+To lift the contact step's completion rate I changed "Nombre completo" to "Tu nombre" and proposed
+making email optional. The owner wants `/pedido` to feel like an official order, so buyers who
+finish it really mean to buy, and the team gets a full recipient name for the carrier, payment and
+invoice. **Rule:** keep the order form's data (full name, WhatsApp, email, full address, invoice);
+shorten wording or remove questions that collect nothing, never fields the order needs.
