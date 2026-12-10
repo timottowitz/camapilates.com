@@ -31,8 +31,8 @@ test('order flow: product, delivery and contact steps', async ({ page }) => {
   await expect(page).toHaveURL(/paso=3/);
   await expect(page.getByRole('button', { name: /Enviar pedido/ })).toBeVisible();
 
-  // The last step asks for a first name, WhatsApp and email, with no channel question.
-  await expect(page.getByLabel('Tu nombre')).toBeVisible();
+  // The last step asks for full name, WhatsApp and email, with no channel question.
+  await expect(page.getByLabel('Nombre completo')).toBeVisible();
   await expect(page.getByText('¿Por dónde prefieres recibirla?')).toHaveCount(0);
   await page.getByRole('button', { name: /Enviar pedido/ }).click();
   await expect(page.locator('#pedido-contacto [role=alert]')).toHaveCount(3);

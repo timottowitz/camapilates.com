@@ -286,17 +286,17 @@ export function StepContact({
       }}
     >
       <StepHeading
-        title="¿A qué WhatsApp te enviamos la cotización?"
+        title="¿A quién le enviamos la cotización?"
         lead={<>Último paso. Te contactamos solo por este pedido; entrega en {shopPolicy.deliveryWindow} una vez confirmado.</>}
       />
 
       <div className="space-y-5">
         <TextField
-          label="Tu nombre"
+          label="Nombre completo"
           // Not name="name": a field with that name replaces form.name, and the analytics
           // script's form tracking then chokes on it.
-          name="given-name"
-          autoComplete="given-name"
+          name="full-name"
+          autoComplete="name"
           value={contact.name}
           onChange={(event) => set('name', event.target.value)}
           error={errors.name}
