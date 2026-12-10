@@ -15,18 +15,18 @@ const PICKS: Record<SalesAudience, string[]> = {
   home: ['reformer-clasico-roble-pl006', 'reformer-elite-aluminio-pl019', 'reformer-plegable-aluminio-pl019f'],
 };
 
-const COPY: Record<SalesAudience, { eyebrow: string; title: string; description: string; quantity: number }> = {
+const COPY: Record<SalesAudience, { eyebrow: string; title: string; description: (quantity: number) => string; quantity: number }> = {
   studio: {
     eyebrow: 'Equipa tu estudio',
     title: 'Los Reformers que eligen los estudios en México',
-    description:
-      'Madera maciza o aluminio, fabricados bajo pedido con 1 año de garantía y envío asegurado a todo México. Precio por unidad con 4 Reformers.',
+    description: (quantity) =>
+      `Madera maciza o aluminio, fabricados bajo pedido con 1 año de garantía y envío asegurado a todo México. Precio por unidad con ${quantity} Reformers.`,
     quantity: 4,
   },
   home: {
     eyebrow: 'Pilates en casa',
     title: 'Practica Reformer en casa, a tu hora',
-    description:
+    description: () =>
       'Los modelos más vistos para casa: silenciosos, con 1 año de garantía y envío asegurado a todo México.',
     quantity: 1,
   },
@@ -43,28 +43,32 @@ interface ReformerSalesBlockProps {
   placement: string;
   title?: string;
   description?: string;
+  // Units the prices and order links are for; defaults to the audience's usual order.
+  quantity?: number;
+  id?: string;
   className?: string;
   // Extra links under the block, such as a page's existing internal links.
   children?: ReactNode;
 }
 
-export function ReformerSalesBlock({ audience, placement, title, description, className = '', children }: ReformerSalesBlockProps) {
+export function ReformerSalesBlock({ audience, placement, title, description, quantity, id, className = '', children }: ReformerSalesBlockProps) {
   const copy = COPY[audience];
+  const units = quantity ?? copy.quantity;
   const products = PICKS[audience].map(getBySlug).filter((p): p is Product => Boolean(p));
 
   return (
-    <section className={`px-6 md:px-16 py-16 bg-[#F5F4F0] border-t border-[#2A2624]/10 ${className}`}>
+    <section id={id} className={`scroll-mt-24 px-6 md:px-16 py-16 bg-[#F5F4F0] border-t border-[#2A2624]/10 ${className}`}>
       <div className="max-w-6xl mx-auto">
         <div className="max-w-2xl mb-10">
           <span className="block mb-3 text-xs font-bold uppercase tracking-[0.25em] text-[#3E2723]/70">{copy.eyebrow}</span>
           <h2 className="m-0 text-3xl md:text-4xl font-serif italic text-[#2A2624] leading-tight">{title ?? copy.title}</h2>
-          <p className="mb-0 mt-4 text-sm md:text-base text-[#5D5550] font-light leading-relaxed">{description ?? copy.description}</p>
+          <p className="mb-0 mt-4 text-sm md:text-base text-[#5D5550] font-light leading-relaxed">{description ?? copy.description(units)}</p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
           {products.map((product) => {
-            const calc = calculateBundlePrice(product.price, copy.quantity);
-            const orderUrl = `/pedido/${product.slug}?cantidad=${copy.quantity}`;
+            const calc = calculateBundlePrice(product.price, units);
+            const orderUrl = `/pedido/${product.slug}?cantidad=${units}`;
             return (
               <article key={product.slug} className="flex flex-col overflow-hidden rounded-3xl bg-white shadow-[0_2px_30px_-12px_rgba(0,0,0,0.12)]">
                 <Link to={`/product/${product.slug}`} data-rybbit-event="click_sales_block_product" data-rybbit-prop-placement={placement} className="block aspect-[4/3] overflow-hidden bg-[#F2F0ED]">
@@ -74,7 +78,7 @@ export function ReformerSalesBlock({ audience, placement, title, description, cl
                   <h3 className="m-0 font-serif text-lg italic leading-snug text-[#2A2624]">{product.name}</h3>
                   <div translate="no" className="notranslate mt-2 flex items-baseline gap-2">
                     <span className="text-xl font-bold text-[#2A2624]">${formatMXN(calc.discountedUnitPrice)}</span>
-                    <span className="text-xs text-[#5D5550]">{product.currency}{copy.quantity > 1 ? ' c/u' : ''}</span>
+                    <span className="text-xs text-[#5D5550]">{product.currency}{units > 1 ? ' c/u' : ''}</span>
                     {calc.totalSavings > 0 && (
                       <span className="text-xs text-[#5D5550] line-through">${formatMXN(calc.originalUnitPrice)}</span>
                     )}

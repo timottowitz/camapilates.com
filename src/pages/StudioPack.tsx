@@ -6,10 +6,12 @@ import { requireRouteMeta } from '@/lib/routeMeta';
 import { TOWER } from '@/lib/shop/priceRanges';
 import LuxuryLayout from '@/components/layout/LuxuryLayout';
 import { motion } from 'framer-motion';
-import { MessageCircle } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import shopPolicy from '@/content/shop-policy.json';
 import { formatMXN } from '@/lib/shop/catalog';
 import { MAX_REFORMER_QUANTITY, calculateBundlePrice } from '@/lib/shop/bundles';
+import { QUOTE_RESPONSE_TIME } from '@/lib/shop/order';
+import { ReformerSalesBlock } from '@/components/shop/ReformerSalesBlock';
 
 const StudioPack: React.FC = () => {
   const origin = typeof window !== 'undefined' ? window.location.origin : 'https://camadepilates.com';
@@ -49,14 +51,6 @@ const StudioPack: React.FC = () => {
       offerCount: 2,
       availability: shopPolicy.availability,
     },
-  };
-
-  const mailto = () => {
-    const subject = encodeURIComponent('Cotización Pack Estudio Edelweiss');
-    const body = encodeURIComponent(
-      `Hola, me interesa el pack de estudio.\n\nCantidad: ${qty}\nSubtotal estimado: MXN ${formatMXN(subtotal)}\n\nNombre:\nEstudio/Ciudad:\nTeléfono/WhatsApp:\nNotas:`
-    );
-    window.location.href = `mailto:ventas@camadepilates.com?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -161,13 +155,11 @@ const StudioPack: React.FC = () => {
                   <p className="text-sm text-white/80 font-light mt-0.5">Incluye {pack.discountPercentage}% de descuento, garantía comercial de 1 año y flete coordinado.</p>
                 </div>
                 <a
-                  href={`https://wa.me/525548468190?text=${encodeURIComponent(`Hola, me interesa cotizar el Pack de Estudio de ${qty} Reformers (Subtotal estimado: $${formatMXN(subtotal)} MXN). Quisiera asesoría de tiempos de entrega e instalación.`)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-rybbit-event="click_studiopack_whatsapp_quote"
-                  className="inline-flex items-center gap-2 px-8 py-4 bg-[#25D366] text-white rounded-full text-xs font-bold uppercase tracking-[0.15em] hover:bg-[#20ba59] transition-all shadow-md shrink-0 hover:scale-105"
+                  href="#modelos"
+                  data-rybbit-event="click_studiopack_choose_model"
+                  className="inline-flex items-center gap-2 px-8 py-4 bg-[#EB4C42] text-white rounded-full text-xs font-bold uppercase tracking-[0.15em] hover:bg-[#D43D33] transition-all shadow-md shrink-0"
                 >
-                  <MessageCircle className="w-4 h-4" /> Cotizar este Pack por WhatsApp
+                  Elegir modelo y pedir <ArrowRight className="w-4 h-4" />
                 </a>
               </div>
             </div>
@@ -206,53 +198,40 @@ const StudioPack: React.FC = () => {
             </div>
           </div>
 
-          {/* Lead Form */}
           <div className="bg-[#2A2624] text-[#EAE8E4] p-8 md:p-12 rounded-sm">
-            <h2 className="text-2xl font-serif italic mb-2">Solicitar Cotización</h2>
-            <p className="text-white/60 font-light text-sm mb-8">Responde y nos pondremos en contacto hoy mismo.</p>
-
-            <form onSubmit={(e) => { e.preventDefault(); mailto(); }} className="space-y-6">
-              <div className="space-y-1">
-                <label className="text-xs uppercase tracking-widest text-white/40">Nombre</label>
-                <input className="w-full bg-transparent border-b border-white/20 py-2 text-white focus:outline-none focus:border-white transition-colors" required />
-              </div>
-              <div className="space-y-1">
-                <label className="text-xs uppercase tracking-widest text-white/40">Email</label>
-                <input className="w-full bg-transparent border-b border-white/20 py-2 text-white focus:outline-none focus:border-white transition-colors" type="email" required />
-              </div>
-              <div className="space-y-1">
-                <label className="text-xs uppercase tracking-widest text-white/40">Teléfono</label>
-                <input className="w-full bg-transparent border-b border-white/20 py-2 text-white focus:outline-none focus:border-white transition-colors" required />
-              </div>
-              <div className="space-y-1">
-                <label className="text-xs uppercase tracking-widest text-white/40">Estudio / Ciudad</label>
-                <input className="w-full bg-transparent border-b border-white/20 py-2 text-white focus:outline-none focus:border-white transition-colors" />
-              </div>
-              <div className="space-y-1">
-                <label className="text-xs uppercase tracking-widest text-white/40">Notas</label>
-                <textarea className="w-full bg-transparent border-b border-white/20 py-2 text-white focus:outline-none focus:border-white transition-colors resize-none" rows={3} />
-              </div>
-
-              <button type="submit" className="w-full mt-4 px-8 py-4 bg-[#EAE8E4] text-[#2A2624] rounded-full text-xs uppercase tracking-[0.2em] hover:bg-white transition-colors">
-                Enviar cotización
-              </button>
-            </form>
-
-            <div className="mt-8 pt-8 border-t border-white/10 text-center">
-              <p className="text-xs text-white/60 mb-3">¿Prefieres atención inmediata sin llenar formularios?</p>
-              <a
-                href={`https://wa.me/525548468190?text=${encodeURIComponent(`Hola, me interesa asesoría y cotización directa para equipar mi estudio (${qty} Reformers).`)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-rybbit-event="click_studiopack_footer_whatsapp"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#25D366] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#20ba59] transition-all shadow-md hover:scale-105"
-              >
-                <MessageCircle className="w-4 h-4" /> Chatear por WhatsApp
-              </a>
-            </div>
+            <h2 className="text-2xl font-serif italic mb-8">Cómo pides tu pack</h2>
+            <ol className="space-y-6 text-sm font-light text-white/80">
+              <li>
+                <span className="block text-xs font-bold uppercase tracking-widest text-[#D9865B] mb-1">1 · Elige</span>
+                Modelo, cantidad y color de tapicería. El descuento por volumen se aplica solo.
+              </li>
+              <li>
+                <span className="block text-xs font-bold uppercase tracking-widest text-[#D9865B] mb-1">2 · Te cotizamos el envío</span>
+                Nos dices a dónde va y en {QUOTE_RESPONSE_TIME} te enviamos el flete asegurado a tu código postal.
+              </li>
+              <li>
+                <span className="block text-xs font-bold uppercase tracking-widest text-[#D9865B] mb-1">3 · Confirmas y pagas</span>
+                Hoy no se cobra nada: pagas cuando aceptas el total.
+              </li>
+            </ol>
+            <a
+              href="#modelos"
+              data-rybbit-event="click_studiopack_how_choose_model"
+              className="mt-10 w-full inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#EAE8E4] text-[#2A2624] rounded-full text-xs font-bold uppercase tracking-[0.2em] hover:bg-white transition-colors"
+            >
+              Elegir modelo <ArrowRight className="w-4 h-4" />
+            </a>
           </div>
         </div>
       </section>
+
+      <ReformerSalesBlock
+        audience="studio"
+        placement="studio_pack"
+        quantity={qty}
+        id="modelos"
+        title={`Elige el modelo para tus ${qty} Reformers`}
+      />
 
       <section className="py-20 px-8 md:px-24 bg-white/50 border-t border-[#2A2624]/10">
         <div className="max-w-[1800px] mx-auto">

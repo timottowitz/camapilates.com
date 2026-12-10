@@ -38,6 +38,7 @@ import { EditorialFeatureCards } from '@/components/webapp/EditorialFeatureCards
 import { CourseModuleEditorialCard } from '@/components/webapp/CourseModuleEditorialCard';
 import { WEBINAR_INFO, getGoogleCalendarUrl, CERTIFICATION_COHORTS } from '@/content/certification/cohortsData';
 import { getOrigin } from '@/lib/seo';
+import { ReformerSalesBlock } from '@/components/shop/ReformerSalesBlock';
 import { formatMXN } from '@/lib/shop/catalog';
 
 type WebappTab = 'campus' | 'comunidad' | 'webinar' | 'recursos' | 'pagos';
@@ -1373,6 +1374,12 @@ const WebappExperience: React.FC = () => {
               </div>
             </div>
           )}
+          <ReformerSalesBlock
+            audience="studio"
+            placement="campus_app"
+            title="Cuando abras tu estudio, empieza con buen equipo"
+            className="mt-16 rounded-3xl"
+          />
         </main>
       </div>
 

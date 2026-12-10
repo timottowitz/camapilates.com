@@ -11,6 +11,7 @@ import { DEFAULTS, getOrigin } from '@/lib/seo';
 import { getAllCategories, getContentPost, getAllPostsMeta } from '@/lib/content';
 import { slugify } from '@/utils/slug';
 import LuxuryLayout from '@/components/layout/LuxuryLayout';
+import { ReformerSalesBlock } from '@/components/shop/ReformerSalesBlock';
 import { useQuery } from 'convex/react';
 import { api } from '../../convex/_generated/api';
 
@@ -277,6 +278,8 @@ const Blog: React.FC = () => {
           </div>
         </div>
       </div>
+
+      <ReformerSalesBlock audience="home" placement="blog_index" />
     </LuxuryLayout>
   );
 };

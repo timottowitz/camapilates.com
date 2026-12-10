@@ -5,6 +5,7 @@ import { useQuery } from 'convex/react';
 import { api } from '../../../convex/_generated/api';
 import { Filter, Search, ChevronRight } from 'lucide-react';
 import LuxuryLayout from '@/components/layout/LuxuryLayout';
+import { ReformerSalesBlock } from '@/components/shop/ReformerSalesBlock';
 import TeacherCard from '@/components/teachers/TeacherCard';
 import TeacherCardSkeleton from '@/components/teachers/TeacherCardSkeleton';
 import CertificationWebinarBanner from '@/components/certification/CertificationWebinarBanner';
@@ -371,6 +372,12 @@ const CityTeachers: React.FC = () => {
           </div>
         )}
       </div>
+
+      <ReformerSalesBlock
+        audience="studio"
+        placement="teachers_city"
+        title="¿Das clases y piensas abrir tu propio estudio?"
+      />
     </LuxuryLayout>
   );
 };

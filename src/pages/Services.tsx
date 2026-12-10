@@ -1,6 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import LuxuryLayout from '@/components/layout/LuxuryLayout';
+import { ReformerSalesBlock } from '@/components/shop/ReformerSalesBlock';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { generateServicesSchema } from '@/lib/seo';
@@ -101,7 +102,9 @@ const Services = () => {
         </div>
       </section>
 
-      <section className="bg-[#2A2624] text-[#EAE8E4] py-32 px-8 md:px-24 mt-24">
+      <ReformerSalesBlock audience="studio" placement="services" className="mt-24" />
+
+      <section className="bg-[#2A2624] text-[#EAE8E4] py-32 px-8 md:px-24">
         <div className="max-w-[1800px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-24 items-center">
           <FadeIn>
             <h2 className="text-4xl md:text-6xl font-serif italic mb-8">

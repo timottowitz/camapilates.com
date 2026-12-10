@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import { hasConvex } from '@/lib/convexProvider';
 import { getTeacherCities, getTeachersByCitySlug } from '@/data/teachers';
 import BackLink from '@/components/ui/back-link';
+import { ReformerSalesBlock } from '@/components/shop/ReformerSalesBlock';
 import { motion, AnimatePresence } from 'framer-motion';
 
 // Prefetch city data on hover
@@ -235,6 +236,12 @@ const TeachersLanding: React.FC = () => {
             </motion.div>
           )}
         </section>
+
+        <ReformerSalesBlock
+          audience="studio"
+          placement="teachers_landing"
+          title="¿Das clases y piensas abrir tu propio estudio?"
+        />
 
         {/* CTA Section */}
         <section className="py-24 px-6 md:px-24 bg-[#2A2624] text-[#EAE8E4] relative overflow-hidden">
