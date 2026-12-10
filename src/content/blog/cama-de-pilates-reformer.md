@@ -91,7 +91,7 @@ Estudios recientes han demostrado múltiples beneficios del Pilates Reformer:
 En Edelweiss Pilates, nuestras 10 **[camas de Pilates Reformer](/cama-de-pilates)** nuevas se dividen en tres niveles de inversión claros:
 
 ### Rangos de Precios Actuales
-- **Para casa (sin torre):** 6 modelos desde **$17,426 hasta $24,676 MXN**. Chasis en roble o maple macizo, o aluminio extrusionado, con 5 resortes alemanes.
+- **Para casa (sin torre):** 6 modelos desde **$17,426 hasta $27,900 MXN**. Chasis en roble o maple macizo, o aluminio extrusionado, con 5 resortes alemanes.
 - **Con torre:** 2 modelos, **$24,676 (roble) y $29,000 MXN (maple)**. Con aditamentos para el repertorio completo avanzado y rehabilitación.
 - **Gimnasio:** 2 modelos, **$52,213 (Gym Reformer Compacto) y $63,788 MXN (Gym Reformer Multiestación)**. Diseñados para más de 8 horas continuas diarias de trabajo con usuarios de hasta 200 kg.
 Consulta todos los modelos desglosados en nuestra **[guía de precios de camas de Pilates](/cama-de-pilates/precio)**.

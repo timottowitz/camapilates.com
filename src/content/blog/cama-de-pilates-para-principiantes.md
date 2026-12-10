@@ -328,7 +328,7 @@ Todos nuestros Reformers se fabrican sobre pedido (entrega en 6 a 8 semanas), co
 - Pesa 70 kg
 - La opción más práctica para departamentos
 
-**Precio:** $18,824 MXN
+**Precio:** $24,900 MXN
 **Ideal para:** Principiantes con espacio limitado
 
 ### 3. Reformer Clásico de Maple

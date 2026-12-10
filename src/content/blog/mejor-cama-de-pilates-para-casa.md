@@ -99,7 +99,7 @@ Practicar Pilates en casa con tu propio reformer ofrece ventajas únicas que van
 - Resistencia para usuarios hasta 150kg
 - Tecnología de resortes patentada
 
-### 8. **Edelweiss Pilates Reformer Plegable de Aluminio** - $18,824 MXN
+### 8. **Edelweiss Pilates Reformer Plegable de Aluminio** - $24,900 MXN
 **Mejor para Principiantes**
 - Diseño intuitivo y fácil de usar
 - Manual en español y videos tutoriales
@@ -433,21 +433,21 @@ Los **reformers plegables** han revolucionado el [Pilates doméstico en México]
 - Garantía de 1 año y refacciones en 1 semana
 - Fabricación sobre pedido en 6 a 8 semanas
 
-### 2. **Reformer Elite de Aluminio** ($17,616 MXN) - Mejor para Principiantes
+### 2. **Reformer Elite de Aluminio** ($20,900 MXN) - Mejor para Principiantes
 **Características destacadas:**
 - Aluminio con detalles de madera: ligero (70 kg), estable y de líneas limpias
 - Juego de resortes Normal, Estándar o Top según tu nivel
 - Manual en español y soporte técnico nacional
 - Precio accesible sin comprometer calidad
 
-### 3. **Reformer de Maple Alta Gama** ($24,676 MXN) - Acabado Premium
+### 3. **Reformer de Maple Alta Gama** ($27,900 MXN) - Acabado Premium
 **Especificaciones técnicas:**
 - Maple blanco con respaldo abatible y plataforma de pies amplia
 - Tapicería en el color que elijas
 - Garantía de 1 año
 - Acabados que mejoran cualquier espacio
 
-### 4. **Reformer Plegable de Aluminio** ($18,824 MXN) - Para Espacios Reducidos
+### 4. **Reformer Plegable de Aluminio** ($24,900 MXN) - Para Espacios Reducidos
 **Ventajas:**
 - Se pliega y se guarda de pie: 128 × 68 × 50 cm plegado
 - Pesa 70 kg y se mueve con facilidad

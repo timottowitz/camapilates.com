@@ -42,7 +42,7 @@ Antes de comparar acabados o colores de tapicería, debes definir con honestidad
 ### 1. Reformer Residencial (Home Edition)
 - **Perfil de usuario:** Practicantes particulares o parejas que desean entrenar entre 3 y 6 sesiones semanales en la comodidad de su hogar.
 - **Prioridades de diseño:** Huella compacta, estética cálida que armonice con la decoración del departamento o recámara, y estabilidad estructural absoluta sin vibraciones.
-- **Rango de precios (Edelweiss Pilates):** $17,426 a $24,676 MXN en nuestros 6 modelos para casa sin torre.
+- **Rango de precios (Edelweiss Pilates):** $17,426 a $27,900 MXN en nuestros 6 modelos para casa sin torre.
 - **Recomendación clave:** Asegúrate de que el chasis sea rígido (madera maciza de 30 mm o aluminio estructural). Evita las camas plegables ultraligeras de menos de $15,000 MXN: su bisagra central inevitablemente genera un salto o desnivel que perjudica la alineación de la columna.
 
 ### 2. Reformer Profesional de Estudio
@@ -159,7 +159,7 @@ Consulta nuestra **[guía de precios de camas de Pilates](/cama-de-pilates/preci
 ## FAQ
 ### ¿Cuánto cuesta una cama de Pilates Reformer en México en 2026?
 En Edelweiss Pilates, nuestros 10 Reformers nuevos y garantizados se distribuyen en tres gamas:
-- **Para casa (sin torre):** 6 modelos desde **$17,426 hasta $24,676 MXN**. Madera de roble, maple o aluminio, incluidas dos versiones plegables, con 5 resortes de resistencia graduada y accesorios base.
+- **Para casa (sin torre):** 6 modelos desde **$17,426 hasta $27,900 MXN**. Madera de roble, maple o aluminio, incluidas dos versiones plegables, con 5 resortes de resistencia graduada y accesorios base.
 - **Con torre:** 2 modelos, **$24,676 (roble) y $29,000 MXN (maple)**. Reformer con torre para el repertorio avanzado y la rehabilitación física.
 - **Gimnasio:** 2 modelos, **$52,213 (Compacto) y $63,788 MXN (Multiestación)**. Chasis reforzado para más de 8 horas diarias de uso continuo y tapicería antimicrobiana de alta densidad.
 Consulta nuestro desglose actualizado en la **[guía de precios de camas de Pilates](/cama-de-pilates/precio)**.
