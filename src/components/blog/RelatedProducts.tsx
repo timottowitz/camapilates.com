@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import products from '@/content/products.json';
-import { MessageCircle } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { formatMXN } from '@/lib/shop/catalog';
 
 interface RelatedProductsProps {
@@ -105,7 +105,7 @@ const RelatedProducts: React.FC<RelatedProductsProps> = ({
       </div>
       
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-        {matchedProducts.map((product: any) => (
+        {matchedProducts.map((product) => (
           <Link
             key={product.slug}
             to={`/product/${product.slug}`}
@@ -131,18 +131,9 @@ const RelatedProducts: React.FC<RelatedProductsProps> = ({
                   {formatPrice(product.price)} <span className="text-[10px] font-sans not-italic text-[#5D5550]">MXN</span>
                 </p>
               </div>
-              <a
-                href={`https://wa.me/525548468190?text=${encodeURIComponent(`Hola, vi el modelo ${product.name} en el blog de camadepilates.com y quisiera cotización formal con flete a mi ciudad:`)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                data-rybbit-event="click_blog_related_whatsapp"
-                data-rybbit-prop-product={product.name}
-                className="w-full py-2 px-3 rounded-full bg-[#25D366]/10 hover:bg-[#25D366] text-[#128C7E] hover:text-white border border-[#25D366]/30 text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-all text-center"
-              >
-                <MessageCircle className="h-3.5 w-3.5" />
-                <span>Cotizar por WhatsApp</span>
-              </a>
+              <span className="w-full py-2 px-3 rounded-full bg-[#2A2624] text-[#EAE8E4] text-[11px] font-semibold flex items-center justify-center gap-1.5 group-hover:bg-[#3E2723] transition-colors text-center">
+                Ver y pedir <ArrowRight className="h-3.5 w-3.5" />
+              </span>
             </div>
           </Link>
         ))}

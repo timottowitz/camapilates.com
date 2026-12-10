@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, MessageCircle, Share2 } from 'lucide-react';
+import { ArrowRight, Share2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { formatMXN } from '@/lib/shop/catalog';
 
@@ -10,7 +10,6 @@ interface StickyMobileCTAProps {
   productName: string;
   price: number;
   currency?: string;
-  whatsappUrl: string; // pre-filled WhatsApp link for this product
   orderUrl: string; // the order flow for this product and quantity
   onStartOrder?: () => void; // e.g., analytics
   warranty?: string;
@@ -20,7 +19,6 @@ export function StickyMobileCTA({
   productName,
   price,
   currency = 'MXN',
-  whatsappUrl,
   orderUrl,
   onStartOrder,
   warranty = '1 año',
@@ -76,17 +74,6 @@ export function StickyMobileCTA({
         </div>
 
         <div className="flex items-center gap-2">
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-rybbit-event="click_product_sticky_whatsapp"
-            className="flex-shrink-0 inline-flex items-center justify-center px-4 py-3 rounded-full border border-[#25D366]/40 bg-[#25D366]/10 text-[#128C7E] hover:bg-[#25D366] hover:text-white transition-colors"
-            aria-label="Preguntar por WhatsApp"
-          >
-            <MessageCircle className="h-5 w-5" />
-          </a>
-
           <Link
             to={orderUrl}
             onClick={onStartOrder}

@@ -278,7 +278,7 @@ No serás la misma persona al final. Eso es el punto.
 En Edelweiss Pilates hemos sido testigos de cientos de transformaciones. Sabemos que el camino del instructor requiere más que pasión: requiere las herramientas correctas.
 
 ### Para Nuevos Instructores Certificados:
-- **[Packs para estudio](/packs/estudio)**: descuento por unidad de ~10% con 4 Reformers, 16% con 6 y 20% con 8
+- **[Packs para estudio](/packs/estudio)**: descuento por unidad de 10% con 4 a 7 Reformers y 15% desde 8
 
 <hub-list category="Comunidad Pilates México" limit="5" title="Recursos para tu viaje" />
 

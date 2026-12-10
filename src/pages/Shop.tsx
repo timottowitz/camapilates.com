@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, useSearchParams } from 'react-router-dom';
-import { MessageCircle, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { DEFAULTS, getOrigin, generateBreadcrumbSchema } from '@/lib/seo';
 import { allProducts, priceLabel, REFORMER_TYPE_LABELS, toItemListSchema } from '@/lib/shop/catalog';
 import { viewItemList } from '@/lib/shop/analytics';
@@ -17,10 +17,6 @@ const FILTERS: { key: Filter; label: string }[] = [
   ...(Object.entries(REFORMER_TYPE_LABELS) as [ReformerType, string][]).map(([key, label]) => ({ key, label })),
   { key: 'accesorios', label: 'Accesorios y ropa' },
 ];
-
-const WHATSAPP = `https://wa.me/525548468190?text=${encodeURIComponent(
-  'Hola, estoy viendo la tienda de camadepilates.com y quiero ayuda para elegir mi reformer.'
-)}`;
 
 const isReformer = (p: Product) => p.category === 'Reformers';
 
@@ -88,15 +84,6 @@ const Shop: React.FC = () => {
                 envío a todo México.
               </p>
             </div>
-            <a
-              href={WHATSAPP}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-rybbit-event="click_shop_header_whatsapp"
-              className="inline-flex items-center justify-center gap-2 self-start md:self-auto px-6 py-3 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-colors"
-            >
-              <MessageCircle className="w-4 h-4" /> Te ayudamos a elegir
-            </a>
           </header>
 
           <nav aria-label="Tipo de producto" className="flex flex-wrap gap-2">

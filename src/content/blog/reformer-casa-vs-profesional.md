@@ -90,7 +90,7 @@ Consulta los [Reformers para estudio](/reformer-para-estudio).
 ## Recomendaciones Edelweiss Pilates
 - **Reformer para casa** — criterios para elegir según tu espacio: [ver guía](/reformer-para-casa)
 - **Reformer para estudio** — modelos actuales para uso profesional: [ver opciones](/reformer-para-estudio)
-- **Pack de Estudio (8+)** — 20% off e instalación coordinada: [/packs/estudio](/packs/estudio)
+- **Pack de Estudio (8+)** — 15% off e instalación coordinada: [/packs/estudio](/packs/estudio)
 
 <hub-list category="Comparativas" limit="6" title="Más comparativas" />
 

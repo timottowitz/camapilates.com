@@ -1,44 +1,35 @@
-export type BundleQuantity = 1 | 4 | 6 | 8;
+// Volume pricing for reformers: the discount depends on how many units are in the order.
+// 1–3 units pay list price, 4–7 get 10% off, 8 or more get 15% off.
 
-export interface BundleOption {
-  quantity: BundleQuantity;
+export interface VolumeTier {
+  min: number;
   discountPercentage: number;
   label: string;
-  sublabel: string;
-  badge?: string;
-  isBestValue?: boolean;
 }
 
-export const REFORMER_BUNDLES: BundleOption[] = [
-  {
-    quantity: 1,
-    discountPercentage: 0,
-    label: '1 Unidad',
-    sublabel: 'Individual',
-  },
-  {
-    quantity: 4,
-    discountPercentage: 10.3448,
-    label: 'Pack 4',
-    sublabel: 'Estudio Starter',
-  },
-  {
-    quantity: 6,
-    discountPercentage: 16,
-    label: 'Pack 6',
-    sublabel: 'Estudio Pro',
-  },
-  {
-    quantity: 8,
-    discountPercentage: 20,
-    label: 'Pack 8',
-    sublabel: 'Estudio Completo',
-    isBestValue: true,
-  },
+// Highest first, so the first tier whose minimum is met applies.
+export const VOLUME_TIERS: VolumeTier[] = [
+  { min: 8, discountPercentage: 15, label: 'Pack Estudio' },
+  { min: 4, discountPercentage: 10, label: 'Pack Starter' },
+  { min: 1, discountPercentage: 0, label: 'Individual' },
 ];
 
+// Shortcuts shown above the − / + control; any quantity up to the maximum can be ordered.
+export const QUICK_QUANTITIES = [1, 2, 4, 6, 8];
+export const MAX_REFORMER_QUANTITY = 30;
+
+export function tierFor(quantity: number): VolumeTier {
+  return VOLUME_TIERS.find((tier) => quantity >= tier.min) ?? VOLUME_TIERS[VOLUME_TIERS.length - 1];
+}
+
+// The next tier up and how many more units reach it, or null at the top tier.
+export function nextTier(quantity: number): { tier: VolumeTier; unitsAway: number } | null {
+  const tier = [...VOLUME_TIERS].reverse().find((t) => t.min > quantity);
+  return tier ? { tier, unitsAway: tier.min - quantity } : null;
+}
+
 export interface BundlePriceCalculation {
-  quantity: BundleQuantity;
+  quantity: number;
   discountPercentage: number;
   originalUnitPrice: number;
   discountedUnitPrice: number;
@@ -48,44 +39,30 @@ export interface BundlePriceCalculation {
 }
 
 /**
- * Check if a product is a Reformer or Machine (Reformers, including towers and gym reformers)
- * that qualifies for studio volume package discounts.
+ * Reformers and machines (towers and gym reformers included) get volume pricing; accessories
+ * and apparel do not.
  */
 export function isReformerBed(p: { category?: string; name?: string; slug?: string }): boolean {
   if (!p) return false;
   const category = (p.category || '').trim().toLowerCase();
-  
-  // Non-machine categories (accessories and apparel are excluded)
-  if (category === 'accesorios' || category === 'ropa') {
-    return false;
-  }
-  
-  return true;
+  return category !== 'accesorios' && category !== 'ropa';
 }
 
-/**
- * Calculates unit and total rebated prices for a given base price and quantity option
- */
-export function calculateBundlePrice(basePrice: number | string, quantity: BundleQuantity): BundlePriceCalculation {
+export function calculateBundlePrice(basePrice: number | string, quantity: number): BundlePriceCalculation {
   const priceNum = typeof basePrice === 'number' ? basePrice : parseFloat(String(basePrice).replace(/[^0-9.]/g, '')) || 0;
-  
-  const bundle = REFORMER_BUNDLES.find(b => b.quantity === quantity) || REFORMER_BUNDLES[0];
-  const discountPercentage = bundle.discountPercentage;
-  
-  const originalUnitPrice = priceNum;
+  const { discountPercentage } = tierFor(quantity);
+
   const discountedUnitPrice = Math.round(priceNum * (1 - discountPercentage / 100));
-  
   const originalTotalPrice = priceNum * quantity;
   const discountedTotalPrice = discountedUnitPrice * quantity;
-  const totalSavings = originalTotalPrice - discountedTotalPrice;
-  
+
   return {
     quantity,
     discountPercentage,
-    originalUnitPrice,
+    originalUnitPrice: priceNum,
     discountedUnitPrice,
     originalTotalPrice,
     discountedTotalPrice,
-    totalSavings,
+    totalSavings: originalTotalPrice - discountedTotalPrice,
   };
 }

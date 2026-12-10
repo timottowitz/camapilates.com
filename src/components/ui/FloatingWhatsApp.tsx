@@ -1,10 +1,10 @@
 import React from 'react';
 import { MessageCircle } from 'lucide-react';
+import { CHAT_WHATSAPP_NUMBER, whatsappUrl as contactWhatsAppUrl } from '@/lib/contact';
 
-const WHATSAPP_NUMBER = '525548468190';
 const DEFAULT_MESSAGE = 'Hola, tengo una pregunta sobre sus productos de Pilates.';
 
-const whatsappUrl = (message: string) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+const whatsappUrl = (message: string) => contactWhatsAppUrl(message, CHAT_WHATSAPP_NUMBER);
 
 // Names the page the visitor is on, so the team knows what the chat is about and which page
 // brought it. Read at click time because Helmet sets the title after the route renders.

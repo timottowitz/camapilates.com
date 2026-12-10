@@ -55,7 +55,7 @@ const sitemapData: SitemapSection[] = [
         description: 'Equipamiento comercial de uso continuo y alta resistencia para estudios boutique.',
       },
       {
-        title: 'Pack Estudio (8+ Camas con 20% Desc.)',
+        title: 'Pack Estudio (8+ Camas con 15% Desc.)',
         path: '/packs/estudio',
         description: 'Paquetes de volumen para apertura de estudios de Pilates con envío coordinado.',
         badge: 'Ahorro',

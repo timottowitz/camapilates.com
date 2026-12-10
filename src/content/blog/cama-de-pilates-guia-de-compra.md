@@ -130,7 +130,7 @@ Hagamos números claros para evaluar si la compra es financieramente viable fren
 Para profesionales que instalan su propio estudio, el modelo de negocio con camas de Pilates ofrece uno de los retornos más acelerados del sector bienestar:
 - Cobrando una tarifa promedio de $600 MXN por sesión privada o $300 MXN por alumno en clase semiprivada (2–4 personas), una cama que opere apenas 4 horas al día genera entre **$24,000 y $48,000 MXN mensuales brutos**.
 - Con este flujo, un Gym Reformer de $52,213 a $63,788 MXN se recupera al 100% en **1 a 3 meses de operación comercial**, generando utilidades netas consistentes a lo largo de sus más de 10 años de vida útil.
-- Para estudios que equipan 8 o más camas, contamos con un plan especial de [pack de estudio con 20% de descuento](/packs/estudio) e instalación coordinada.
+- Para estudios que equipan 8 o más camas, contamos con un plan especial de [pack de estudio con 15% de descuento](/packs/estudio) e instalación coordinada.
 
 Consulta nuestra **[guía de precios de camas de Pilates](/cama-de-pilates/precio)** para el desglose detallado de costos por modelo y configuración.
 
@@ -149,7 +149,7 @@ Consulta nuestra **[guía de precios de camas de Pilates](/cama-de-pilates/preci
 ## Recomendaciones Edelweiss Pilates
 - **[Reformer para casa](/blog/mejor-cama-de-pilates-para-casa)** — criterios para elegir según tu espacio: [ver guía](/reformer-para-casa)
 - **Reformer para estudio** — modelos actuales para uso profesional: [ver opciones](/reformer-para-estudio)
-- **Pack de Estudio (8+)** — 20% off e instalación coordinada: [/packs/estudio](/packs/estudio)
+- **Pack de Estudio (8+)** — 15% off e instalación coordinada: [/packs/estudio](/packs/estudio)
 
 <hub-list category="Guías de compra" limit="6" title="Más guías de compra" />
 

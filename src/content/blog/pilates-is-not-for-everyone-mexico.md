@@ -52,7 +52,7 @@ La raíz del problema radica en la estandarización. Si vives en ciudades median
 
 > 🏢 **¿Eres instructora certificada y quieres abrir un estudio en el Bajío o el Norte?**  
 > Ahí hay alumnas buscando clases bien dadas. Cada Reformer es un lugar más que vendes en cada clase.  
-> • 20% de descuento desde 8 Reformers con el pack de estudio.  
+> • 15% de descuento desde 8 Reformers con el pack de estudio.  
 > • Garantía de 1 año, e instalación y calibración en tu estudio.  
 > [Calcula tu pack de estudio →](/packs/estudio) · [Ver Reformers para estudio →](/reformer-para-estudio)
 

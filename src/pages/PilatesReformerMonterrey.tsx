@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { DEFAULTS, getOrigin, generateBreadcrumbSchema } from '@/lib/seo';
 import LuxuryLayout from '@/components/layout/LuxuryLayout';
 import { MapPin, Building2, Truck, ShieldCheck, ArrowRight, MessageCircle, Sparkles, Clock, CheckCircle2 } from 'lucide-react';
-import { calculateBundlePrice, type BundleQuantity } from '@/lib/shop/bundles';
+import { calculateBundlePrice } from '@/lib/shop/bundles';
 import { allProducts, formatMXN } from '@/lib/shop/catalog';
 import shopPolicy from '@/content/shop-policy.json';
 import CertificationWebinarBanner from '@/components/certification/CertificationWebinarBanner';
@@ -25,7 +25,7 @@ export const PilatesReformerMonterrey: React.FC = () => {
   const [selectedProductSlug, setSelectedProductSlug] = useState<string>(
     reformers[0]?.slug || 'reformer-clasico-roble-pl006'
   );
-  const [selectedQty, setSelectedQty] = useState<BundleQuantity>(6);
+  const [selectedQty, setSelectedQty] = useState(6);
 
   const selectedProd = useMemo(() => {
     return reformers.find(p => p.slug === selectedProductSlug) || reformers[0];
@@ -259,7 +259,7 @@ export const PilatesReformerMonterrey: React.FC = () => {
                   2. Elige el Tamaño de Paquete para Tu Estudio:
                 </label>
                 <div className="grid grid-cols-3 gap-3">
-                  {([4, 6, 8] as BundleQuantity[]).map((qty) => {
+                  {[4, 6, 8].map((qty) => {
                     const isSelected = selectedQty === qty;
                     const tierBundle = calculateBundlePrice(selectedProd?.price || 27160, qty);
                     return (
@@ -475,7 +475,7 @@ export const PilatesReformerMonterrey: React.FC = () => {
           <div className="grid sm:grid-cols-3 gap-6">
             <Link to="/packs/estudio" className="p-6 rounded-xl bg-white border border-[#2A2624]/10 hover:border-[#2A2624] transition-all group">
               <h3 className="font-semibold text-[#2A2624] group-hover:text-[#EB4C42] mb-2">Pack para Estudios Nacional</h3>
-              <p className="text-xs text-[#5D5550] leading-relaxed">20% de descuento a partir de 8 camas de Pilates Reformer con entrega coordinada.</p>
+              <p className="text-xs text-[#5D5550] leading-relaxed">15% de descuento a partir de 8 camas de Pilates Reformer con entrega coordinada.</p>
             </Link>
             <Link to="/reformer-para-estudio" className="p-6 rounded-xl bg-white border border-[#2A2624]/10 hover:border-[#2A2624] transition-all group">
               <h3 className="font-semibold text-[#2A2624] group-hover:text-[#EB4C42] mb-2">Reformer para Estudio</h3>

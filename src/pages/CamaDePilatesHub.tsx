@@ -289,7 +289,7 @@ const CamaDePilatesHub: React.FC = () => {
                 Pack Estudios
               </h2>
               <p className="text-sm text-[#5D5550] font-light mb-6">
-                20% descuento en 8+ unidades.
+                15% descuento en 8+ unidades.
               </p>
               <span className="inline-flex items-center text-xs uppercase tracking-[0.2em] text-[#3E2723]/60 group-hover:text-[#2A2624] transition-colors">
                 Cotizar <ArrowRight className="ml-2 w-4 h-4" />

@@ -159,7 +159,7 @@ Hospitales privados integrando Pilates:
 
 > 💡 **¿Vas a abrir o crecer tu estudio en este boom?**  
 > Cada Reformer es un lugar más que vendes en cada clase. Más camas, más lugares por clase.  
-> • 20% de descuento desde 8 Reformers con el pack de estudio.  
+> • 15% de descuento desde 8 Reformers con el pack de estudio.  
 > • Roble, maple o aluminio, con garantía de 1 año.  
 > • Instalación y calibración en tu estudio, con envío a toda la República.  
 > [Calcula tu pack de estudio →](/packs/estudio) · [Cotiza por WhatsApp, sin compromiso →](/reformer-para-estudio)
@@ -198,7 +198,7 @@ El mercado de apps fitness en México:
 **Problema**: Reformers importados cuestan 60% más por aranceles
 
 **Soluciones**:
-- **Edelweiss Pilates**: Distribución y soporte en México, calidad alemana, 20% de descuento desde 8 Reformers
+- **Edelweiss Pilates**: Distribución y soporte en México, calidad alemana, 15% de descuento desde 8 Reformers
 - Mercado secundario certificado
 
 ### 🚧 Reto 3: Estacionalidad y Retención
@@ -241,7 +241,7 @@ En Edelweiss Pilates, hemos acompañado el crecimiento de más de **200 estudios
 - **Refacciones en 1 semana**
 
 ### 2. Descuento por Volumen
-- **20% de descuento** desde 8 Reformers
+- **15% de descuento** desde 8 Reformers
 
 <hub-list category="Comunidad Pilates México" limit="5" title="Recursos para emprendedores" />
 

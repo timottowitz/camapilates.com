@@ -9,6 +9,7 @@ import { motion } from 'framer-motion';
 import { MessageCircle } from 'lucide-react';
 import shopPolicy from '@/content/shop-policy.json';
 import { formatMXN } from '@/lib/shop/catalog';
+import { MAX_REFORMER_QUANTITY, calculateBundlePrice } from '@/lib/shop/bundles';
 
 const StudioPack: React.FC = () => {
   const origin = typeof window !== 'undefined' ? window.location.origin : 'https://camadepilates.com';
@@ -17,14 +18,15 @@ const StudioPack: React.FC = () => {
 
   const [qty, setQty] = useState(8);
   const unitPrice = TOWER.min; // MXN, cheapest studio reformer with tower in products.json
-  const discounted = Math.round(unitPrice * 0.8);
-  const subtotal = qty * discounted;
+  const pack = calculateBundlePrice(unitPrice, qty);
+  const discounted = pack.discountedUnitPrice;
+  const subtotal = pack.discountedTotalPrice;
 
   const faq = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: '¿Cuál es el descuento para estudios?', acceptedAnswer: { '@type': 'Answer', text: '20% de descuento a partir de 8 unidades.' } },
+      { '@type': 'Question', name: '¿Cuál es el descuento para estudios?', acceptedAnswer: { '@type': 'Answer', text: '15% de descuento a partir de 8 unidades.' } },
       { '@type': 'Question', name: '¿Coordinan instalación?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. Coordinamos entrega por lotes e instalación según agenda del estudio.' } },
       { '@type': 'Question', name: '¿Cuánto tarda la entrega?', acceptedAnswer: { '@type': 'Answer', text: 'Entregas dentro de México en 6 a 8 semanas según el modelo. Para pedidos voluminosos, confirmamos fecha de instalación.' } },
     ],
@@ -34,7 +36,7 @@ const StudioPack: React.FC = () => {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: 'Pack de Estudio Edelweiss (8+ Reformers)',
-    description: 'Pack para estudios con descuento del 20% a partir de 8 unidades. Instalación coordinada y garantía de 1 año.',
+    description: 'Pack para estudios con descuento del 15% a partir de 8 unidades. Instalación coordinada y garantía de 1 año.',
     brand: { '@type': 'Brand', name: 'Edelweiss Pilates' },
     sku: 'EW-STUDIO-PACK',
     image: [`${origin}/images/products/reformer-clasico-roble-torre-pl006a.webp`],
@@ -89,7 +91,7 @@ const StudioPack: React.FC = () => {
             <span className="not-italic font-light font-sans tracking-tight">con Excelencia.</span>
           </h1>
           <p className="text-lg text-[#5D5550] font-light max-w-2xl leading-relaxed">
-            <Link to="/packs/monterrey" className="underline hover:text-[#2A2624]">Pack para estudios</Link>: a partir de 8 <Link to="/blog/cama-de-pilates-guia-de-compra" className="underline hover:text-[#2A2624]">camas de Pilates Reformer</Link> obtén 20% de descuento. Coordinamos instalación, ofrecemos garantía de 1 año y repuestos en 1 semana. Envío a toda la República.
+            <Link to="/packs/monterrey" className="underline hover:text-[#2A2624]">Pack para estudios</Link>: a partir de 8 <Link to="/blog/cama-de-pilates-guia-de-compra" className="underline hover:text-[#2A2624]">camas de Pilates Reformer</Link> obtén 15% de descuento. Coordinamos instalación, ofrecemos garantía de 1 año y repuestos en 1 semana. Envío a toda la República.
           </p>
         </motion.div>
 
@@ -104,7 +106,7 @@ const StudioPack: React.FC = () => {
                   <div translate="no" className="notranslate text-3xl font-serif italic text-[#2A2624]">$ {formatMXN(unitPrice)} MXN</div>
                 </div>
                 <div>
-                  <div className="text-xs uppercase tracking-widest text-[#5D5550] mb-2">Precio Preferencial (-20%)</div>
+                  <div className="text-xs uppercase tracking-widest text-[#5D5550] mb-2">Precio Preferencial (-{pack.discountPercentage}%)</div>
                   <div translate="no" className="notranslate text-3xl font-serif italic text-[#3E2723]">$ {formatMXN(discounted)} MXN</div>
                 </div>
                 <div>
@@ -141,11 +143,11 @@ const StudioPack: React.FC = () => {
                     id="qty"
                     type="number"
                     min={8}
-                    max={50}
+                    max={MAX_REFORMER_QUANTITY}
                     value={qty}
                     onChange={(e) => {
                       const parsed = parseInt(e.target.value, 10);
-                      setQty(isNaN(parsed) ? 8 : Math.max(8, parsed));
+                      setQty(isNaN(parsed) ? 8 : Math.min(MAX_REFORMER_QUANTITY, Math.max(8, parsed)));
                     }}
                     className="w-24 rounded-none border-b border-[#2A2624] bg-transparent px-2 py-1 text-xl font-serif italic text-[#2A2624] focus:outline-none"
                   />
@@ -156,7 +158,7 @@ const StudioPack: React.FC = () => {
               <div className="mt-8 flex flex-col sm:flex-row gap-4 items-center justify-between bg-[#2A2624] text-white p-6 rounded-2xl shadow-md">
                 <div>
                   <p className="text-xs uppercase tracking-widest text-[#D9865B] font-bold">Pack Estudio Seleccionado ({qty} Camas)</p>
-                  <p className="text-sm text-white/80 font-light mt-0.5">Incluye 20% descuento, garantía comercial de 1 año y flete coordinado.</p>
+                  <p className="text-sm text-white/80 font-light mt-0.5">Incluye {pack.discountPercentage}% de descuento, garantía comercial de 1 año y flete coordinado.</p>
                 </div>
                 <a
                   href={`https://wa.me/525548468190?text=${encodeURIComponent(`Hola, me interesa cotizar el Pack de Estudio de ${qty} Reformers (Subtotal estimado: $${formatMXN(subtotal)} MXN). Quisiera asesoría de tiempos de entrega e instalación.`)}`}

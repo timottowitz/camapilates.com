@@ -4,7 +4,7 @@
 // This module is shared by the site and by the Convex functions that store the order, so it uses
 // relative imports only and touches nothing from the browser.
 import products from '../../content/products.json';
-import { calculateBundlePrice, isReformerBed, REFORMER_BUNDLES, type BundleQuantity } from './bundles';
+import { calculateBundlePrice, isReformerBed, MAX_REFORMER_QUANTITY } from './bundles';
 import { isPostalCodeFormat, stateForPostalCode } from '../shipping/postalCodes';
 import type { Product } from './types';
 
@@ -81,10 +81,12 @@ export function findProduct(slug: string): Product | undefined {
   return (products as Product[]).find((p) => p.slug === slug);
 }
 
-// Reformers are sold as one unit or as the studio packs; everything else by the piece.
+export function maxQuantity(product: Product): number {
+  return isReformerBed(product) ? MAX_REFORMER_QUANTITY : MAX_ACCESSORY_QUANTITY;
+}
+
 export function allowedQuantities(product: Product): number[] {
-  if (isReformerBed(product)) return REFORMER_BUNDLES.map((b) => b.quantity);
-  return Array.from({ length: MAX_ACCESSORY_QUANTITY }, (_, i) => i + 1);
+  return Array.from({ length: maxQuantity(product) }, (_, i) => i + 1);
 }
 
 export function hasUpholsteryChoice(product: Product): boolean {
@@ -97,7 +99,7 @@ export function priceOrder(product: Product, quantity: number): OrderPricing {
   }
   const listUnitPrice = Number(product.price);
   if (isReformerBed(product)) {
-    const pack = calculateBundlePrice(listUnitPrice, quantity as BundleQuantity);
+    const pack = calculateBundlePrice(listUnitPrice, quantity);
     return {
       quantity,
       unitPrice: pack.discountedUnitPrice,

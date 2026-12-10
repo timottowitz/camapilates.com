@@ -99,7 +99,7 @@ Según Herman (2017, p. 12), es crucial revisar la configuración de los resorte
 Los clásicos ofrecen esa resistencia orgánica alineada a la filosofía de Contrología de Joseph Pilates (1945, p. 34), mientras que los sistemas modernos brindan una tensión más uniforme. Finalmente, considera la logística: mover una cama profesional de madera sólida a ciudades como Monterrey o Guadalajara desde CDMX puede sumar entre $2,000 y $4,500 MXN al costo final, así que cotiza bien antes de dar el "tarjetazo".
 
 > 🏢 **¿Vas a dar clases o abrir tu propio estudio? Cada Reformer es un lugar más que vendes en cada clase.**  
-> • 20% de descuento desde 8 Reformers con el pack de estudio.  
+> • 15% de descuento desde 8 Reformers con el pack de estudio.  
 > • Roble, maple o aluminio, con garantía de 1 año.  
 > • Los instalamos y calibramos en tu estudio, con envío a toda la República.  
 > [Calcula tu pack de estudio →](/packs/estudio) · [Cotiza por WhatsApp, sin compromiso →](/reformer-para-estudio)

@@ -2,7 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, CircleCheck, Loader2, MessageCircle, Minus, Plus, TriangleAlert } from 'lucide-react';
 import type { Product } from '@/lib/shop/types';
-import { REFORMER_BUNDLES, isReformerBed } from '@/lib/shop/bundles';
+import { isReformerBed } from '@/lib/shop/bundles';
+import { QuantityPicker } from '@/components/shop/QuantityPicker';
 import {
   ACCESS_TYPES,
   CONTACT_CHANNELS,
@@ -10,9 +11,8 @@ import {
   PLACE_TYPES,
   QUOTE_RESPONSE_TIME,
   UPHOLSTERY_OPTIONS,
-  formatAmount,
   hasUpholsteryChoice,
-  priceOrder,
+  maxQuantity,
   type FieldErrors,
   type OrderContact,
   type OrderDelivery,
@@ -76,29 +76,12 @@ export function StepProduct({ product, draft, setDraft, onContinue }: StepProps 
 
       <div className="space-y-8">
         {isReformerBed(product) ? (
-          <ChoiceGroup
-            legend="¿Cuántos necesitas?"
-            name="quantity"
-            columns="one"
-            value={draft.quantity}
+          <QuantityPicker
+            basePrice={product.price}
+            currency={product.currency}
+            quantity={draft.quantity}
             onChange={setQuantity}
-            options={REFORMER_BUNDLES.map((bundle) => {
-              const pricing = priceOrder(product, bundle.quantity);
-              return {
-                value: bundle.quantity,
-                label: bundle.label,
-                detail: pricing.savings > 0
-                  ? <>{bundle.sublabel} · ahorras <span translate="no" className="notranslate">{formatAmount(pricing.savings, pricing.currency)}</span></>
-                  : bundle.sublabel,
-                aside: (
-                  <span translate="no" className="notranslate">
-                    <span className="block font-bold text-[#2A2624]">{formatAmount(pricing.unitPrice, pricing.currency)}</span>
-                    <span className="text-xs text-[#5D5550]">por unidad</span>
-                  </span>
-                ),
-              };
-            })}
-            hint={<>¿Otra cantidad? Escríbenos y armamos tu pack.</>}
+            max={maxQuantity(product)}
           />
         ) : (
           <div>

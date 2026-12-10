@@ -69,7 +69,7 @@ Algunos bancos en México permiten a sus tarjetahabientes convertir una compra y
 
 ### 3. Si tienes un estudio: el Reformer se paga con clases
 
-Para un estudio, un Reformer no es un gasto, es una herramienta de trabajo que genera ingresos. Cada clase que impartes en él recupera una parte de lo que costó. Para estimar en cuánto tiempo lo recuperas, haz la cuenta con tus propios números: precio por clase, clases por semana en cada equipo y ocupación promedio. Si vas a equipar un estudio completo, pregunta por nuestro descuento del 20% a partir de 8 Reformers.
+Para un estudio, un Reformer no es un gasto, es una herramienta de trabajo que genera ingresos. Cada clase que impartes en él recupera una parte de lo que costó. Para estimar en cuánto tiempo lo recuperas, haz la cuenta con tus propios números: precio por clase, clases por semana en cada equipo y ocupación promedio. Si vas a equipar un estudio completo, pregunta por nuestro descuento del 15% a partir de 8 Reformers.
 
 ### Costos que no aparecen en el precio de lista
 
@@ -97,7 +97,7 @@ Finalmente, ve esto como una inversión en salud pública personal. Como bien de
 
 Entendemos que la constancia y la disciplina son la verdadera inversión en tu salud física, y tener un equipo confiable en casa es el primer paso para lograrlo. A diferencia de marcas importadas que complican la logística, nosotros te damos soporte en México y refacciones en 1 semana.
 
-Cada Reformer se fabrica sobre pedido en 6 a 8 semanas e incluye 1 año de garantía. Si equipas un estudio, a partir de 8 Reformers tienes 20% de descuento. Contáctanos para cotizar el modelo que necesitas.
+Cada Reformer se fabrica sobre pedido en 6 a 8 semanas e incluye 1 año de garantía. Si equipas un estudio, a partir de 8 Reformers tienes 15% de descuento. Contáctanos para cotizar el modelo que necesitas.
 
 <hub-list category="Guías de compra" limit="6" title="Más contenidos relacionados" />
 

@@ -30,7 +30,7 @@ const CamaDePilatesEnVenta: React.FC = () => {
     mainEntity: [
       { '@type': 'Question', name: '¿Envían a todos los estados de México?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. Enviamos con flete asegurado a los 32 estados de la República Mexicana. Tiempo de entrega de 6 a 8 semanas según el modelo.' } },
       { '@type': 'Question', name: '¿Qué garantía ofrecen?', acceptedAnswer: { '@type': 'Answer', text: 'Garantía de 1 año. Repuestos en 1 semana y soporte en español.' } },
-      { '@type': 'Question', name: '¿Hay descuento para estudios?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. A partir de 8 unidades aplicamos 20% de descuento y podemos coordinar instalación.' } },
+      { '@type': 'Question', name: '¿Hay descuento para estudios?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. A partir de 8 unidades aplicamos 15% de descuento y podemos coordinar instalación.' } },
     ],
   };
 
@@ -251,7 +251,7 @@ const CamaDePilatesEnVenta: React.FC = () => {
               Para dueños de estudio
             </span>
             <h2 className="text-4xl md:text-5xl font-serif italic leading-tight mb-6">
-              20% descuento en 8+ unidades
+              15% descuento en 8+ unidades
             </h2>
             <p className="text-lg md:text-xl text-white/70 font-light mb-10 leading-relaxed">
               Coordinamos instalación, entrega por lotes y soporte prioritario para tu estudio.
@@ -264,7 +264,7 @@ const CamaDePilatesEnVenta: React.FC = () => {
                 Ver packs para estudio
               </Link>
               <a
-                href={`https://wa.me/525548468190?text=${encodeURIComponent("Hola, me interesa la promoción del 20% de descuento en 8+ unidades de Reformers para mi estudio. Quisiera cotización formal y tiempos de entrega.")}`}
+                href={`https://wa.me/525548468190?text=${encodeURIComponent("Hola, me interesa la promoción del 15% de descuento en 8+ unidades de Reformers para mi estudio. Quisiera cotización formal y tiempos de entrega.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-rybbit-event="click_en_venta_studio_pack_whatsapp"

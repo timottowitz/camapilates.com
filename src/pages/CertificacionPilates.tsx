@@ -1355,7 +1355,7 @@ export const CertificacionPilates: React.FC = () => {
               </h2>
               <p className="text-neutral-600 leading-relaxed mb-8">
                 Reformers profesionales Edelweiss de madera noble, con resortes alemanes. A partir de 8 Reformers,
-                el pack de estudio lleva 20% de descuento.
+                el pack de estudio lleva 15% de descuento.
               </p>
               <div className="flex flex-wrap gap-4">
                 <Link
@@ -1375,7 +1375,7 @@ export const CertificacionPilates: React.FC = () => {
 
             <div className="grid grid-cols-2 gap-4">
               <div className="bg-[#F8F8F6] p-6 rounded-2xl border border-neutral-200">
-                <div className="text-3xl font-mono font-bold text-neutral-900 mb-1">20%</div>
+                <div className="text-3xl font-mono font-bold text-neutral-900 mb-1">15%</div>
                 <p className="text-xs text-neutral-500">Descuento desde 8 Reformers</p>
               </div>
               <div className="bg-[#F8F8F6] p-6 rounded-2xl border border-neutral-200">

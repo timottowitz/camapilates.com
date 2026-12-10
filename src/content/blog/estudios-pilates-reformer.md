@@ -64,7 +64,7 @@ Finalmente, observa la higiene y el ratio de alumnos. Las correas de manos y pie
 
 > 🏢 **¿Vas a abrir tu propio estudio? Dales a tus alumnas el equipo que esta guía les pide buscar.**  
 > Reformers de roble, maple o aluminio, con garantía de 1 año. Los instalamos y calibramos en tu estudio, en cualquier parte de la República.  
-> Desde 8 Reformers tienes 20% de descuento: cada Reformer es un lugar más que vendes en cada clase.  
+> Desde 8 Reformers tienes 15% de descuento: cada Reformer es un lugar más que vendes en cada clase.  
 > [Calcula tu pack de estudio →](/packs/estudio) · [Ver Reformers para estudio →](/reformer-para-estudio)
 
 ## 4. Análisis de Precios: Membresías vs. Home Studio

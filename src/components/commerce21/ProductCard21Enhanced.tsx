@@ -4,7 +4,7 @@ import type { Product } from '@/lib/shop/types';
 import { priceLabel } from '@/lib/shop/catalog';
 import { selectItem } from '@/lib/shop/analytics';
 import { useConvexAssets } from '@/lib/convexAssets';
-import { Info, Eye, MessageCircle, ArrowRight } from 'lucide-react';
+import { Info, Eye, ArrowRight } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipTrigger, TooltipProvider } from '@/components/ui/tooltip';
 import { Badge } from '@/components/ui/badge';
 
@@ -24,7 +24,7 @@ const ProductCard21Enhanced: React.FC<Props> = ({
 
   return (
     // The product link is stretched over the whole card from the title, instead of wrapping the
-    // card in an <a>: the WhatsApp and Mylo links inside would be anchors nested in an anchor.
+    // card in an <a>: the order and Mylo links inside would be anchors nested in an anchor.
     <article
       className="group relative bg-white rounded-[2.5rem] shadow-[0_2px_40px_-12px_rgba(0,0,0,0.08)] hover:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-500 overflow-hidden"
       onMouseEnter={() => setIsHovered(true)}
@@ -123,17 +123,14 @@ const ProductCard21Enhanced: React.FC<Props> = ({
               <span>{product.specs ? 'Ver medidas y detalles' : 'Ver detalles'}</span>
               <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
             </div>
-            <a
-              href={`https://wa.me/525548468190?text=${encodeURIComponent(`Hola, me interesa cotizar el modelo ${product.name} (${priceLabel(product.price)} MXN) con envío a mi código postal:`)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-rybbit-event="click_card_whatsapp_quote"
+            <Link
+              to={`/pedido/${product.slug}`}
+              data-rybbit-event="click_card_start_order"
               data-rybbit-prop-product={product.name}
-              className="relative z-10 w-full py-2 px-3 rounded-full bg-[#25D366]/10 hover:bg-[#25D366] text-[#128C7E] hover:text-white border border-[#25D366]/30 text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-all duration-200"
+              className="relative z-10 w-full py-2 px-3 rounded-full bg-[#EB4C42] hover:bg-[#D43D33] text-white text-[11px] uppercase tracking-[0.15em] font-bold flex items-center justify-center gap-1.5 transition-colors"
             >
-              <MessageCircle className="h-3.5 w-3.5" />
-              <span>Cotizar por WhatsApp</span>
-            </a>
+              Iniciar pedido
+            </Link>
           </div>
         </div>
       </div>

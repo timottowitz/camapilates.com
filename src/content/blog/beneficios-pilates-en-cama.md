@@ -47,7 +47,7 @@ Haz las cuentas: si optas por un equipo de gama media de unos $40,000 MXN, tu in
 
 > 🏠 **Un Reformer en casa se paga solo. En un estudio, cada Reformer es un lugar más que vendes en cada clase.**  
 > Nuestros Reformers son de roble, maple o aluminio, con garantía de 1 año y envío a toda la República.  
-> • **Para tu estudio:** desde 8 Reformers tienes 20% de descuento y los instalamos y calibramos en tu espacio. [Calcula tu pack de estudio →](/packs/estudio)  
+> • **Para tu estudio:** desde 8 Reformers tienes 15% de descuento y los instalamos y calibramos en tu espacio. [Calcula tu pack de estudio →](/packs/estudio)  
 > • **Para tu casa:** [Ver el Reformer para casa →](/reformer-para-casa)
 
 <see-also limit="3" />

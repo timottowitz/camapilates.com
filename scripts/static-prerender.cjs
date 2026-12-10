@@ -632,7 +632,7 @@ function buildCamaDePilatesPage(reformers, origin, prices) {
         </div>
         <div class="mt-4 md:mt-0 flex gap-2">
           <a href="/packs/estudio" class="text-xs font-bold text-stone-800 bg-white border border-stone-300 px-4 py-2 rounded-lg hover:bg-stone-50">
-            Packs de Estudio (hasta 20% Desc.)
+            Packs de Estudio (hasta 15% Desc.)
           </a>
         </div>
       </div>
@@ -1222,7 +1222,7 @@ function buildCamaDePilatesPrecioPage(reformers, origin, prices) {
               <span class="text-stone-400 group-open:rotate-45 transition-transform text-xl font-light">+</span>
             </summary>
             <div class="mt-3 text-stone-600 text-sm leading-relaxed border-t border-stone-200/60 pt-3">
-              Para estudio boutique ofrecemos camas fijas de madera maciza o aluminio aeroespacial de ${prices.home.min} a ${prices.home.max} MXN, modelos con torre de ${prices.tower.min} a ${prices.tower.max} MXN y Reformers multiestación de gimnasio de ${prices.gym.min} a ${prices.gym.max} MXN, con hasta 20% de descuento en packs de estudio. Todos con garantía directa de 1 año y tolerancias para uso comercial continuo de 8 a 10 horas diarias.
+              Para estudio boutique ofrecemos camas fijas de madera maciza o aluminio aeroespacial de ${prices.home.min} a ${prices.home.max} MXN, modelos con torre de ${prices.tower.min} a ${prices.tower.max} MXN y Reformers multiestación de gimnasio de ${prices.gym.min} a ${prices.gym.max} MXN, con hasta 15% de descuento en packs de estudio. Todos con garantía directa de 1 año y tolerancias para uso comercial continuo de 8 a 10 horas diarias.
             </div>
           </details>
           <details class="border border-stone-200 rounded-xl p-5 group bg-stone-50/50">
@@ -2185,7 +2185,7 @@ async function main() {
           name: '¿Cuál es el precio de una cama de Pilates de estudio profesional?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: `Para estudio boutique ofrecemos camas fijas de madera maciza o aluminio aeroespacial de ${prices.home.min} a ${prices.home.max} MXN, modelos con torre de ${prices.tower.min} a ${prices.tower.max} MXN y Reformers multiestación de gimnasio de ${prices.gym.min} a ${prices.gym.max} MXN, con hasta 20% de descuento en packs de estudio. Todos con garantía directa de 1 año y tolerancias para uso comercial continuo de 8 a 10 horas diarias.`
+            text: `Para estudio boutique ofrecemos camas fijas de madera maciza o aluminio aeroespacial de ${prices.home.min} a ${prices.home.max} MXN, modelos con torre de ${prices.tower.min} a ${prices.tower.max} MXN y Reformers multiestación de gimnasio de ${prices.gym.min} a ${prices.gym.max} MXN, con hasta 15% de descuento en packs de estudio. Todos con garantía directa de 1 año y tolerancias para uso comercial continuo de 8 a 10 horas diarias.`
           }
         },
         {
@@ -2352,7 +2352,7 @@ async function main() {
       </section>
       <section class="mt-12">
         <h2 class="text-2xl font-bold text-foreground">Después de certificarte: equipa tu estudio</h2>
-        <p class="mt-3 text-muted-foreground">La renta del local es la misma con 4 Reformers que con 8; lo que cambia es cuántas alumnas caben en cada clase. A partir de 8 Reformers, el pack de estudio lleva 20% de descuento, instalación y calibración en tu estudio y garantía de 1 año.</p>
+        <p class="mt-3 text-muted-foreground">La renta del local es la misma con 4 Reformers que con 8; lo que cambia es cuántas alumnas caben en cada clase. A partir de 8 Reformers, el pack de estudio lleva 15% de descuento, instalación y calibración en tu estudio y garantía de 1 año.</p>
         <p class="mt-3"><a href="/packs/estudio">Calcular mi pack de estudio</a> · <a href="/reformer-para-estudio">Reformers para estudio</a></p>
       </section>
     </main>`;
@@ -2704,7 +2704,7 @@ async function main() {
       body = `
       <section class="container mx-auto px-4 py-12">
         <h1 class="text-3xl font-bold text-gray-900 mb-4">${htmlEscape(meta.title)}</h1>
-        <p class="text-lg text-gray-600 max-w-2xl mb-6"><a href="/packs/monterrey" class="text-amber-800 underline">Pack para estudios</a>: a partir de 8 <a href="/blog/cama-de-pilates-guia-de-compra" class="text-amber-800 underline">camas de Pilates Reformer</a> obtén 20% de descuento. Instalación coordinada, garantía 1 año y repuestos en 1 semana.</p>
+        <p class="text-lg text-gray-600 max-w-2xl mb-6"><a href="/packs/monterrey" class="text-amber-800 underline">Pack para estudios</a>: a partir de 8 <a href="/blog/cama-de-pilates-guia-de-compra" class="text-amber-800 underline">camas de Pilates Reformer</a> obtén 15% de descuento. Instalación coordinada, garantía 1 año y repuestos en 1 semana.</p>
         <div class="flex flex-wrap gap-4 mt-6">
           <a href="/packs/monterrey" class="px-5 py-2.5 rounded-lg border border-gray-300 font-semibold hover:bg-gray-50">Pack Monterrey</a>
           <a href="/blog/cama-de-pilates-guia-de-compra" class="px-5 py-2.5 rounded-lg border border-gray-300 font-semibold hover:bg-gray-50">Guía de Compra</a>

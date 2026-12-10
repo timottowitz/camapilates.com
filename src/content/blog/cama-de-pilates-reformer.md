@@ -229,7 +229,7 @@ Para un análisis paso a paso de cada punto, revisa nuestra **[guía de compra d
 **En Edelweiss Pilates** ofrecemos:
 - Garantía de 1 año en todos nuestros equipos
 - Servicio técnico especializado en Ciudad de México
-- 20% de descuento para estudios a partir de 8 Reformers
+- 15% de descuento para estudios a partir de 8 Reformers
 
 ## Instalación y Espacio Requerido
 
@@ -512,7 +512,7 @@ El Reformer es **excelente para rehabilitación**, pero requiere:
 
 - **[Catálogo de Camas de Pilates en México](/cama-de-pilates):** Explora nuestros 10 modelos en madera maciza de roble/maple y aluminio aeroespacial desde **$17,426 MXN**.
 - **[Tabla de Precios](/cama-de-pilates/precio):** Desglose detallado de precios por modelo, transferencias SPEI y envíos asegurados.
-- **[Packs para Estudio hasta 20% OFF](/packs/estudio):** Descuento por unidad de ~10% con 4 camas, 16% con 6 y 20% con 8, con instalación técnica coordinada y capacitación.
+- **[Packs para Estudio hasta 15% OFF](/packs/estudio):** Descuento por unidad de 10% con 4 a 7 camas y 15% desde 8, con instalación técnica coordinada y capacitación.
 - **[Guía de Compra y Comparativas](/blog/cama-de-pilates-guia-de-compra):** Dimensiones mínimas requeridas, calibración de resortes alemanes y retorno de inversión.
 
 <hub-list category="Guías de compra" limit="6" title="Más guías sobre Camas de Pilates" />

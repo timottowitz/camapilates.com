@@ -428,14 +428,14 @@ const CamaDePilatesPrecio: React.FC = () => {
               Precio especial
             </span>
             <h2 className="text-4xl md:text-5xl font-serif italic leading-tight mb-6">
-              20% descuento en 8+ unidades
+              15% descuento en 8+ unidades
             </h2>
             <p className="text-lg md:text-xl text-white/70 font-light mb-10 leading-relaxed">
               Coordinamos instalación profesional y entrega por lotes para tu apertura.
             </p>
             <div className="flex flex-wrap justify-center items-center gap-4">
               <a
-                href={`https://wa.me/525548468190?text=${encodeURIComponent("Hola, me interesa la promoción del 20% de descuento en 8+ Reformers para mi estudio. Quisiera cotización formal y tiempos de entrega.")}`}
+                href={`https://wa.me/525548468190?text=${encodeURIComponent("Hola, me interesa la promoción del 15% de descuento en 8+ Reformers para mi estudio. Quisiera cotización formal y tiempos de entrega.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-rybbit-event="click_price_studio_pack_whatsapp"

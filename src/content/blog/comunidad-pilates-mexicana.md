@@ -60,7 +60,7 @@ La perla tapatía cuenta con **Culture Body Pilates Studio** como referente, con
 Monterrey destaca por albergar programas de formación de primer nivel y por su enfoque en Pilates para rehabilitación y acondicionamiento boutique, con alta demanda en zonas como San Pedro Garza García y Valle Oriente.
 
 > 🏢 **¿Ya das clases y quieres tu propio estudio en Monterrey, Querétaro o donde vivas?**  
-> Cada Reformer es un lugar más que vendes en cada clase. Desde 8 Reformers tienes 20% de descuento con el pack de estudio.  
+> Cada Reformer es un lugar más que vendes en cada clase. Desde 8 Reformers tienes 15% de descuento con el pack de estudio.  
 > Madera que dura años, garantía de 1 año y la instalación la hacemos nosotros, en cualquier parte de la República.  
 > [Calcula tu pack de estudio →](/packs/estudio) · [Ver Reformers para estudio →](/reformer-para-estudio)
 

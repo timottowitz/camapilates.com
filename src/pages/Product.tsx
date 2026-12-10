@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { ArrowRight, MessageCircle, ShieldCheck, CheckCircle2, Package, Phone, FileText } from 'lucide-react';
+import { ArrowRight, ShieldCheck, CheckCircle2, Package, Phone } from 'lucide-react';
 import { ReviewsPreview } from '@/components/ui/reviews-preview';
 import { Finishes, FINISHES } from '@/components/product/Finishes';
 import { Helmet } from 'react-helmet-async';
@@ -9,14 +9,13 @@ import { ContextualImage } from '@/components/ContextualImage';
 import type { FinishKey, Product } from '@/lib/shop/types';
 import { allProducts, formatMXN, getBySlug, toCategorySlug } from '@/lib/shop/catalog';
 import { beginCheckout, viewItem } from '@/lib/shop/analytics';
-import { productWhatsAppUrl } from '@/lib/shop/whatsapp';
 import { EnhancedGallery } from '@/components/commerce21/EnhancedGallery';
 import { StickyMobileCTA } from '@/components/commerce21/StickyMobileCTA';
 import LuxuryLayout from '@/components/layout/LuxuryLayout';
 import BackLink from '@/components/ui/back-link';
 import { motion } from 'framer-motion';
-import { isReformerBed, calculateBundlePrice, type BundleQuantity } from '@/lib/shop/bundles';
-import { BundleSelector } from '@/components/shop/BundleSelector';
+import { isReformerBed, calculateBundlePrice, MAX_REFORMER_QUANTITY } from '@/lib/shop/bundles';
+import { QuantityPicker } from '@/components/shop/QuantityPicker';
 import productInternalLinks from '@/content/product-internal-links.json';
 import shopPolicy from '@/content/shop-policy.json';
 
@@ -29,7 +28,7 @@ const ProductPage: React.FC = () => {
 
   const [finish, setFinish] = useState<FinishKey>('walnut');
   const [agg, setAgg] = useState<{ ratingValue: string; reviewCount: number } | undefined>(undefined);
-  const [selectedQuantity, setSelectedQuantity] = useState<BundleQuantity>(1);
+  const [selectedQuantity, setSelectedQuantity] = useState(1);
 
   const isReformer = useMemo(() => isReformerBed(safeProd), [safeProd]);
 
@@ -78,7 +77,6 @@ const ProductPage: React.FC = () => {
   }, [basePriceToShow, isReformer, selectedQuantity]);
 
   const priceToShow = bundleCalc.quantity > 1 ? bundleCalc.discountedTotalPrice.toString() : basePriceToShow;
-  const buyWhatsAppUrl = productWhatsAppUrl(safeProd, basePriceToShow, displaySku, isReformer ? bundleCalc : undefined);
   const orderUrl = `/pedido/${safeProd.slug}?cantidad=${selectedQuantity}`;
 
   const productSchema = {
@@ -311,17 +309,19 @@ const ProductPage: React.FC = () => {
               {bundleCalc.quantity > 1 ? (
                 <div className="space-y-1">
                   <p className="text-xs font-medium text-[#2A2624]">
-                    Paquete de <span translate="no" className="notranslate">{bundleCalc.quantity}</span> Unidades · <span translate="no" className="notranslate font-bold text-[#3E2723]">${formatMXN(bundleCalc.discountedUnitPrice)} {prod.currency} / unidad</span>
+                    <span translate="no" className="notranslate">{bundleCalc.quantity}</span> unidades · <span translate="no" className="notranslate font-bold text-[#3E2723]">${formatMXN(bundleCalc.discountedUnitPrice)} {prod.currency} / unidad</span>
                   </p>
-                  <p className="text-xs text-[#5D5550]">
-                    Precio regular sin descuento: <span translate="no" className="notranslate line-through">${formatMXN(bundleCalc.originalTotalPrice)} {prod.currency}</span> ·{' '}
-                    <span className="font-bold text-emerald-700">
-                      Ahorras{' '}
-                      <span translate="no" className="notranslate">
-                        ${formatMXN(bundleCalc.totalSavings)} {prod.currency}
+                  {bundleCalc.totalSavings > 0 && (
+                    <p className="text-xs text-[#5D5550]">
+                      Precio regular sin descuento: <span translate="no" className="notranslate line-through">${formatMXN(bundleCalc.originalTotalPrice)} {prod.currency}</span> ·{' '}
+                      <span className="font-bold text-emerald-700">
+                        Ahorras{' '}
+                        <span translate="no" className="notranslate">
+                          ${formatMXN(bundleCalc.totalSavings)} {prod.currency}
+                        </span>
                       </span>
-                    </span>
-                  </p>
+                    </p>
+                  )}
                 </div>
               ) : (
                 <p className="text-xs text-[#5D5550]">
@@ -332,12 +332,12 @@ const ProductPage: React.FC = () => {
 
             {isReformer && (
               <div>
-                <BundleSelector
+                <QuantityPicker
                   basePrice={basePriceToShow}
                   currency={prod.currency}
-                  selectedQuantity={selectedQuantity}
-                  onSelectQuantity={(q) => setSelectedQuantity(q)}
-                  productName={prod.name}
+                  quantity={selectedQuantity}
+                  onChange={setSelectedQuantity}
+                  max={MAX_REFORMER_QUANTITY}
                 />
               </div>
             )}
@@ -368,27 +368,6 @@ const ProductPage: React.FC = () => {
                   Sin pago hoy. Te cotizamos el envío a tu código postal.
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
-                  <a
-                    href={buyWhatsAppUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-rybbit-event="click_product_whatsapp_buy"
-                    data-rybbit-prop-sku={displaySku}
-                    className="flex items-center justify-center gap-1.5 px-4 py-3 border border-[#25D366]/40 bg-[#25D366]/10 rounded-full text-[10px] uppercase tracking-[0.15em] text-[#128C7E] hover:bg-[#25D366] hover:text-white transition-colors font-bold text-center"
-                  >
-                    <MessageCircle className="w-3.5 h-3.5" /> WhatsApp
-                  </a>
-                  <a
-                    href={`${buyWhatsAppUrl}%20Quisiera%20solicitar%20una%20cotizaci%C3%B3n%20formal%20en%20PDF%20con%20desglose%20de%20IVA%20y%20flete.`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-rybbit-event="click_product_whatsapp_quote_pdf"
-                    className="flex items-center justify-center gap-1.5 px-4 py-3 border border-[#2A2624]/20 rounded-full text-[10px] uppercase tracking-[0.15em] text-[#2A2624] hover:bg-[#2A2624] hover:text-[#EAE8E4] transition-colors font-medium text-center"
-                  >
-                    <FileText className="w-3.5 h-3.5" /> Cotización PDF
-                  </a>
-                </div>
                 <a
                   href="tel:+525548468190"
                   data-rybbit-event="click_product_call"
@@ -540,10 +519,9 @@ const ProductPage: React.FC = () => {
       </div>
 
       <StickyMobileCTA
-        productName={bundleCalc.quantity > 1 ? `${prod.name} (Pack ${bundleCalc.quantity}x)` : prod.name}
+        productName={bundleCalc.quantity > 1 ? `${prod.name} (${bundleCalc.quantity}x)` : prod.name}
         price={Number(priceToShow)}
         currency={prod.currency}
-        whatsappUrl={buyWhatsAppUrl}
         orderUrl={orderUrl}
         onStartOrder={() => beginCheckout({ product: prod })}
         warranty={prod.warranty}
