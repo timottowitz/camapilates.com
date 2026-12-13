@@ -536,7 +536,7 @@ function buildCamaDePilatesPage(reformers, origin, prices) {
     const badge = p.bestSeller
       ? `<span class="inline-block bg-amber-100 text-amber-900 text-xs font-semibold px-2.5 py-1 rounded-full uppercase tracking-wider mb-2">Más Vendido</span>`
       : '';
-    const waUrl = `https://wa.me/525548468190?text=${encodeURIComponent('Hola, me interesa información y cotización de la cama ' + p.name)}`;
+    const waUrl = `https://wa.me/523222787690?text=${encodeURIComponent('Hola, me interesa información y cotización de la cama ' + p.name)}`;
 
     return `
     <article class="bg-white border border-stone-200 rounded-2xl p-6 flex flex-col justify-between hover:shadow-xl transition-shadow duration-300">
@@ -589,7 +589,7 @@ function buildCamaDePilatesPage(reformers, origin, prices) {
           <a href="#catalogo" class="rounded-full bg-stone-900 text-white px-8 py-4 text-xs font-bold uppercase tracking-widest hover:bg-stone-800 transition-all shadow-md">
             Ver Catálogo de Camas (${reformers.length} Modelos) ↓
           </a>
-          <a href="https://wa.me/525548468190?text=${encodeURIComponent('Hola, me interesa recibir asesoría y cotización para una cama de Pilates Reformer en México.')}" target="_blank" rel="noopener noreferrer" class="rounded-full bg-emerald-700 text-white px-8 py-4 text-xs font-bold uppercase tracking-widest hover:bg-emerald-800 transition-all shadow-md">
+          <a href="https://wa.me/523222787690?text=${encodeURIComponent('Hola, me interesa recibir asesoría y cotización para una cama de Pilates Reformer en México.')}" target="_blank" rel="noopener noreferrer" class="rounded-full bg-emerald-700 text-white px-8 py-4 text-xs font-bold uppercase tracking-widest hover:bg-emerald-800 transition-all shadow-md">
             Cotizar por WhatsApp →
           </a>
           <a href="/cama-de-pilates/precio" class="rounded-full border border-stone-300 bg-white text-stone-800 px-8 py-4 text-xs font-bold uppercase tracking-widest hover:bg-stone-50 transition-all">
@@ -1042,7 +1042,7 @@ function buildCamaDePilatesPrecioPage(reformers, origin, prices) {
           <a href="/cama-de-pilates" class="rounded-full bg-stone-900 text-white px-8 py-4 text-xs font-bold uppercase tracking-widest hover:bg-stone-800 transition-all shadow-md">
             Ver Modelos y Comprar en /cama-de-pilates →
           </a>
-          <a href="https://wa.me/525548468190?text=${encodeURIComponent('Hola, me gustaría cotizar una cama de Pilates Reformer con envío en México.')}" target="_blank" rel="noopener noreferrer" class="rounded-full bg-emerald-700 text-white px-8 py-4 text-xs font-bold uppercase tracking-widest hover:bg-emerald-800 transition-all shadow-md">
+          <a href="https://wa.me/523222787690?text=${encodeURIComponent('Hola, me gustaría cotizar una cama de Pilates Reformer con envío en México.')}" target="_blank" rel="noopener noreferrer" class="rounded-full bg-emerald-700 text-white px-8 py-4 text-xs font-bold uppercase tracking-widest hover:bg-emerald-800 transition-all shadow-md">
             Cotizar por WhatsApp
           </a>
         </div>
@@ -2395,7 +2395,7 @@ async function main() {
 
         <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:48px;">
           <a href="/certificacion-pilates/webinar" style="display:inline-block;background:#111;color:#fff;padding:14px 28px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;text-transform:uppercase;letter-spacing:1px;">Pre-reservar Cupo Oficial ($400 MXN) →</a>
-          <a href="https://wa.me/525548468190?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Curso%20B%C3%A1sico%20(28h)%20y%20Certificaci%C3%B3n%20Completa%20(48h)" style="display:inline-block;background:#fff;border:1px solid #D1D5DB;color:#111;padding:14px 28px;border-radius:999px;font-size:13px;font-weight:600;text-decoration:none;text-transform:uppercase;letter-spacing:1px;">Consultar por WhatsApp</a>
+          <a href="https://wa.me/523222787690?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Curso%20B%C3%A1sico%20(28h)%20y%20Certificaci%C3%B3n%20Completa%20(48h)" style="display:inline-block;background:#fff;border:1px solid #D1D5DB;color:#111;padding:14px 28px;border-radius:999px;font-size:13px;font-weight:600;text-decoration:none;text-transform:uppercase;letter-spacing:1px;">Consultar por WhatsApp</a>
           <a href="/app" style="display:inline-block;background:#ECECE9;border:1px solid #D1D5DB;color:#111;padding:14px 28px;border-radius:999px;font-size:13px;font-weight:600;text-decoration:none;text-transform:uppercase;letter-spacing:1px;">Campus Alumnas & Foros</a>
         </div>
 
@@ -2476,7 +2476,7 @@ async function main() {
       ogImage: `${origin}/images/cities/${c.key}.webp`,
       ogType: 'website'
     };
-    const certFormUrl = process.env.CERT_FORM_URL || process.env.VITE_AIRTABLE_CERT_FORM_URL || `https://wa.me/525548468190?text=${encodeURIComponent('Hola, quiero hacer mi pre-registro para la certificación de Pilates en ' + c.shortName)}`;
+    const certFormUrl = process.env.CERT_FORM_URL || process.env.VITE_AIRTABLE_CERT_FORM_URL || `https://wa.me/523222787690?text=${encodeURIComponent('Hola, quiero hacer mi pre-registro para la certificación de Pilates en ' + c.shortName)}`;
     const directoryLink = c.directorySlug
       ? `<a href="/estudios-de-pilates/${c.directorySlug}">Ver clases y estudios en ${c.shortName}</a>`
       : '';
@@ -2496,7 +2496,7 @@ async function main() {
         <p class="mt-4 text-lg text-muted-foreground max-w-2xl">Compara opciones de formación en Reformer y Mat en ${c.shortName}. Antes de inscribirte, confirma el respaldo del programa, las horas de práctica, la evaluación y el costo total.</p>
         ${cohortAlert}
         <div class="mt-6 flex flex-wrap gap-3">
-          <a href="https://wa.me/525548468190?text=${encodeURIComponent('Hola, quiero información sobre la certificación de Pilates en ' + c.shortName)}" class="inline-flex items-center px-5 py-3 rounded-md bg-primary text-primary-foreground">Solicitar información</a>
+          <a href="https://wa.me/523222787690?text=${encodeURIComponent('Hola, quiero información sobre la certificación de Pilates en ' + c.shortName)}" class="inline-flex items-center px-5 py-3 rounded-md bg-primary text-primary-foreground">Solicitar información</a>
           ${offerOwnCourses ? `<a href="/certificacion-pilates/webinar" class="inline-flex items-center px-5 py-3 rounded-md border border-foreground text-foreground">Pre-Webinar 26 Sep</a>
           <a href="${certFormUrl}" class="inline-flex items-center px-5 py-3 rounded-md border border-foreground text-foreground">Pre-inscripción</a>` : `<a href="/certificacion-pilates" class="inline-flex items-center px-5 py-3 rounded-md border border-foreground text-foreground">Directorio nacional</a>`}
         </div>
@@ -2581,7 +2581,7 @@ async function main() {
       <h2 class="text-2xl md:text-3xl font-serif italic mb-4 text-stone-900">Apartar Lugar en el Info Day Gratuito</h2>
       <p class="text-stone-600 mb-8 max-w-xl mx-auto font-light">Sesión informativa en vivo con Gabi y Laura Munive el Sábado 26 de Septiembre a las 11:00 AM CST para explicar los próximos cursos de certificación (28h / 48h) y resolver tus dudas.</p>
       <div class="flex flex-wrap justify-center gap-4">
-        <a href="https://wa.me/525548468190?text=${encodeURIComponent('Hola, quiero apartar mi lugar en el Info Day del 26 de Septiembre para conocer los próximos cursos de certificación de Pilates Reformer.')}" class="px-8 py-4 rounded-full bg-stone-900 text-white text-xs uppercase tracking-widest font-semibold hover:bg-stone-800 transition-colors">Apartar mi lugar por WhatsApp →</a>
+        <a href="https://wa.me/523222787690?text=${encodeURIComponent('Hola, quiero apartar mi lugar en el Info Day del 26 de Septiembre para conocer los próximos cursos de certificación de Pilates Reformer.')}" class="px-8 py-4 rounded-full bg-stone-900 text-white text-xs uppercase tracking-widest font-semibold hover:bg-stone-800 transition-colors">Apartar mi lugar por WhatsApp →</a>
         <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Info Day: Próximos Cursos Certificación Pilates Reformer')}&dates=20260926T170000Z/20260926T181500Z&details=${encodeURIComponent('Sesión informativa online en vivo con Gabi y Laura Munive para explicar los próximos cursos.')}" target="_blank" rel="noopener noreferrer" class="px-6 py-4 rounded-full border border-stone-300 text-stone-700 text-xs uppercase tracking-widest hover:bg-stone-50 transition-colors">Agregar al Calendario</a>
       </div>
     </section>`;

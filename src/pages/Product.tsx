@@ -369,11 +369,11 @@ const ProductPage: React.FC = () => {
                 </div>
 
                 <a
-                  href="tel:+525548468190"
+                  href="tel:+523222787690"
                   data-rybbit-event="click_product_call"
                   className="inline-flex items-center justify-center gap-1.5 self-center text-xs text-[#5D5550] underline decoration-[#2A2624]/20 underline-offset-4 hover:text-[#2A2624]"
                 >
-                  <Phone className="w-3.5 h-3.5" /> O llámanos al +52 55 4846 8190
+                  <Phone className="w-3.5 h-3.5" /> O llámanos al +52 322 278 7690
                 </a>
 
                 {/* Risk Reversals & FUD Busters */}

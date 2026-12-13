@@ -157,7 +157,7 @@ const CamaDePilatesEnVenta: React.FC = () => {
                     Ver detalles <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </span>
                   <a
-                    href={`https://wa.me/525548468190?text=${encodeURIComponent(`Hola, me interesa cotizar un Reformer para mi estudio de Pilates (con torre desde ${priceLabel(TOWER.min)} MXN). ¿Qué opciones de tapicería y flete tienen?`)}`}
+                    href={`https://wa.me/523222787690?text=${encodeURIComponent(`Hola, me interesa cotizar un Reformer para mi estudio de Pilates (con torre desde ${priceLabel(TOWER.min)} MXN). ¿Qué opciones de tapicería y flete tienen?`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => e.stopPropagation()}
@@ -210,7 +210,7 @@ const CamaDePilatesEnVenta: React.FC = () => {
                     Ver detalles <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </span>
                   <a
-                    href={`https://wa.me/525548468190?text=${encodeURIComponent(`Hola, me interesa cotizar un Reformer para mi hogar (desde ${CATALOG_MIN} MXN). ¿Cuál es el tiempo de entrega?`)}`}
+                    href={`https://wa.me/523222787690?text=${encodeURIComponent(`Hola, me interesa cotizar un Reformer para mi hogar (desde ${CATALOG_MIN} MXN). ¿Cuál es el tiempo de entrega?`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => e.stopPropagation()}
@@ -264,7 +264,7 @@ const CamaDePilatesEnVenta: React.FC = () => {
                 Ver packs para estudio
               </Link>
               <a
-                href={`https://wa.me/525548468190?text=${encodeURIComponent("Hola, me interesa la promoción del 15% de descuento en 8+ unidades de Reformers para mi estudio. Quisiera cotización formal y tiempos de entrega.")}`}
+                href={`https://wa.me/523222787690?text=${encodeURIComponent("Hola, me interesa la promoción del 15% de descuento en 8+ unidades de Reformers para mi estudio. Quisiera cotización formal y tiempos de entrega.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-rybbit-event="click_en_venta_studio_pack_whatsapp"

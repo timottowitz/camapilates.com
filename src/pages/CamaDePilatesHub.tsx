@@ -149,7 +149,7 @@ const CamaDePilatesHub: React.FC = () => {
               Ver catálogo de camas <ArrowRight className="w-4 h-4" />
             </Link>
             <a
-              href={`https://wa.me/525548468190?text=${encodeURIComponent('Hola, leí la guía de camas de Pilates en camadepilates.com y quisiera asesoría para elegir el modelo adecuado con flete a mi ciudad.')}`}
+              href={`https://wa.me/523222787690?text=${encodeURIComponent('Hola, leí la guía de camas de Pilates en camadepilates.com y quisiera asesoría para elegir el modelo adecuado con flete a mi ciudad.')}`}
               target="_blank"
               rel="noopener noreferrer"
               data-rybbit-event="click_hub_whatsapp_advisory"

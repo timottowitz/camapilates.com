@@ -259,7 +259,7 @@ export const PreRegistrationModal: React.FC<PreRegistrationModalProps> = ({
                     Pre-reservar Lugar con $400 MXN (1 de 12)
                   </a>
                   <a
-                    href={`https://wa.me/525548468190?text=${encodeURIComponent(`Hola, acabo de registrarme a la lista de espera para la Certificación en ${cohortCityName} para los próximos cursos. ¿Me comparten los detalles?`)}`}
+                    href={`https://wa.me/523222787690?text=${encodeURIComponent(`Hola, acabo de registrarme a la lista de espera para la Certificación en ${cohortCityName} para los próximos cursos. ¿Me comparten los detalles?`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 w-full py-2.5 bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-lg text-xs font-semibold uppercase tracking-wider transition-colors"
@@ -343,7 +343,7 @@ export const PreRegistrationModal: React.FC<PreRegistrationModalProps> = ({
                   <span className="text-xs text-emerald-950 font-medium">¿Prefieres atención inmediata?</span>
                 </div>
                 <a
-                  href={`https://wa.me/525548468190?text=${encodeURIComponent(`Hola, quiero información y apartar mi lugar para la Certificación de Pilates en ${cohortCityName || defaultCity || 'México'}.`)}`}
+                  href={`https://wa.me/523222787690?text=${encodeURIComponent(`Hola, quiero información y apartar mi lugar para la Certificación de Pilates en ${cohortCityName || defaultCity || 'México'}.`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-rybbit-event="click_preregister_modal_whatsapp_fast"

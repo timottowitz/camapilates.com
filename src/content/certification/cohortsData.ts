@@ -99,7 +99,7 @@ export const WEBINAR_INFO = {
       topic: "Sesión de preguntas y respuestas en directo con Gabi y Laura Munive sobre los próximos cursos."
     }
   ],
-  whatsappSupportNumber: "525548468190",
+  whatsappSupportNumber: "523222787690",
   whatsappMessage: "Hola, me registré al Info Day de certificación con Gabi y Laura Munive. Quiero confirmar mi acceso e información sobre los próximos cursos.",
 };
 
@@ -438,7 +438,7 @@ export function getGoogleCalendarUrl(): string {
     "Sesión informativa online en vivo 100% gratuita con Gabi y Laura Munive.\\n\\n" +
     "Conoce a fondo los próximos Cursos de Pilates Reformer (Curso Básico 28h / Curso Completo 48h), el plan de estudios, las fechas en Querétaro y Monterrey y cómo reservar tu lugar.\\n\\n" +
     "El enlace de acceso se enviará por WhatsApp y correo antes de iniciar.\\n" +
-    "Contacto WhatsApp: https://wa.me/525548468190"
+    "Contacto WhatsApp: https://wa.me/523222787690"
   );
   const location = encodeURIComponent("Online en Vivo (Info Day)");
   const dates = "20260926T170000Z/20260926T181500Z"; // 11:00 AM CST is 17:00 UTC

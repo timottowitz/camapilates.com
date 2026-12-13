@@ -306,7 +306,7 @@ export const CertificacionWebinar: React.FC = () => {
               </div>
 
               <div className="mt-8 pt-6 border-t border-gray-100 text-xs text-gray-500">
-                ¿Dudas? Escríbenos a <a href="mailto:valery@camadepilates.com" className="underline">valery@camadepilates.com</a> o por WhatsApp al +52 55 4846 8190.
+                ¿Dudas? Escríbenos a <a href="mailto:valery@camadepilates.com" className="underline">valery@camadepilates.com</a> o por WhatsApp al +52 322 278 7690.
               </div>
             </div>
           )}

@@ -89,7 +89,7 @@ const ReformerParaEstudio: React.FC = () => {
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <a
-                href={`https://wa.me/525548468190?text=${encodeURIComponent("Hola, me interesa equipar un estudio de Pilates en México. Quisiera asesoría técnica en modelos, cotización por volumen y tiempos de entrega.")}`}
+                href={`https://wa.me/523222787690?text=${encodeURIComponent("Hola, me interesa equipar un estudio de Pilates en México. Quisiera asesoría técnica en modelos, cotización por volumen y tiempos de entrega.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-rybbit-event="click_studio_hero_whatsapp"
@@ -180,7 +180,7 @@ const ReformerParaEstudio: React.FC = () => {
                       <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                     <a
-                      href={`https://wa.me/525548468190?text=${encodeURIComponent(`Hola, me interesa cotizar el modelo ${product.name} para equipar mi estudio (solicito precio por volumen, flete y tiempos de entrega).`)}`}
+                      href={`https://wa.me/523222787690?text=${encodeURIComponent(`Hola, me interesa cotizar el modelo ${product.name} para equipar mi estudio (solicito precio por volumen, flete y tiempos de entrega).`)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       data-rybbit-event="click_studio_card_whatsapp"
@@ -210,7 +210,7 @@ const ReformerParaEstudio: React.FC = () => {
               </p>
             </div>
             <a
-              href={`https://wa.me/525548468190?text=${encodeURIComponent("Hola, estoy planeando un proyecto de estudio de Pilates y quisiera asesoría técnica de distribución de espacio y cotización de equipos.")}`}
+              href={`https://wa.me/523222787690?text=${encodeURIComponent("Hola, estoy planeando un proyecto de estudio de Pilates y quisiera asesoría técnica de distribución de espacio y cotización de equipos.")}`}
               target="_blank"
               rel="noopener noreferrer"
               data-rybbit-event="click_studio_project_whatsapp"

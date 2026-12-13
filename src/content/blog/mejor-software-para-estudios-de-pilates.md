@@ -249,7 +249,7 @@ Asegúrate de que tu software bloquee automáticamente esos 10 a 15 minutos entr
 
 > 📦 **¿Planeas abrir o renovar tu estudio con 5 a 12+ Reformers?**  
 > En CAMA Pilates equipamos estudios en todo México con [Packs de Estudio con 15% de Descuento](/packs/estudio), 1 año de garantía y facturación fiscal (CFDI).  
-> 👉 [Hablar con un Asesor de Estudios por WhatsApp](https://wa.me/525548468190?text=Hola,%20le%C3%AD%20el%20art%C3%ADculo%20de%20software%20para%20estudios%20y%20quisiera%20cotizaci%C3%B3n%20para%20equipar%20mi%20estudio%20con%20Reformers.)
+> 👉 [Hablar con un Asesor de Estudios por WhatsApp](https://wa.me/523222787690?text=Hola,%20le%C3%AD%20el%20art%C3%ADculo%20de%20software%20para%20estudios%20y%20quisiera%20cotizaci%C3%B3n%20para%20equipar%20mi%20estudio%20con%20Reformers.)
 
 <hub-list category="Estudio" limit="5" title="Más guías y artículos para emprendedores de Pilates" />
 

@@ -363,5 +363,5 @@ La elección correcta de un reformer de Pilates va más allá de sus beneficios 
 
 ¿Tienes dudas sobre cómo acomodar tu reformer o necesitas calcular las medidas exactas de tu espacio?
 
-👉 **[Chatear por WhatsApp con un Especialista Técnico de Edelweiss](https://wa.me/525548468190?text=Hola%2C%20le%C3%AD%20la%20gu%C3%ADa%20de%20dimensiones%20en%20camadepilates.com%20y%20quisiera%20asesor%C3%ADa%20para%20calcular%20el%20espacio%20de%20mi%20reformer.)** (Respuesta inmediata en horario comercial).
+👉 **[Chatear por WhatsApp con un Especialista Técnico de Edelweiss](https://wa.me/523222787690?text=Hola%2C%20le%C3%AD%20la%20gu%C3%ADa%20de%20dimensiones%20en%20camadepilates.com%20y%20quisiera%20asesor%C3%ADa%20para%20calcular%20el%20espacio%20de%20mi%20reformer.)** (Respuesta inmediata en horario comercial).
 

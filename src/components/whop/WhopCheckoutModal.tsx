@@ -350,7 +350,7 @@ export const WhopCheckoutModal: React.FC<WhopCheckoutModalProps> = ({
 
                   <div className="pt-5 mt-4 border-t border-emerald-200">
                     <a
-                      href={`https://wa.me/525548468190?text=${encodeURIComponent(`Hola, quiero apartar mi lugar para la Certificación en ${cohort.includes('monterrey') ? 'Monterrey' : 'Querétaro'} (${activePlan.name}) con los $400 MXN de pre-reserva.`)}`}
+                      href={`https://wa.me/523222787690?text=${encodeURIComponent(`Hola, quiero apartar mi lugar para la Certificación en ${cohort.includes('monterrey') ? 'Monterrey' : 'Querétaro'} (${activePlan.name}) con los $400 MXN de pre-reserva.`)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       data-rybbit-event="click_whop_modal_whatsapp_apartar"

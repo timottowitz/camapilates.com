@@ -233,7 +233,7 @@ const CamaDePilatesPrecio: React.FC = () => {
             </ul>
             <div className="space-y-3">
               <a
-                href={`https://wa.me/525548468190?text=${encodeURIComponent(`Hola, me interesa cotizar un Reformer para casa (desde ${CATALOG_MIN} MXN). ¿Cuál sería el costo de flete a mi código postal?`)}`}
+                href={`https://wa.me/523222787690?text=${encodeURIComponent(`Hola, me interesa cotizar un Reformer para casa (desde ${CATALOG_MIN} MXN). ¿Cuál sería el costo de flete a mi código postal?`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-rybbit-event="click_price_home_whatsapp"
@@ -286,7 +286,7 @@ const CamaDePilatesPrecio: React.FC = () => {
             </ul>
             <div className="space-y-3">
               <a
-                href={`https://wa.me/525548468190?text=${encodeURIComponent(`Hola, me interesa cotizar camas Reformer para mi estudio de Pilates (con torre desde ${priceLabel(TOWER.min)} MXN). Solicito cotización con descuento por volumen.`)}`}
+                href={`https://wa.me/523222787690?text=${encodeURIComponent(`Hola, me interesa cotizar camas Reformer para mi estudio de Pilates (con torre desde ${priceLabel(TOWER.min)} MXN). Solicito cotización con descuento por volumen.`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-rybbit-event="click_price_studio_whatsapp"
@@ -435,7 +435,7 @@ const CamaDePilatesPrecio: React.FC = () => {
             </p>
             <div className="flex flex-wrap justify-center items-center gap-4">
               <a
-                href={`https://wa.me/525548468190?text=${encodeURIComponent("Hola, me interesa la promoción del 15% de descuento en 8+ Reformers para mi estudio. Quisiera cotización formal y tiempos de entrega.")}`}
+                href={`https://wa.me/523222787690?text=${encodeURIComponent("Hola, me interesa la promoción del 15% de descuento en 8+ Reformers para mi estudio. Quisiera cotización formal y tiempos de entrega.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-rybbit-event="click_price_studio_pack_whatsapp"

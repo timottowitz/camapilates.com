@@ -33,7 +33,7 @@ const CTASection = ({
         <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
           <Button asChild size="sm" className="bg-[#25D366] hover:bg-[#20ba59] text-white font-semibold rounded-full px-6 py-2.5 shadow-sm">
             <a
-              href={`https://wa.me/525548468190?text=${encodeURIComponent(whatsappMessage)}`}
+              href={`https://wa.me/523222787690?text=${encodeURIComponent(whatsappMessage)}`}
               target="_blank"
               rel="noopener noreferrer"
               data-rybbit-event="click_blog_cta_whatsapp"

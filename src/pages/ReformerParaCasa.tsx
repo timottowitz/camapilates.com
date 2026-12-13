@@ -158,7 +158,7 @@ const ReformerParaCasa: React.FC = () => {
         {/* Main CTA */}
         <div className="flex flex-wrap justify-center items-center gap-4 mb-20">
           <a
-            href={`https://wa.me/525548468190?text=${encodeURIComponent("Hola, me interesa comprar un Reformer para mi casa en México. Quisiera asesoría sobre medidas de espacio, modelos y envío.")}`}
+            href={`https://wa.me/523222787690?text=${encodeURIComponent("Hola, me interesa comprar un Reformer para mi casa en México. Quisiera asesoría sobre medidas de espacio, modelos y envío.")}`}
             target="_blank"
             rel="noopener noreferrer"
             data-rybbit-event="click_home_reformer_hero_whatsapp"
@@ -265,7 +265,7 @@ const ReformerParaCasa: React.FC = () => {
               
               <div className="flex flex-wrap items-center gap-4">
                 <a
-                  href={`https://wa.me/525548468190?text=${encodeURIComponent(`Hola, me interesa el ${home.name} (${priceLabel(homePrice)} MXN). ¿Tienen disponibilidad y cotización de flete a mi código postal?`)}`}
+                  href={`https://wa.me/523222787690?text=${encodeURIComponent(`Hola, me interesa el ${home.name} (${priceLabel(homePrice)} MXN). ¿Tienen disponibilidad y cotización de flete a mi código postal?`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-rybbit-event="click_home_reformer_recommendation_whatsapp"

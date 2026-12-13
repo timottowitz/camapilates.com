@@ -39,7 +39,7 @@ export const PilatesReformerMonterrey: React.FC = () => {
     const text = `Hola, me interesa armar mi estudio en Monterrey con el ${selectedProd?.name}. ` +
       `Paquete seleccionado: ${selectedQty} Unidades ($${formatMXN(bundleCalc.discountedTotalPrice)} MXN). ` +
       `Me gustaría confirmar la fecha de entrega en Monterrey.`;
-    return `https://wa.me/525548468190?text=${encodeURIComponent(text)}`;
+    return `https://wa.me/523222787690?text=${encodeURIComponent(text)}`;
   }, [selectedProd, selectedQty, bundleCalc]);
 
   const localBusinessSchema = {

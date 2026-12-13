@@ -46,7 +46,7 @@ const StottCdmxSection: React.FC = () => (
 
             <div className="pt-6 mt-4 border-t border-neutral-100 flex flex-col gap-2">
               <a
-                href={`https://wa.me/525548468190?text=${encodeURIComponent(
+                href={`https://wa.me/523222787690?text=${encodeURIComponent(
                   `Hola, me interesa la información y requisitos para la certificación STOTT PILATES en Santa Fe (${course.name}).`
                 )}`}
                 target="_blank"

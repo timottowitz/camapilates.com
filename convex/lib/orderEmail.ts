@@ -1,8 +1,10 @@
 // Email plumbing shared by the order functions.
 
+import { WHATSAPP_NUMBER } from '../../src/lib/contact';
+
 export const SITE_URL = 'https://camadepilates.com';
 export const TEAM_EMAIL = 'hello@camadepilates.com';
-export const TEAM_WHATSAPP = '525548468190';
+export const TEAM_WHATSAPP = WHATSAPP_NUMBER;
 const FROM_EMAIL = 'Edelweiss Pilates <noreply@camadepilates.com>';
 
 export const escapeHtml = (value: string) =>

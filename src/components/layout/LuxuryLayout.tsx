@@ -31,7 +31,7 @@ const LuxuryLayout = ({ children, className = "", noPadding = false, headerTheme
                             </p>
                             <div className="space-y-2 text-sm text-white/70 [&_p]:m-0 [&_p]:text-sm">
                                 <p><a href="mailto:hello@camadepilates.com" className="hover:text-white transition-colors">hello@camadepilates.com</a></p>
-                                <p><a href="https://wa.me/525548468190" className="hover:text-white transition-colors">WhatsApp: +52 55 4846 8190</a></p>
+                                <p><a href="https://wa.me/523222787690" className="hover:text-white transition-colors">WhatsApp: +52 322 278 7690</a></p>
                                 <p>Ciudad de México · Envíos a todo el país</p>
                             </div>
                         </div>

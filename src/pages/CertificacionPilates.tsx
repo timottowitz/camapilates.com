@@ -51,7 +51,7 @@ import { formatMXN } from '@/lib/shop/catalog';
 
 type CapabilityTab = 'curriculo' | 'comunidad' | 'oferta' | 'faq';
 
-const PRIMARY_WHATSAPP_BASE = 'https://wa.me/525548468190?text=';
+const PRIMARY_WHATSAPP_BASE = 'https://wa.me/523222787690?text=';
 const PRIMARY_WHATSAPP = `${PRIMARY_WHATSAPP_BASE}${encodeURIComponent(
   'Hola, me interesa información sobre el Curso Básico (28h · $25,000 MXN) y la Certificación Completa (48h · $38,000 MXN) en Pilates Reformer.'
 )}`;

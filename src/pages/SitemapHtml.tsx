@@ -409,7 +409,7 @@ const SitemapHtml: React.FC = () => {
                 Ver Precios 2026
               </Link>
               <a
-                href="https://wa.me/525548468190"
+                href="https://wa.me/523222787690"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-5 py-2.5 rounded-full bg-white text-[#2A2624] border border-[#C4BCB3] text-xs uppercase tracking-wider font-semibold hover:bg-[#FDFBF7] transition-colors"
