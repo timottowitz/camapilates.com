@@ -163,6 +163,40 @@ side with the source before using it.
 ## Never build free delivery into prices without asking
 In the VOG pricing model I folded delivery into the product price and called it "free delivery" because the carrier quotes came out cheap. The owner doesn't offer free delivery. **Rule:** delivery is always a separate fee the customer pays, at our cost plus IVA, by postal code. Never move a cost out of the customer's bill and into the margin (free delivery, free assembly, absorbed fees) unless the owner asks for it.
 
+## Don't assign the owner roles or a deal structure they didn't choose
+In the VOG proposal I wrote that Edelweiss handles customs and trucking, and that Edelweiss buys and resells at a factory price. The owner wanted neither: a broker handles customs and trucks, VOG controls sales and pricing, and Edelweiss earns a percentage. **Rule:** before modelling or writing a proposal, confirm who does each job and how each side gets paid. When the owner's own notes state a structure (here: "we get 20% from each sale"), build on that structure and raise concerns separately; don't replace it.
+
+## The owner carries no financial risk in partner deals
+In the VOG deal model I had Edelweiss paying the warehouse, the IVA at import and the lease deposit, which created a monthly loss at low sales. The owner's position is that Edelweiss facilitates and takes no downside. **Rule:** in any partner or supplier deal, model every cost as paid by the partner at cost and in advance, with a deposit, and Edelweiss income as commission only. If a cost or liability can't be passed on (for example legal responsibility as importer), say so explicitly and show how it is covered; never leave it inside the numbers.
+
+---
+
+## A form field named `name` breaks Rybbit's form tracking
+
+**Symptom:** `Converting circular structure to JSON ... HTMLInputElement` in the console on every
+change and submit inside one form, thrown from `analytics.aiproductagency.com/api/script.js`.
+
+**Cause:** an `<input name="name">` replaces the form's own `form.name` property with the input
+element. Rybbit's automatic form tracking reads `form.name` as a string and serializes it. The
+same happens with fields named `id` or `action`.
+
+**Fix:** name the field something else (`full-name`) and keep `autoComplete="name"` for autofill.
+Rybbit's form tracking sends field names and types only, never values.
+
+---
+
+## A new client-only route needs its own line in `public/_redirects`
+
+**Symptom:** the route works when reached by clicking through the site, and returns the 404 page
+on reload or when opened directly.
+
+**Cause:** there is no catch-all. Cloudflare Pages drops `/* /index.html 200` as a loop, so every
+route without a prerendered page is rewritten to `/` one by one at the bottom of `_redirects`.
+
+**Fix:** add `/<route>/* / 200` there, and a `Disallow` in `public/robots.txt` if it should stay
+out of search.
+
+
 ---
 
 ## Don't trim the order form for conversion
