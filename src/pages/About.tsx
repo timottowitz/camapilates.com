@@ -26,7 +26,7 @@ const MATERIALS = [
   {
     title: 'Aluminio',
     desc: 'Con detalles de madera: ligero, estable y de líneas limpias para estudios modernos.',
-    img: '/images/products/reformer-elite-aluminio-pl019.webp',
+    img: '/images/products/reformer-elite-aluminio-pl019-negro.webp',
     to: '/product/reformer-elite-aluminio-pl019',
   },
 ];

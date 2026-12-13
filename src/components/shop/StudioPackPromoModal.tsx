@@ -63,7 +63,7 @@ export const StudioPackPromoModal: React.FC = () => {
                   </span>
                   
                   <img
-                    src="/images/products/reformer-maple-alta-gama-pl001m.webp"
+                    src="/images/products/reformer-maple-alta-gama-pl001m-negro.webp"
                     alt="Reformer de Maple Alta Gama"
                     width="1024"
                     height="1024"

@@ -111,12 +111,12 @@
     "name": "Reformer Clásico de Maple con Torre",
     "brand": "Edelweiss Pilates",
     "sku": "EW-PL001A",
-    "image": "/images/products/reformer-clasico-maple-torre-pl001a.webp",
-    "hoverImage": "/images/products/reformer-clasico-maple-torre-pl001a-tulum.webp",
+    "image": "/images/products/reformer-clasico-maple-torre-pl001a-negro.webp",
+    "hoverImage": "/images/products/reformer-clasico-maple-torre-pl001a-tulum-negro.webp",
     "galleryImages": [
-      "/images/products/reformer-clasico-maple-torre-pl001a-tulum.webp",
-      "/images/products/reformer-clasico-maple-torre-pl001a-hacienda.webp",
-      "/images/products/reformer-clasico-maple-torre-pl001a-catalogo.webp"
+      "/images/products/reformer-clasico-maple-torre-pl001a-tulum-negro.webp",
+      "/images/products/reformer-clasico-maple-torre-pl001a-hacienda-negro.webp",
+      "/images/products/reformer-clasico-maple-torre-pl001a-catalogo-negro.webp"
     ],
     "price": "29000",
     "currency": "MXN",
@@ -148,12 +148,12 @@
     "name": "Reformer de Maple Alta Gama",
     "brand": "Edelweiss Pilates",
     "sku": "EW-PL001M",
-    "image": "/images/products/reformer-maple-alta-gama-pl001m.webp",
-    "hoverImage": "/images/products/reformer-maple-alta-gama-pl001m-tulum.webp",
+    "image": "/images/products/reformer-maple-alta-gama-pl001m-negro.webp",
+    "hoverImage": "/images/products/reformer-maple-alta-gama-pl001m-tulum-negro.webp",
     "galleryImages": [
-      "/images/products/reformer-maple-alta-gama-pl001m-tulum.webp",
-      "/images/products/reformer-maple-alta-gama-pl001m-hacienda.webp",
-      "/images/products/reformer-maple-alta-gama-pl001m-catalogo.webp"
+      "/images/products/reformer-maple-alta-gama-pl001m-tulum-negro.webp",
+      "/images/products/reformer-maple-alta-gama-pl001m-hacienda-negro.webp",
+      "/images/products/reformer-maple-alta-gama-pl001m-catalogo-negro.webp"
     ],
     "price": "27900",
     "currency": "MXN",
@@ -183,12 +183,12 @@
     "name": "Reformer Elite de Aluminio",
     "brand": "Edelweiss Pilates",
     "sku": "EW-PL019",
-    "image": "/images/products/reformer-elite-aluminio-pl019.webp",
-    "hoverImage": "/images/products/reformer-elite-aluminio-pl019-tulum.webp",
+    "image": "/images/products/reformer-elite-aluminio-pl019-negro.webp",
+    "hoverImage": "/images/products/reformer-elite-aluminio-pl019-tulum-negro.webp",
     "galleryImages": [
-      "/images/products/reformer-elite-aluminio-pl019-tulum.webp",
-      "/images/products/reformer-elite-aluminio-pl019-hacienda.webp",
-      "/images/products/reformer-elite-aluminio-pl019-catalogo.webp"
+      "/images/products/reformer-elite-aluminio-pl019-tulum-negro.webp",
+      "/images/products/reformer-elite-aluminio-pl019-hacienda-negro.webp",
+      "/images/products/reformer-elite-aluminio-pl019-catalogo-negro.webp"
     ],
     "price": "20900",
     "currency": "MXN",
