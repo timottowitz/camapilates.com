@@ -1,22 +1,15 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { DEFAULTS, getOrigin, generateBreadcrumbSchema } from '@/lib/seo';
 import { allProducts, priceLabel, REFORMER_TYPE_LABELS, toItemListSchema } from '@/lib/shop/catalog';
 import { viewItemList } from '@/lib/shop/analytics';
-import type { Product, ReformerType } from '@/lib/shop/types';
+import type { Product } from '@/lib/shop/types';
 import LuxuryLayout from '@/components/layout/LuxuryLayout';
 import ProductCard21Enhanced from '@/components/commerce21/ProductCard21Enhanced';
 import QuickView21 from '@/components/commerce21/QuickView21';
-
-type Filter = 'todos' | ReformerType | 'accesorios';
-
-const FILTERS: { key: Filter; label: string }[] = [
-  { key: 'todos', label: 'Todos los reformers' },
-  ...(Object.entries(REFORMER_TYPE_LABELS) as [ReformerType, string][]).map(([key, label]) => ({ key, label })),
-  { key: 'accesorios', label: 'Accesorios y ropa' },
-];
+import ReformerShowcase from '@/components/shop/ReformerShowcase';
 
 const isReformer = (p: Product) => p.category === 'Reformers';
 
@@ -24,34 +17,19 @@ const Shop: React.FC = () => {
   const origin = getOrigin();
   const title = 'Tienda de Camas de Pilates Reformer';
   const desc =
-    'Reformers de roble, maple y aluminio, plegables y para gimnasio. Precios en MXN, medidas reales y asesoría por WhatsApp con envío a todo México.';
+    'Reformers de roble, maple y aluminio con tapicería negra. Precios en MXN con IVA, medidas reales y asesoría por WhatsApp con envío a todo México.';
 
-  const [searchParams, setSearchParams] = useSearchParams();
-  const requested = searchParams.get('tipo') as Filter | null;
-  const filter: Filter = FILTERS.some((f) => f.key === requested) ? (requested as Filter) : 'todos';
   const [quick, setQuick] = useState<Product | null>(null);
 
   const all = allProducts();
   const reformers = all.filter(isReformer);
-  const shown = useMemo(() => {
-    if (filter === 'todos') return reformers;
-    if (filter === 'accesorios') return all.filter((p) => !isReformer(p));
-    return reformers.filter((p) => p.type === filter);
-  }, [filter, all, reformers]);
+  const extras = all.filter((p) => !isReformer(p));
 
   useEffect(() => {
-    viewItemList('shop', shown);
-  }, [shown]);
-
-  const count = (key: Filter) =>
-    key === 'todos' ? reformers.length : key === 'accesorios' ? all.length - reformers.length : reformers.filter((p) => p.type === key).length;
-
-  const setFilter = (key: Filter) => {
-    const next = new URLSearchParams(searchParams);
-    if (key === 'todos') next.delete('tipo');
-    else next.set('tipo', key);
-    setSearchParams(next, { replace: true });
-  };
+    viewItemList('shop', reformers);
+    // The catalog is static, so once per visit is enough.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <LuxuryLayout headerTheme="light">
@@ -72,50 +50,25 @@ const Shop: React.FC = () => {
         </script>
       </Helmet>
 
-      <div className="bg-[#F9F9F8] min-h-screen">
-        <div className="container mx-auto px-4 sm:px-6 md:px-12 lg:px-24 py-10 md:py-14 space-y-10">
-          <header className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-            <div className="max-w-2xl">
-              <h1 className="text-4xl md:text-6xl font-serif italic text-[#2A2624] tracking-tight leading-[1.05]">
-                Camas de Pilates Reformer
-              </h1>
-              <p className="mt-4 text-base md:text-lg text-[#5D5550] font-light leading-relaxed">
-                {reformers.length} modelos, de casa a gimnasio: roble, maple, aluminio y plegables. Precios finales en MXN y
-                envío a todo México.
-              </p>
-            </div>
-          </header>
+      <header className="bg-[#F9F9F8] border-b border-[#2A2624]/10">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 py-5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+          <h1 className="font-serif italic text-2xl md:text-3xl text-[#2A2624]">Camas de Pilates Reformer</h1>
+          <p className="text-xs md:text-sm text-[#5D5550]">
+            {reformers.length} modelos · tapicería negra · IVA incluido · envío a todo México
+          </p>
+        </div>
+      </header>
 
-          <nav aria-label="Tipo de producto" className="flex flex-wrap gap-2">
-            {FILTERS.map(({ key, label }) => (
-              <button
-                key={key}
-                type="button"
-                onClick={() => setFilter(key)}
-                aria-pressed={filter === key}
-                className={`px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border transition-colors ${
-                  filter === key
-                    ? 'bg-[#2A2624] text-[#EAE8E4] border-[#2A2624]'
-                    : 'bg-white text-[#2A2624] border-[#2A2624]/15 hover:border-[#2A2624]/40'
-                }`}
-              >
-                {label} <span className="opacity-60">({count(key)})</span>
-              </button>
-            ))}
-          </nav>
+      <ReformerShowcase beds={reformers} />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {shown.map((product) => (
-              <ProductCard21Enhanced key={product.slug} product={product} onQuickView={setQuick} />
-            ))}
-          </div>
-
+      <div className="bg-[#F9F9F8]">
+        <div className="container mx-auto px-4 sm:px-6 md:px-12 lg:px-24 py-14 md:py-20 space-y-14">
           <section aria-labelledby="compare" className="pt-6">
             <h2 id="compare" className="text-2xl md:text-3xl font-serif italic text-[#2A2624] mb-2">
               Compara los modelos
             </h2>
             <p className="text-sm text-[#5D5550] font-light mb-6">
-              Medidas y pesos del fabricante. Todos se ofrecen con tapicería negra, gris o blanca.
+              Medidas y pesos del fabricante. Todos con tapicería negra.
             </p>
             <div className="overflow-x-auto rounded-2xl border border-[#2A2624]/10 bg-white">
               <table className="w-full min-w-[720px] text-sm">
@@ -156,6 +109,19 @@ const Shop: React.FC = () => {
               </table>
             </div>
           </section>
+
+          {extras.length > 0 && (
+            <section aria-labelledby="extras">
+              <h2 id="extras" className="text-2xl md:text-3xl font-serif italic text-[#2A2624] mb-6">
+                Accesorios y ropa
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {extras.map((product) => (
+                  <ProductCard21Enhanced key={product.slug} product={product} onQuickView={setQuick} />
+                ))}
+              </div>
+            </section>
+          )}
 
           <section className="p-6 sm:p-8 rounded-3xl bg-[#2A2624] text-[#EAE8E4] flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
