@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import products from '@/content/products.json';
+import { allProducts } from '@/lib/shop/catalog';
 import { ArrowRight } from 'lucide-react';
 import { formatMXN } from '@/lib/shop/catalog';
 
@@ -53,6 +53,7 @@ const RelatedProducts: React.FC<RelatedProductsProps> = ({
   maxProducts = 3 
 }) => {
   const matchedProducts = useMemo(() => {
+    const products = allProducts();
     const slugSet = new Set<string>();
 
     // Match by tags

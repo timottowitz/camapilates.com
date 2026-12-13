@@ -28,10 +28,11 @@
       "modelo": "PL006",
       "estructura": "Roble macizo",
       "resortes": "Juego de resortes Normal, Estándar o Top",
-      "tapiceria": "Negro, gris o blanco (otros colores bajo pedido)",
+      "tapiceria": "Negra",
       "medidas": "238 × 73 × 98 cm",
       "peso": "105 kg"
-    }
+    },
+    "upholstery": "Negro"
   },
   {
     "slug": "reformer-clasico-roble-torre-pl006a",
@@ -67,7 +68,8 @@
       "medidas": "245 × 72 × 206 cm",
       "peso": "135 kg",
       "torre": "Tubo de acero inoxidable"
-    }
+    },
+    "hidden": true
   },
   {
     "slug": "reformer-clasico-maple-pl001",
@@ -101,7 +103,8 @@
       "tapiceria": "Negro, gris o blanco (otros colores bajo pedido)",
       "medidas": "241 × 72 × 98 cm",
       "peso": "105 kg"
-    }
+    },
+    "hidden": true
   },
   {
     "slug": "reformer-clasico-maple-torre-pl001a",
@@ -133,11 +136,12 @@
       "modelo": "PL001A",
       "estructura": "Maple blanco",
       "resortes": "Juego de resortes Normal, Estándar o Top",
-      "tapiceria": "Negro, gris o blanco (otros colores bajo pedido)",
+      "tapiceria": "Negra",
       "medidas": "241 × 72 × 226 cm",
       "peso": "135 kg",
       "torre": "Tubo de acero inoxidable"
-    }
+    },
+    "upholstery": "Negro"
   },
   {
     "slug": "reformer-maple-alta-gama-pl001m",
@@ -163,15 +167,16 @@
     "isNew": true,
     "productId": "prod_reformer_maple_alta_gama_pl001m_placeholder",
     "publishableKey": "sr_live_pk_776359bbbe0337c3c8c97bad121b3fbe4e1c",
-    "description": "La versión alta gama en maple blanco: respaldo abatible, plataforma de pies amplia y tapicería en el color que elijas.",
+    "description": "La versión alta gama en maple blanco: respaldo abatible, plataforma de pies amplia y tapicería negra.",
     "specs": {
       "modelo": "PL001M",
       "estructura": "Maple blanco",
       "resortes": "Juego de resortes Normal, Estándar o Top",
-      "tapiceria": "Negro, gris o blanco (otros colores bajo pedido)",
+      "tapiceria": "Negra",
       "medidas": "240 × 76 × 98 cm",
       "peso": "88 kg"
-    }
+    },
+    "upholstery": "Negro"
   },
   {
     "slug": "reformer-elite-aluminio-pl019",
@@ -202,10 +207,11 @@
       "modelo": "PL019",
       "estructura": "Aluminio",
       "resortes": "Juego de resortes Normal, Estándar o Top",
-      "tapiceria": "Negro, gris o blanco (otros colores bajo pedido)",
+      "tapiceria": "Negra",
       "medidas": "245 × 78 × 91 cm",
       "peso": "70 kg"
-    }
+    },
+    "upholstery": "Negro"
   },
   {
     "slug": "reformer-plegable-roble-pl0015s",
@@ -240,7 +246,8 @@
       "medidas": "236 × 62 × 89 cm",
       "peso": "85 kg",
       "medidasPlegado": "155 × 62 × 57 cm"
-    }
+    },
+    "hidden": true
   },
   {
     "slug": "reformer-plegable-aluminio-pl019f",
@@ -275,7 +282,8 @@
       "medidas": "238 × 68 × 82 cm",
       "peso": "70 kg",
       "medidasPlegado": "128 × 68 × 50 cm"
-    }
+    },
+    "hidden": true
   },
   {
     "slug": "gym-reformer-l009bt",
@@ -309,7 +317,8 @@
       "tapiceria": "Negro, gris o blanco (otros colores bajo pedido)",
       "medidas": "319 × 118 × 93 cm",
       "peso": "185 kg"
-    }
+    },
+    "hidden": true
   },
   {
     "slug": "gym-reformer-l009e",
@@ -343,7 +352,8 @@
       "tapiceria": "Negro, gris o blanco (otros colores bajo pedido)",
       "medidas": "319 × 87 × 87 cm",
       "peso": "185 kg"
-    }
+    },
+    "hidden": true
   },
   {
     "slug": "cintas-de-pilates",

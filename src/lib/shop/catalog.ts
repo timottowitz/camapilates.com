@@ -3,12 +3,18 @@ import shopPolicy from '@/content/shop-policy.json';
 import type { Product, ReformerType } from './types';
 import { slugify } from '@/utils/slug';
 
+// What the shop lists. Hidden products are still found by getBySlug, so their pages stay up.
 export function allProducts(): Product[] {
+  return (products as Product[]).filter((p) => !p.hidden);
+}
+
+// Every product, hidden ones included: for product pages and content that links to them.
+export function everyProduct(): Product[] {
   return products as Product[];
 }
 
 export function getBySlug(slug: string): Product | undefined {
-  return (products as Product[]).find(p => p.slug === slug);
+  return everyProduct().find(p => p.slug === slug);
 }
 
 // "1,234.50" or "21,750": cents only when the amount has them, and then always two digits.

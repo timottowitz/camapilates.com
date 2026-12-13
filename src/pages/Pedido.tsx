@@ -18,7 +18,7 @@ import {
   allowedQuantities,
   findProduct,
   formatAmount,
-  hasUpholsteryChoice,
+  orderUpholstery,
   orderMessage,
   priceOrder,
   validateContact,
@@ -133,10 +133,11 @@ function OrderFlow({ product }: { product: Product }) {
   }, [step.id, isConfirmed]);
 
   const state = stateForPostalCode(draft.delivery.postalCode) ?? 'sin identificar';
+  const upholstery = orderUpholstery(product, draft.upholstery);
 
   const completeProduct = () => {
     orderStepCompleted('producto', product, pricing.quantity, pricing.subtotal, {
-      ...(hasUpholsteryChoice(product) ? { upholstery: draft.upholstery } : {}),
+      ...(upholstery ? { upholstery } : {}),
     });
     goTo(1);
   };
@@ -186,7 +187,7 @@ function OrderFlow({ product }: { product: Product }) {
           clientRef: clientRef.current,
           productSlug: product.slug,
           quantity: draft.quantity,
-          upholstery: hasUpholsteryChoice(product) ? draft.upholstery : undefined,
+          upholstery: orderUpholstery(product, draft.upholstery),
           // The form only asks for WhatsApp now; a draft saved before may still say otherwise.
           contact: { ...draft.contact, channel: 'WhatsApp' },
           delivery: draft.delivery,

@@ -58,6 +58,10 @@ export type Product = {
   isNew?: boolean;
   hoverImage?: string;
   galleryImages?: string[];
+  // Left out of the shop and every listing; the product page and its order form still work.
+  hidden?: boolean;
+  // Sold in this upholstery color only, so the order form shows no color choice.
+  upholstery?: string;
   // Light therapy specific fields
   specifications?: LightSpecifications;
   studioPackage?: boolean;

@@ -1,8 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import products from '@/content/products.json';
-import { formatMXN } from '@/lib/shop/catalog';
+import { allProducts, formatMXN } from '@/lib/shop/catalog';
 
 const FadeIn = ({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) => (
   <motion.div
@@ -16,11 +15,12 @@ const FadeIn = ({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
 );
 
 const FeaturedProducts: React.FC = () => {
-  // Featured mix: 3 reformers (aluminio, roble con torre, plegable), 1 clothing, 1 accessory
+  // Featured mix: the 3 reformers in the shop, 1 clothing, 1 accessory
+  const products = allProducts();
   const featured = [
+    products.find(p => p.slug === 'reformer-clasico-roble-pl006'),
+    products.find(p => p.slug === 'reformer-clasico-maple-torre-pl001a'),
     products.find(p => p.slug === 'reformer-elite-aluminio-pl019'),
-    products.find(p => p.slug === 'reformer-clasico-roble-torre-pl006a'),
-    products.find(p => p.slug === 'reformer-plegable-aluminio-pl019f'),
     products.find(p => p.slug === 'conjunto-fitted-organico'),
     products.find(p => p.slug === 'calcetines-antideslizantes'),
   ].filter(Boolean);

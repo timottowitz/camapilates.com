@@ -1556,6 +1556,8 @@ async function main() {
   const origin = process.env.SITE_ORIGIN || 'https://camadepilates.com';
   const posts = readPosts().sort((a,b) => new Date(b.date) - new Date(a.date));
   const prods = readProducts();
+  // Hidden products keep their pages but stay out of every listing, as in src/lib/shop/catalog.ts.
+  const shopProds = prods.filter(p => !p.hidden);
   const prices = reformerPrices(prods);
   const studioData = readStudios();
   const routeMeta = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'content', 'route-meta.json'), 'utf8'));
@@ -1611,7 +1613,7 @@ async function main() {
       <section class="mt-16">
         <h2 class="text-2xl font-bold text-stone-900 mb-6">Modelos Destacados de Camas de Pilates Reformer</h2>
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          ${prods.filter(p => p.category === 'Reformers').slice(0, 4).map(p => `
+          ${shopProds.filter(p => p.category === 'Reformers').slice(0, 4).map(p => `
             <article class="bg-white border border-stone-200 rounded-xl p-4 flex flex-col justify-between">
               <div>
                 <img src="${htmlEscape(p.image)}" alt="${htmlEscape(p.name)}" class="w-full aspect-[4/3] object-cover rounded-lg mb-3" loading="lazy" />
@@ -1767,14 +1769,14 @@ async function main() {
       title: 'Tienda — Camas de Pilates y Accesorios | camadepilates.com',
       description: 'Compra tu Cama de Pilates (Reformer) y accesorios. Modelos para casa y estudio con envío en México.',
       canonical: `${origin}/shop`,
-      ogImage: `${origin}${prods[0].image}`,
+      ogImage: `${origin}${shopProds[0].image}`,
       ogType: 'website'
     };
-    const body = buildShopIndex(prods);
+    const body = buildShopIndex(shopProds);
     const itemList = {
       '@type': 'ItemList',
       '@id': `${origin}/shop#itemlist`,
-      itemListElement: prods.map((p, idx) => ({ '@type': 'ListItem', position: idx + 1, url: `${origin}/product/${p.slug}`, name: p.name }))
+      itemListElement: shopProds.map((p, idx) => ({ '@type': 'ListItem', position: idx + 1, url: `${origin}/product/${p.slug}`, name: p.name }))
     };
     const graphHtml = wrapJsonLdInGraph([itemList], `${origin}/shop`);
     let html = baseHtml(template, head, body);
@@ -1787,7 +1789,7 @@ async function main() {
   {
     const route = '/reformer-para-estudio';
     const meta = routeMeta[route];
-    const reformers = prods.filter(product => product.category === 'Reformers' || product.slug.startsWith('reformer-'));
+    const reformers = shopProds.filter(product => product.category === 'Reformers' || product.slug.startsWith('reformer-'));
     if (!meta || !reformers.length) {
       throw new Error('Studio Reformer prerender requires route metadata and Reformer products');
     }
@@ -2026,7 +2028,7 @@ async function main() {
   {
     const route = '/cama-de-pilates';
     const meta = routeMeta[route];
-    const reformers = prods.filter(product => product.category === 'Reformers');
+    const reformers = shopProds.filter(product => product.category === 'Reformers');
     if (!meta || !reformers.length) {
       throw new Error('Cama de Pilates prerender requires route metadata and Reformer products');
     }
@@ -2242,7 +2244,7 @@ async function main() {
   {
     const route = '/cama-de-pilates/en-venta';
     const targetUrl = `${origin}/cama-de-pilates`;
-    const reformers = prods.filter(product => product.category === 'Reformers');
+    const reformers = shopProds.filter(product => product.category === 'Reformers');
     const head = {
       title: 'Venta de Camas de Pilates Reformer en México | Edelweiss',
       description: 'Redirigiendo a nuestro catálogo oficial de camas de Pilates Reformer en México...',
@@ -2267,7 +2269,7 @@ async function main() {
   // Shop categories
   if (prods.length) {
     const catMap = new Map();
-    for (const p of prods) {
+    for (const p of shopProds) {
       const c = (p.category || 'Otros');
       catMap.set(c, true);
     }
@@ -2277,7 +2279,7 @@ async function main() {
       if (!categorySeo) {
         throw new Error(`Missing shop category SEO content for "${name}" (${slug})`);
       }
-      const list = prods.filter(p => (p.category || 'Otros') === name);
+      const list = shopProds.filter(p => (p.category || 'Otros') === name);
       const head = {
         title: categorySeo.title,
         description: categorySeo.description,

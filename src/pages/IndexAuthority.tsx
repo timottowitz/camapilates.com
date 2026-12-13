@@ -8,7 +8,6 @@ import CertificationWebinarBanner from '@/components/certification/Certification
 import { OFFER_OWN_COURSES } from '@/content/certification/cohortsData';
 import { allProducts, priceLabel, REFORMER_TYPE_LABELS } from '@/lib/shop/catalog';
 import { selectItem } from '@/lib/shop/analytics';
-import type { Product, ReformerType } from '@/lib/shop/types';
 import shopPolicy from '@/content/shop-policy.json';
 
 type HubCard = {
@@ -105,13 +104,7 @@ const PURCHASE_FACTS = [
   { icon: Clock, title: `Entrega en ${shopPolicy.deliveryWindow}`, detail: 'Fabricación bajo pedido.' },
 ];
 
-// One reformer per construction type, so the row shows the range of the catalog.
-const SHOWCASE_TYPES: ReformerType[] = ['madera', 'plegable', 'aluminio', 'gimnasio'];
-
 const reformers = allProducts().filter((p) => p.category === 'Reformers');
-const showcase = SHOWCASE_TYPES
-  .map((type) => reformers.find((p) => p.type === type))
-  .filter((p): p is Product => Boolean(p));
 
 const IndexAuthority: React.FC = () => {
   const origin = getOrigin();
@@ -292,7 +285,7 @@ const IndexAuthority: React.FC = () => {
             </div>
 
             <div className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 xl:grid-cols-4">
-              {showcase.map((product) => (
+              {reformers.map((product) => (
                 <Link
                   key={product.slug}
                   to={`/product/${product.slug}`}

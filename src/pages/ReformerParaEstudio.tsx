@@ -2,11 +2,10 @@ import React from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import LuxuryLayout from "@/components/layout/LuxuryLayout";
-import products from "@/content/products.json";
 import { DEFAULTS, generateBreadcrumbSchema, getOrigin } from "@/lib/seo";
 import { requireRouteMeta } from "@/lib/routeMeta";
 import { ArrowRight, Building2, MessageCircle, CheckCircle2, ShieldCheck, Sparkles } from "lucide-react";
-import { formatMXN } from "@/lib/shop/catalog";
+import { allProducts, formatMXN } from "@/lib/shop/catalog";
 
 type ReformerProduct = {
   slug: string;
@@ -22,7 +21,7 @@ const ReformerParaEstudio: React.FC = () => {
   const origin = getOrigin();
   const url = `${origin}/reformer-para-estudio`;
   const { title, description } = requireRouteMeta("/reformer-para-estudio");
-  const reformers = (products as ReformerProduct[]).filter(
+  const reformers = (allProducts() as ReformerProduct[]).filter(
     (product) => product.category === "Reformers",
   );
 

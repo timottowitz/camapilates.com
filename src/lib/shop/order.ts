@@ -90,7 +90,13 @@ export function allowedQuantities(product: Product): number[] {
 }
 
 export function hasUpholsteryChoice(product: Product): boolean {
-  return isReformerBed(product);
+  return isReformerBed(product) && !product.upholstery;
+}
+
+// The upholstery that goes on the order: the product's only color, or the buyer's choice.
+export function orderUpholstery(product: Product, chosen: string): string | undefined {
+  if (product.upholstery) return product.upholstery;
+  return hasUpholsteryChoice(product) ? chosen : undefined;
 }
 
 export function priceOrder(product: Product, quantity: number): OrderPricing {
@@ -162,6 +168,7 @@ export function formatAmount(amount: number, currency = 'MXN'): string {
 // it has to stand on its own.
 export function orderMessage(product: Product, draft: OrderDraft, pricing: OrderPricing, orderNumber?: string): string {
   const { delivery, contact } = draft;
+  const upholstery = orderUpholstery(product, draft.upholstery);
   const address = [delivery.street.trim(), delivery.neighborhood.trim(), deliveryPlace(delivery), `C.P. ${delivery.postalCode}`]
     .filter(Boolean)
     .join(', ');
@@ -169,7 +176,7 @@ export function orderMessage(product: Product, draft: OrderDraft, pricing: Order
     [orderNumber ? `Hola, hice el pedido ${orderNumber} en camadepilates.com.` : 'Hola, quiero hacer este pedido de camadepilates.com:'],
     [
       `${pricing.quantity} × ${product.name} (${product.sku})`,
-      hasUpholsteryChoice(product) ? `Tapicería: ${draft.upholstery}` : '',
+      upholstery ? `Tapicería: ${upholstery}` : '',
       `Subtotal: ${formatAmount(pricing.subtotal, pricing.currency)}`,
     ],
     [

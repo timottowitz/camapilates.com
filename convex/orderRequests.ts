@@ -108,7 +108,7 @@ export const submit = mutation({
     const pricing = priceOrder(product, args.quantity);
     const upholstery = hasUpholsteryChoice(product)
       ? oneOf(UPHOLSTERY_OPTIONS, args.upholstery ?? '', 'Tapicería')
-      : undefined;
+      : product.upholstery;
 
     let orderNumber = newOrderNumber();
     while (await ctx.db.query('orderRequests').withIndex('by_order_number', (q) => q.eq('orderNumber', orderNumber)).unique()) {

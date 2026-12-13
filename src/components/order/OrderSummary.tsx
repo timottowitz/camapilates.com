@@ -1,6 +1,6 @@
 import { Clock, FileText, ShieldCheck, Truck } from 'lucide-react';
 import type { Product } from '@/lib/shop/types';
-import { formatAmount, hasUpholsteryChoice, type OrderDraft, type OrderPricing } from '@/lib/shop/order';
+import { formatAmount, orderUpholstery, type OrderDraft, type OrderPricing } from '@/lib/shop/order';
 import { stateForPostalCode } from '@/lib/shipping/postalCodes';
 import shopPolicy from '@/content/shop-policy.json';
 
@@ -12,6 +12,7 @@ type Props = {
 
 export function OrderSummary({ product, draft, pricing }: Props) {
   const state = stateForPostalCode(draft.delivery.postalCode);
+  const upholstery = orderUpholstery(product, draft.upholstery);
 
   return (
     <div className="text-sm text-[#2A2624]">
@@ -29,7 +30,7 @@ export function OrderSummary({ product, draft, pricing }: Props) {
             {/* translate="no": browser translation freezes values React re-renders */}
             <span translate="no" className="notranslate">{pricing.quantity}</span>{' '}
             {pricing.quantity === 1 ? 'unidad' : 'unidades'}
-            {hasUpholsteryChoice(product) && <> · Tapicería {draft.upholstery.toLowerCase()}</>}
+            {upholstery && <> · Tapicería {upholstery.toLowerCase()}</>}
           </div>
         </div>
       </div>
