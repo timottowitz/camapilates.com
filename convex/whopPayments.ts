@@ -1,5 +1,6 @@
 import { v } from 'convex/values';
 import { mutation, query } from './_generated/server';
+import { getAdminUserId } from './lib/adminAuth';
 
 /**
  * Record payment completed via Whop checkout
@@ -141,5 +142,18 @@ export const verifyMemberAccess = query({
     }
 
     return { verified: false, reason: 'not_found' };
+  },
+});
+
+export const listPayments = query({
+  args: { token: v.string(), limit: v.optional(v.number()) },
+  handler: async (ctx, args) => {
+    const adminId = await getAdminUserId(ctx, args.token);
+    if (!adminId) return [];
+    return await ctx.db
+      .query('whopPayments')
+      .withIndex('by_created')
+      .order('desc')
+      .take(args.limit ?? 500);
   },
 });

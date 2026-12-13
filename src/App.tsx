@@ -65,6 +65,7 @@ const AdminSettings = lazyWithRetry(() => import('./pages/AdminSettings'));
 const AdminBlogList = lazyWithRetry(() => import('./pages/AdminBlogList'));
 const AdminBlogEditor = lazyWithRetry(() => import('./pages/AdminBlogEditor'));
 const AdminTeacherClaims = lazyWithRetry(() => import('./pages/AdminTeacherClaims'));
+const AdminSignups = lazyWithRetry(() => import('./pages/AdminSignups'));
 const AdminTeacherLinks = lazyWithRetry(() => import('./pages/AdminTeacherLinks'));
 const AdminTeacherSeeds = lazyWithRetry(() => import('./pages/AdminTeacherSeeds'));
 const AdminTeacherProfiles = lazyWithRetry(() => import('./pages/AdminTeacherProfiles'));
@@ -189,6 +190,7 @@ const App = () => (
               <Route path="/admin/teacher-links" element={<Suspense fallback={<PageLoader />}><AdminGuard><AdminTeacherLinks /></AdminGuard></Suspense>} />
               <Route path="/admin/teacher-seeds" element={<Suspense fallback={<PageLoader />}><AdminGuard><AdminTeacherSeeds /></AdminGuard></Suspense>} />
               <Route path="/admin/instructor-claims" element={<Suspense fallback={<PageLoader />}><AdminGuard><AdminTeacherClaims /></AdminGuard></Suspense>} />
+              <Route path="/admin/signups" element={<Suspense fallback={<PageLoader />}><AdminGuard><AdminSignups /></AdminGuard></Suspense>} />
               <Route path="/admin/teacher-profiles" element={<Suspense fallback={<PageLoader />}><AdminGuard><AdminTeacherProfiles /></AdminGuard></Suspense>} />
               <Route path="/product/:slug" element={<Suspense fallback={<PageLoader />}><Product /></Suspense>} />
               <Route path="/pedido/pago" element={<Suspense fallback={<PageLoader />}><PedidoPago /></Suspense>} />

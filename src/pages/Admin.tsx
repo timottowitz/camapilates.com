@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Lock, LayoutDashboard, FileText, Settings, Image as ImageIcon, UserPlus, UserCheck, Database, Table2, Package } from 'lucide-react';
+import { Lock, FileText, Settings, Image as ImageIcon, UserPlus, UserCheck, Database, Table2, ClipboardList, Package } from 'lucide-react';
 
 const Admin = () => {
   const [username, setUsername] = useState('');
@@ -22,6 +22,10 @@ const Admin = () => {
     api.teacherClaimsAdmin.getPendingCount,
     token ? { token } : 'skip'
   );
+  const newSignupsCount = useQuery(
+    api.certificationPreRegistrations.listPreRegistrations,
+    token ? { token, status: 'new', limit: 1000 } : 'skip'
+  )?.length;
 
   // Check if already authenticated
   useEffect(() => {
@@ -118,6 +122,27 @@ const Admin = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <Link to="/admin/signups" className="block group">
+            <Card className="h-full transition-all hover:shadow-md group-hover:border-primary/50">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <ClipboardList className="w-5 h-5 text-rose-600" />
+                  Signups & Waitlists
+                  {newSignupsCount !== undefined && newSignupsCount > 0 && (
+                    <Badge variant="destructive" className="ml-auto">
+                      {newSignupsCount}
+                    </Badge>
+                  )}
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  Course pre-registrations, waitlists, Whop payments, lead magnets and studio claims.
+                </p>
+              </CardContent>
+            </Card>
+          </Link>
+
           <Link to="/admin/pedidos" className="block group">
             <Card className="h-full transition-all hover:shadow-md group-hover:border-primary/50">
               <CardHeader>
