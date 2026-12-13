@@ -10,6 +10,7 @@ import ProductCard21Enhanced from '@/components/commerce21/ProductCard21Enhanced
 import QuickView21 from '@/components/commerce21/QuickView21';
 import type { Product as PType } from '@/lib/shop/types';
 import BackLink from '@/components/ui/back-link';
+import ReformerShowcase from '@/components/shop/ReformerShowcase';
 
 const ShopCategory: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -25,6 +26,8 @@ const ShopCategory: React.FC = () => {
   const itemList = toItemListSchema(origin, products);
   const relatedCategories = getRelatedShopCategories(categorySlug);
   const [quick, setQuick] = useState<PType | null>(null);
+  // Reformers get the same one-bed-at-a-time showcase as /shop instead of the card grid.
+  const showcase = category === 'Reformers' && products.length > 0;
 
   useEffect(() => {
     viewItemList(`shop:${category || 'unknown'}`, products);
@@ -86,6 +89,20 @@ const ShopCategory: React.FC = () => {
         )}
       </Helmet>
 
+      {showcase && (
+        <>
+          <header className="bg-[#F9F9F8] border-b border-[#2A2624]/10">
+            <div className="max-w-7xl mx-auto px-5 lg:px-8 py-5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+              <h1 className="font-serif italic text-2xl md:text-3xl text-[#2A2624] m-0">{categorySeo?.h1 || category}</h1>
+              <p className="text-xs md:text-sm text-[#5D5550]">
+                {products.length} modelos · tapicería negra · IVA incluido · envío a todo México
+              </p>
+            </div>
+          </header>
+          <ReformerShowcase beds={products} />
+        </>
+      )}
+
       <div className="relative min-h-screen bg-[#F2F0ED]">
         {/* Subtle Background Mesh */}
         <div className="absolute top-0 left-0 right-0 h-[800px] bg-gradient-to-b from-white/60 to-transparent pointer-events-none" />
@@ -94,6 +111,7 @@ const ShopCategory: React.FC = () => {
         </div>
 
         <div className="container mx-auto px-8 md:px-24 py-12 space-y-12 relative z-10">
+          {!showcase && (<>
           <div className="flex flex-col gap-4">
             <BackLink className="mb-2" fallbackTo="/shop" label="Volver" />
             <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#5D5550]">
@@ -145,6 +163,7 @@ const ShopCategory: React.FC = () => {
               </Link>
             </div>
           )}
+          </>)}
 
           {categorySeo && (
             <section className="border-t border-[#2A2624]/10 pt-14 md:pt-20 space-y-16" aria-labelledby="category-guide-title">
