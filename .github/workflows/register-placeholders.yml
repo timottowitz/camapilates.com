@@ -58,7 +58,7 @@ jobs:
       - name: "Register placeholders (push: changed only)"
         if: github.event_name == 'push' && steps.changed.outputs.changed != ''
         env:
-          CONVEX_URL: https://spotted-raven-102.convex.cloud
+          CONVEX_URL: https://convex.camadepilates.com
           CHANGED_FILES: ${{ steps.changed.outputs.changed }}
         run: |
           node scripts/register-released-blogs.js --changed="$CHANGED_FILES" --inline=3
@@ -66,7 +66,7 @@ jobs:
       - name: "Register placeholders (manual: changed with provided list)"
         if: github.event_name == 'workflow_dispatch' && inputs.mode == 'changed' && inputs.changed_files != ''
         env:
-          CONVEX_URL: https://spotted-raven-102.convex.cloud
+          CONVEX_URL: https://convex.camadepilates.com
         run: |
           LIST="${{ inputs.changed_files }}"
           # Normalize to comma-separated
@@ -77,7 +77,7 @@ jobs:
       - name: "Register placeholders (manual: changed fallback to all)"
         if: github.event_name == 'workflow_dispatch' && inputs.mode == 'changed' && inputs.changed_files == ''
         env:
-          CONVEX_URL: https://spotted-raven-102.convex.cloud
+          CONVEX_URL: https://convex.camadepilates.com
         run: |
           echo "Manual dispatch (changed): no changed_files provided; falling back to all released posts."
           node scripts/register-released-blogs.js --inline=${{ inputs.inline }}
@@ -85,6 +85,6 @@ jobs:
       - name: "Register placeholders (manual: all)"
         if: github.event_name == 'workflow_dispatch' && inputs.mode == 'all'
         env:
-          CONVEX_URL: https://spotted-raven-102.convex.cloud
+          CONVEX_URL: https://convex.camadepilates.com
         run: |
           node scripts/register-released-blogs.js --inline=${{ inputs.inline }}

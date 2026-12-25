@@ -30,10 +30,8 @@ if (!BUZZ_PRIVATE_KEY || !BUZZ_AUTH_TAG) {
   process.exit(1);
 }
 
-// Convex Endpoints (listen to both dev and prod deployments)
 const CONVEX_ENDPOINTS = [
-  { name: 'dev', url: 'https://scintillating-hornet-482.convex.cloud' },
-  { name: 'prod', url: 'https://spotted-raven-102.convex.cloud' },
+  { name: 'contabo', url: 'https://convex.camadepilates.com' },
 ];
 
 const notifiedIds = new Set();

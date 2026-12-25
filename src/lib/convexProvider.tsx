@@ -1,7 +1,7 @@
 import React from 'react';
 import { ConvexReactClient, ConvexProvider } from 'convex/react';
 
-const PRODUCTION_CONVEX_URL = 'https://scintillating-hornet-482.convex.cloud';
+const PRODUCTION_CONVEX_URL = 'https://convex.camadepilates.com';
 
 function resolveConvexUrl(): string | null {
   const env = import.meta.env;
