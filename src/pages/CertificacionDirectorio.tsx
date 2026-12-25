@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { Search } from 'lucide-react';
 import EdelweissNav from '@/components/layout/EdelweissNav';
 import CityListicleNav from '@/components/certification/CityListicleNav';
+import DailyLessonPromo from '@/components/DailyLessonPromo';
 import CertificationCityGrid from '@/components/certification/CertificationCityGrid';
 import StottCdmxSection from '@/components/certification/StottCdmxSection';
 import { ReformerSalesBlock } from '@/components/shop/ReformerSalesBlock';
@@ -90,6 +91,8 @@ const CertificacionDirectorio: React.FC = () => {
             linajes clásicos de Romana Kryzanowska y The New York Pilates Studio, STOTT Merrithew) y Master Trainers
             en {CERTIFICATION_CITIES.length} ciudades. Elige tu ciudad y compara.
           </p>
+
+          <DailyLessonPromo compact className="mb-8" />
 
           <label className="relative block max-w-xl mb-8">
             <span className="sr-only">Buscar certificación</span>

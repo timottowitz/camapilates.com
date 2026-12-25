@@ -52,7 +52,7 @@ const EdelweissNav: React.FC<EdelweissNavProps> = ({ darkBackground = false }) =
     { to: '/estudios-de-pilates', label: 'Estudios' },
     { to: '/instructores-pilates', label: 'Instructores' },
     { to: '/certificacion-pilates', label: 'Certificación' },
-    { to: '/hoy', label: 'Hoy' },
+    { to: '/hoy', label: 'Lección diaria' },
     { to: '/curso-pilates-online', label: 'Curso online' },
     { to: '/app', label: 'Campus' },
     { to: '/shop', label: 'Tienda', children: collectionLinks },
@@ -140,7 +140,7 @@ const EdelweissNav: React.FC<EdelweissNavProps> = ({ darkBackground = false }) =
                 {navLinks.map((link) => {
                   const active = isActive(link.to, (link as { exact?: boolean }).exact);
                   return (
-                    <div key={link.to} className="relative group">
+                    <div key={link.to} className={`relative group ${link.to === '/' ? 'lg:hidden xl:block' : ''}`}>
                       <Link
                         to={link.to}
                         className="relative block whitespace-nowrap px-2 py-2 text-[11px] font-semibold uppercase tracking-[0.08em] xl:px-4 xl:tracking-[0.15em] transition-colors duration-200 hover:opacity-70"

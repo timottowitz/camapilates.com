@@ -200,7 +200,7 @@ const Hoy: React.FC = () => {
         <header className="mb-5 flex items-start justify-between gap-3">
           <div>
             <p className="m-0 text-sm text-[#F0906F] first-letter:uppercase">{date}</p>
-            <h1 className="m-0 font-serif text-3xl text-[#F1E9DC]">Una sesión al día</h1>
+            <h1 className="m-0 font-serif text-3xl text-[#F1E9DC]">Lección diaria</h1>
           </div>
           <Link to="/" className="inline-flex min-h-[44px] items-center text-sm text-[#F1E9DC]/60">Edelweiss</Link>
         </header>

@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import LuxuryLayout from '@/components/layout/LuxuryLayout';
 import { DEFAULTS, generateBreadcrumbSchema, generateLocalBusinessSchema, getOrigin } from '@/lib/seo';
 import { ArrowUpRight, ArrowRight, Clock, FileText, ShieldCheck, Truck } from 'lucide-react';
+import DailyLessonPromo from '@/components/DailyLessonPromo';
 import CertificationWebinarBanner from '@/components/certification/CertificationWebinarBanner';
 import { OFFER_OWN_COURSES } from '@/content/certification/cohortsData';
 import { allProducts, priceLabel, REFORMER_TYPE_LABELS } from '@/lib/shop/catalog';
@@ -82,6 +83,7 @@ const HUB_CARDS: HubCard[] = [
 ];
 
 const TOPIC_LINKS = [
+  { label: 'Lección diaria', to: '/hoy' },
   { label: 'Cama de Pilates', to: '/cama-de-pilates' },
   { label: 'Cursos', to: '/certificacion-pilates' },
   { label: 'Catálogo', to: '/shop/category/reformers' },
@@ -214,6 +216,8 @@ const IndexAuthority: React.FC = () => {
               </div>
             </div>
           </div>
+
+          <DailyLessonPromo className="mb-10 md:mb-16" />
 
           {/* Section heading for crawlers and screen readers; the cards speak for themselves visually. */}
           <h2 className="sr-only">

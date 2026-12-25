@@ -1608,6 +1608,7 @@ async function main() {
           <a href="/blog/mejor-software-para-estudios-de-pilates" class="rounded-lg border p-6"><h3 class="text-lg font-bold text-gray-900">Software para Estudios</h3><p class="mt-1 text-sm text-gray-600">Sistemas de reservas, membresías y gestión en México.</p></a>
           <a href="/estudios-de-pilates" class="rounded-lg border p-6"><h3 class="text-lg font-bold text-gray-900">Estudios y clases</h3><p class="mt-1 text-sm text-gray-600">Directorio de estudios de Pilates.</p></a>
           <a href="/certificacion-pilates" class="rounded-lg border p-6"><h3 class="text-lg font-bold text-gray-900">Certificación de Pilates</h3><p class="mt-1 text-sm text-gray-600">Formación para instructores.</p></a>
+          <a href="/hoy" class="rounded-lg border p-6"><h3 class="text-lg font-bold text-gray-900">Lección diaria</h3><p class="mt-1 text-sm text-gray-600">Lecciones de Pilates en línea, un episodio al día.</p></a>
         </nav>
       </section>
 
@@ -2344,6 +2345,7 @@ async function main() {
     const body = `
     <main class="container mx-auto px-4 py-12">
       <p class="text-xs uppercase tracking-widest font-semibold">Directorio nacional de certificaciones</p>
+      <p><a href="/hoy">Lecciones en línea: lección diaria de Pilates</a></p>
       <h1 class="mt-2 text-3xl md:text-5xl font-bold text-foreground">Certificaciones de Pilates en México</h1>
       <p class="mt-4 text-lg text-muted-foreground max-w-2xl">Escuelas formadoras, academias con validez oficial (NPCP, SEP-CONOCER, linajes clásicos de Romana Kryzanowska y The New York Pilates Studio, STOTT Merrithew) y Master Trainers en ${certCities.length} ciudades. Elige tu ciudad y compara.</p>
       <ul class="mt-8 grid gap-3 md:grid-cols-2">

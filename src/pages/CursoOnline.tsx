@@ -67,7 +67,7 @@ const CursoOnline: React.FC = () => {
             </div>
             <p className="mt-4 text-sm text-[#F1E9DC]/70">
               Pagas en Whop y ves las lecciones ahí o en{' '}
-              <Link to="/hoy" className="underline underline-offset-4">Una sesión al día</Link>, con los primeros 3 días gratis.
+              <Link to="/hoy" className="underline underline-offset-4">Lección diaria</Link>, con los primeros 3 días gratis.
             </p>
           </div>
           <img

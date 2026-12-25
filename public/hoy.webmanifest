@@ -1,5 +1,5 @@
 {
-  "name": "Una sesión al día",
+  "name": "Lección diaria",
   "short_name": "Sesión diaria",
   "start_url": "/hoy",
   "scope": "/hoy",

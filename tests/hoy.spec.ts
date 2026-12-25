@@ -39,3 +39,11 @@ test.describe('One session a day', () => {
     await expect(page.getByRole('dialog').getByRole('link', { name: /Desbloquear/ })).toHaveAttribute('href', course.checkoutUrl);
   });
 });
+
+for (const path of ['/', '/certificacion-pilates']) {
+  test(`${path} leads to the daily lesson`, async ({ page }) => {
+    await page.goto(path);
+    await page.getByRole('link', { name: 'Ver la lección de hoy' }).click();
+    await expect(page).toHaveURL(/\/hoy$/);
+  });
+}
