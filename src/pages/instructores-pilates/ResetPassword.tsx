@@ -27,8 +27,7 @@ const RequestPasswordReset: React.FC = () => {
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState('');
 
-  const requestResetMutation = useMutation(api.instructorAuth.requestPasswordReset);
-  const sendResetEmailAction = useAction(api.instructorEmail.sendPasswordResetEmail);
+  const requestReset = useAction(api.instructorAuth.requestPasswordReset);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -36,16 +35,7 @@ const RequestPasswordReset: React.FC = () => {
     setLoading(true);
 
     try {
-      const result = await requestResetMutation({ email });
-
-      // Check if we should send email
-      if (result.ok && result._internal?.shouldSendEmail) {
-        await sendResetEmailAction({
-          email: result._internal.email,
-          teacherName: result._internal.teacherName,
-          resetToken: result._internal.resetToken,
-        });
-      }
+      await requestReset({ email });
 
       // Always show success (even if email doesn't exist) to prevent enumeration
       setSuccess(true);

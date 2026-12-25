@@ -1,5 +1,5 @@
 import { v } from 'convex/values';
-import { mutation, query } from './_generated/server';
+import { mutation, query, internalMutation } from './_generated/server';
 import { getAdminUserId } from './lib/adminAuth';
 
 /**
@@ -18,7 +18,7 @@ export const generateUploadUrl = mutation({
 /**
  * Generate upload URL directly (for deployment / management scripts)
  */
-export const directGenerateUploadUrl = mutation({
+export const directGenerateUploadUrl = internalMutation({
   args: {},
   handler: async (ctx) => {
     return await ctx.storage.generateUploadUrl();
@@ -28,7 +28,7 @@ export const directGenerateUploadUrl = mutation({
 /**
  * Direct upload metadata (for deployment / management scripts)
  */
-export const directUpload = mutation({
+export const directUpload = internalMutation({
   args: {
     name: v.string(),
     category: v.string(),

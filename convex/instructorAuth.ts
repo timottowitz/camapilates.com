@@ -1,6 +1,6 @@
-import { mutation, query, action, internalMutation } from './_generated/server';
+import { action, mutation, query, internalMutation, internalAction } from './_generated/server';
 import { v } from 'convex/values';
-import { internal, api } from './_generated/api';
+import { internal } from './_generated/api';
 
 // =============================================
 // CRYPTO HELPERS
@@ -248,36 +248,6 @@ export const logout = mutation({
 // SESSION VALIDATION
 // =============================================
 
-// DEBUG: Check account status by email (admin only)
-export const debugGetAccountByEmail = query({
-  args: { email: v.string() },
-  handler: async (ctx, { email }) => {
-    const account = await ctx.db
-      .query('instructorAccounts')
-      .withIndex('by_email', (q) => q.eq('email', email.toLowerCase()))
-      .first();
-
-    if (!account) {
-      return { found: false };
-    }
-
-    return {
-      found: true,
-      status: account.status,
-      email: account.email,
-      teacherId: account.teacherId,
-      hasPassword: Boolean(account.passwordHash),
-      hasResetToken: Boolean(account.resetToken),
-      resetTokenExpiresAt: account.resetTokenExpiresAt,
-      hasSetupToken: Boolean(account.setupToken),
-      setupTokenExpiresAt: account.setupTokenExpiresAt,
-      createdAt: account.createdAt,
-      lastLoginAt: account.lastLoginAt,
-      passwordSetAt: account.passwordSetAt,
-    };
-  },
-});
-
 export const validateSession = query({
   args: { token: v.string() },
   handler: async (ctx, { token }) => {
@@ -321,7 +291,7 @@ export const validateSession = query({
 // PASSWORD RESET
 // =============================================
 
-export const requestPasswordReset = mutation({
+export const createResetToken = internalMutation({
   args: { email: v.string() },
   handler: async (ctx, { email }) => {
     const account = await ctx.db
@@ -329,10 +299,9 @@ export const requestPasswordReset = mutation({
       .withIndex('by_email', (q) => q.eq('email', email.toLowerCase()))
       .first();
 
-    // Always return success to prevent email enumeration
-    if (!account || account.status !== 'active') {
-      return { ok: true };
-    }
+    if (!account || account.status !== 'active') return null;
+    // One email every two minutes at most.
+    if ((account.resetTokenExpiresAt ?? 0) > Date.now() + 24 * 60 * 60 * 1000 - 2 * 60 * 1000) return null;
 
     // Generate reset token (valid 24 hours)
     const resetToken = randToken(32);
@@ -347,16 +316,21 @@ export const requestPasswordReset = mutation({
     // Get teacher name for email
     const teacher = await ctx.db.get(account.teacherId);
 
-    return {
-      ok: true,
-      // These are returned for the action to send email
-      _internal: {
-        shouldSendEmail: true,
-        email: account.email,
-        resetToken,
-        teacherName: teacher?.fullName?.value || 'Instructor',
-      },
-    };
+    return { email: account.email, resetToken, teacherName: teacher?.fullName?.value || 'Instructor' };
+  },
+});
+
+// The token leaves only by email to the account's own address. The answer is the same either way,
+// so it does not say whether an account exists.
+export const requestPasswordReset = action({
+  args: { email: v.string() },
+  handler: async (ctx, { email }): Promise<{ ok: true }> => {
+    const reset: { email: string; resetToken: string; teacherName: string } | null = await ctx.runMutation(
+      internal.instructorAuth.createResetToken,
+      { email },
+    );
+    if (reset) await ctx.scheduler.runAfter(0, internal.instructorEmail.sendPasswordResetEmail, reset);
+    return { ok: true };
   },
 });
 
@@ -457,7 +431,7 @@ export const resetPassword = mutation({
 // RESEND SETUP TOKEN (if expired)
 // =============================================
 
-export const resendSetupToken = mutation({
+export const resendSetupToken = internalMutation({
   args: { email: v.string() },
   handler: async (ctx, { email }) => {
     const account = await ctx.db
@@ -502,7 +476,7 @@ export const resendSetupToken = mutation({
 // =============================================
 
 // Creates account for a pre-existing approved claim (for migration/backfill)
-export const createAccountForClaim = action({
+export const createAccountForClaim = internalAction({
   args: { claimId: v.id('teacherClaims') },
   handler: async (ctx, { claimId }) => {
     // Get claim details
@@ -528,7 +502,7 @@ export const createAccountForClaim = action({
     }
 
     // Send welcome email
-    const emailResult = await ctx.runAction(api.instructorEmail.sendWelcomeEmail, {
+    const emailResult = await ctx.runAction(internal.instructorEmail.deliverWelcomeEmail, {
       email: claim.email,
       teacherName: claim.teacherName,
       setupToken: accountResult.setupToken!,

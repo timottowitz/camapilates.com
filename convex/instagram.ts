@@ -577,7 +577,7 @@ export const listProfiles = query({
 });
 
 // Force refresh a profile (bypasses backoff period)
-export const forceRefresh = mutation({
+export const forceRefresh = internalMutation({
   args: { instagram: v.string() },
   handler: async (ctx, args) => {
     const username = normalizeInstagramUsername(args.instagram);

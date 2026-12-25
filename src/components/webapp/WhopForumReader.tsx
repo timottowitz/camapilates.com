@@ -47,6 +47,15 @@ interface WhopForumReaderProps {
   highlightQnA?: boolean;
 }
 
+// Set by the emailed-code sign-in on the member page. The server checks it.
+const memberSession = (): string => {
+  try {
+    return JSON.parse(localStorage.getItem('cama_pilates_whop_enrollment') ?? '{}').session ?? '';
+  } catch {
+    return '';
+  }
+};
+
 export const WhopForumReader: React.FC<WhopForumReaderProps> = ({
   initialThreadId,
   className = '',
@@ -140,6 +149,7 @@ export const WhopForumReader: React.FC<WhopForumReaderProps> = ({
     setReplySuccess(false);
     try {
       const res = await postReplyAction({
+        session: memberSession(),
         parentId: selectedThread.id,
         content: newCommentText.trim(),
         authorName: authorNameInput.trim() || 'Alumna de Certificación',
@@ -171,6 +181,7 @@ export const WhopForumReader: React.FC<WhopForumReaderProps> = ({
     setSubmittingNewThread(true);
     try {
       const res = await postReplyAction({
+        session: memberSession(),
         title: newThreadTitle.trim(),
         content: newThreadContent.trim(),
         authorName: newThreadAuthor.trim() || 'Alumna de Certificación',

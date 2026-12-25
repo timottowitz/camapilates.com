@@ -38,6 +38,7 @@ import type * as lib_github from "../lib/github.js";
 import type * as lib_googleAuth from "../lib/googleAuth.js";
 import type * as lib_orderEmail from "../lib/orderEmail.js";
 import type * as llm from "../llm.js";
+import type * as memberAccess from "../memberAccess.js";
 import type * as orderPayments from "../orderPayments.js";
 import type * as orderRequests from "../orderRequests.js";
 import type * as pipeline from "../pipeline.js";
@@ -96,6 +97,7 @@ declare const fullApi: ApiFromModules<{
   "lib/googleAuth": typeof lib_googleAuth;
   "lib/orderEmail": typeof lib_orderEmail;
   llm: typeof llm;
+  memberAccess: typeof memberAccess;
   orderPayments: typeof orderPayments;
   orderRequests: typeof orderRequests;
   pipeline: typeof pipeline;

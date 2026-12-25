@@ -1,4 +1,4 @@
-import { query, mutation, action } from './_generated/server';
+import { query, mutation, action, internalMutation } from './_generated/server';
 import { v } from 'convex/values';
 import { api } from './_generated/api';
 import { getAdminUserId } from './lib/adminAuth';
@@ -205,7 +205,7 @@ export const regenerateImage = action({
     },
 });
 
-export const syncHeroImagesBatch = mutation({
+export const syncHeroImagesBatch = internalMutation({
     args: {
         updates: v.array(
             v.object({
@@ -233,7 +233,7 @@ export const syncHeroImagesBatch = mutation({
     },
 });
 
-export const clearHeroPlaceholders = mutation({
+export const clearHeroPlaceholders = internalMutation({
     args: {},
     handler: async (ctx) => {
         const placeholders = await ctx.db

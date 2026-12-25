@@ -1,4 +1,5 @@
 import { v } from 'convex/values';
+import { internal } from './_generated/api';
 import { action } from './_generated/server';
 
 const WHOP_API_BASE = 'https://api.whop.com';
@@ -152,12 +153,17 @@ export const getThreadComments = action({
  */
 export const postQuestionOrReply = action({
   args: {
+    session: v.string(),
     content: v.string(),
     parentId: v.optional(v.string()),
     title: v.optional(v.string()),
     authorName: v.optional(v.string()),
   },
-  handler: async (_ctx, args) => {
+  handler: async (ctx, args) => {
+    // Posts go out under the team's Whop key, so only signed-in members may send them.
+    if (!(await ctx.runQuery(internal.memberAccess.hasSession, { session: args.session }))) {
+      return { success: false as const, error: 'Verifica tu acceso de alumna para publicar.' };
+    }
     const apiKey = getApiKey();
     const url = `${WHOP_API_BASE}/api/v1/forum_posts`;
 

@@ -166,6 +166,8 @@ const WebappExperience: React.FC = () => {
   const [verifyModalOpen, setVerifyModalOpen] = useState(false);
   const [verifyEmail, setVerifyEmail] = useState('');
   const [verifying, setVerifying] = useState(false);
+  const [verifyCode, setVerifyCode] = useState('');
+  const [codeSent, setCodeSent] = useState(false);
   const [verifyStatus, setVerifyStatus] = useState<'idle' | 'success' | 'not_found' | 'error'>('idle');
   const [verifyMessage, setVerifyMessage] = useState('');
 
@@ -192,19 +194,24 @@ const WebappExperience: React.FC = () => {
     setVerifyMessage('');
 
     try {
-      const res = await convex.query(api.whopPayments.verifyMemberAccess, {
-        email: cleanEmail,
-      });
+      if (!codeSent) {
+        await convex.action(api.memberAccess.requestCode, { email: cleanEmail });
+        setCodeSent(true);
+        return;
+      }
 
-      if (res && res.verified) {
+      const res = await convex.mutation(api.memberAccess.confirmCode, { email: cleanEmail, code: verifyCode });
+      if (res.ok) {
+        const { member } = res;
         const session = {
           enrolled: true,
           email: cleanEmail,
-          fullName: res.fullName,
-          planId: res.planId,
-          planName: res.planName,
-          cohort: res.cohort,
-          type: res.type,
+          fullName: member.fullName,
+          planId: member.planId,
+          planName: member.planName,
+          cohort: member.cohort,
+          type: member.type,
+          session: res.session,
           date: new Date().toISOString(),
         };
         try {
@@ -212,16 +219,18 @@ const WebappExperience: React.FC = () => {
         } catch (_) {}
         setEnrollmentData(session);
         setVerifyStatus('success');
-        setVerifyMessage(`¡Bienvenida ${res.fullName}! Tu acceso a "${res.planName}" ha sido verificado.`);
+        setVerifyMessage(`¡Bienvenida ${member.fullName}! Tu acceso a "${member.planName}" ha sido verificado.`);
         setTimeout(() => {
           setVerifyModalOpen(false);
           setVerifyStatus('idle');
           setVerifyEmail('');
+          setVerifyCode('');
+          setCodeSent(false);
         }, 1500);
       } else {
         setVerifyStatus('not_found');
         setVerifyMessage(
-          'No encontramos una compra o pre-registro activo con este correo. Puedes apartar tu lugar hoy mismo o abrir tu cuenta en Whop.'
+          'El código no es válido o ya venció. Revisa tu correo o pide uno nuevo.'
         );
       }
     } catch (err: any) {
@@ -294,7 +303,19 @@ const WebappExperience: React.FC = () => {
         )}
 
         {/* HERO SECTION — Matching Screenshot 1 Branding & Typography */}
-        <section className={`max-w-7xl mx-auto px-4 lg:px-8 ${enrollmentData ? 'pt-6' : 'pt-24 sm:pt-32'} pb-6 w-full`}>
+        {!enrollmentData && (
+          <div className="max-w-7xl mx-auto px-4 lg:px-8 pt-24 sm:pt-28 w-full flex justify-end">
+            <button
+              type="button"
+              onClick={() => setVerifyModalOpen(true)}
+              className="text-xs font-semibold text-neutral-700 underline underline-offset-4 hover:text-neutral-950 cursor-pointer"
+            >
+              ¿Ya eres alumna? Entrar
+            </button>
+          </div>
+        )}
+
+        <section className="max-w-7xl mx-auto px-4 lg:px-8 pt-6 pb-6 w-full">
           {/* Domain micro metadata */}
           <div className="flex items-center gap-2 text-xs font-mono text-neutral-500 mb-6 notranslate" translate="no">
             <span className="w-2 h-2 rounded-full bg-[#B8583B]" />
@@ -1402,7 +1423,7 @@ const WebappExperience: React.FC = () => {
               Verificar Acceso de Alumna
             </DialogTitle>
             <p className="text-xs text-neutral-600 leading-relaxed">
-              Ingresa el correo electrónico con el que compraste en Whop o te registraste en la lista de espera para activar tu sesión en este dispositivo.
+              Ingresa el correo con el que compraste en Whop o te registraste. Te enviaremos un código para activar tu sesión en este dispositivo.
             </p>
           </DialogHeader>
 
@@ -1419,9 +1440,41 @@ const WebappExperience: React.FC = () => {
                 placeholder="ejemplo@correo.com"
                 className="w-full px-4 py-3 rounded-2xl border border-neutral-200 bg-neutral-50/50 text-neutral-900 placeholder:text-neutral-400 text-sm focus:outline-hidden focus:ring-2 focus:ring-neutral-900 focus:bg-white transition-all"
                 autoFocus
-                disabled={verifying}
+                disabled={verifying || codeSent}
               />
             </div>
+
+            {codeSent && verifyStatus !== 'success' && (
+              <div>
+                <label htmlFor="verify-code" className="block text-xs font-semibold text-neutral-800 mb-1.5 font-mono">
+                  CÓDIGO DE 6 DÍGITOS
+                </label>
+                <input
+                  id="verify-code"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  maxLength={6}
+                  value={verifyCode}
+                  onChange={(e) => setVerifyCode(e.target.value.replace(/\D/g, ''))}
+                  className="w-full px-4 py-3 rounded-2xl border border-neutral-200 bg-neutral-50/50 text-neutral-900 text-lg tracking-[0.5em] focus:outline-hidden focus:ring-2 focus:ring-neutral-900 focus:bg-white"
+                  autoFocus
+                />
+                <p className="text-[11px] text-neutral-500 mt-2">
+                  Si ese correo tiene una compra o registro, el código llega en un minuto. Revisa también spam.{' '}
+                  <button
+                    type="button"
+                    className="underline hover:text-neutral-900"
+                    onClick={() => {
+                      setCodeSent(false);
+                      setVerifyCode('');
+                      setVerifyStatus('idle');
+                    }}
+                  >
+                    Cambiar correo o pedir otro
+                  </button>
+                </p>
+              </div>
+            )}
 
             {verifyStatus === 'success' && (
               <div className="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs flex items-center gap-2">
@@ -1472,11 +1525,11 @@ const WebappExperience: React.FC = () => {
                 {verifying ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Verificando membresía...</span>
+                    <span>{codeSent ? 'Verificando...' : 'Enviando código...'}</span>
                   </>
                 ) : (
                   <>
-                    <span>Verificar Mi Acceso</span>
+                    <span>{codeSent ? 'Entrar' : 'Enviarme un código'}</span>
                     <ChevronRight className="w-3.5 h-3.5" />
                   </>
                 )}

@@ -1,4 +1,4 @@
-import { mutation, query } from './_generated/server';
+import { mutation, query, internalMutation } from './_generated/server';
 import { v } from 'convex/values';
 import { getAdminUserId } from './lib/adminAuth';
 
@@ -310,9 +310,13 @@ export const updateStatus = mutation({
 /**
  * Query unnotified pre-registrations for Buzz channel integration
  */
+// For the notifier on the team's Mac, which holds SIGNUP_SYNC_KEY. These rows are personal data.
+const isNotifier = (key: string) => Boolean(process.env.SIGNUP_SYNC_KEY) && key === process.env.SIGNUP_SYNC_KEY;
+
 export const getUnnotifiedSignups = query({
-  args: {},
-  handler: async (ctx) => {
+  args: { key: v.string() },
+  handler: async (ctx, { key }) => {
+    if (!isNotifier(key)) return [];
     const unnotified = await ctx.db
       .query('certificationPreRegistrations')
       .filter((q) => q.eq(q.field('buzzNotified'), false))
@@ -327,9 +331,11 @@ export const getUnnotifiedSignups = query({
  */
 export const markSignupNotified = mutation({
   args: {
+    key: v.string(),
     id: v.id('certificationPreRegistrations'),
   },
   handler: async (ctx, args) => {
+    if (!isNotifier(args.key)) return { success: false };
     await ctx.db.patch(args.id, {
       buzzNotified: true,
       buzzNotifiedAt: Date.now(),
@@ -341,7 +347,7 @@ export const markSignupNotified = mutation({
 /**
  * Mark all historical pre-registrations as notified to avoid startup floods
  */
-export const markAllHistoricalNotified = mutation({
+export const markAllHistoricalNotified = internalMutation({
   args: {},
   handler: async (ctx) => {
     const records = await ctx.db
@@ -355,22 +361,6 @@ export const markAllHistoricalNotified = mutation({
       });
     }
     return { updatedCount: records.length };
-  },
-});
-
-/**
- * Query recent pre-registrations with live updates
- */
-export const getRecentSignups = query({
-  args: {
-    limit: v.optional(v.number()),
-  },
-  handler: async (ctx, args) => {
-    const limit = args.limit || 20;
-    return await ctx.db
-      .query('certificationPreRegistrations')
-      .order('desc')
-      .take(limit);
   },
 });
 

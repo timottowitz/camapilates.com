@@ -1,5 +1,6 @@
-import { action } from './_generated/server';
+import { internalAction, action } from './_generated/server';
 import { v } from 'convex/values';
+import { internal } from './_generated/api';
 
 const SITE_URL = 'https://camadepilates.com';
 const FROM_EMAIL = 'CAMA Pilates <noreply@camadepilates.com>';
@@ -153,7 +154,7 @@ ${SITE_URL}
 // EMAIL ACTIONS
 // =============================================
 
-export const sendWelcomeEmail = action({
+export const deliverWelcomeEmail = internalAction({
   args: {
     email: v.string(),
     teacherName: v.string(),
@@ -199,7 +200,16 @@ export const sendWelcomeEmail = action({
   },
 });
 
-export const sendPasswordResetEmail = action({
+// The admin panel's button. Without the token check anyone could send this email to anyone.
+export const sendWelcomeEmail = action({
+  args: { token: v.string(), email: v.string(), teacherName: v.string(), setupToken: v.string() },
+  handler: async (ctx, { token, ...mail }): Promise<{ ok: boolean; error?: string; messageId?: string }> => {
+    if (!(await ctx.runQuery(internal.orderPayments.isAdmin, { token }))) return { ok: false, error: 'Sin permiso' };
+    return ctx.runAction(internal.instructorEmail.deliverWelcomeEmail, mail);
+  },
+});
+
+export const sendPasswordResetEmail = internalAction({
   args: {
     email: v.string(),
     teacherName: v.string(),

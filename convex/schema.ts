@@ -559,6 +559,21 @@ export default defineSchema({
     .index('by_receipt', ['receiptId'])
     .index('by_created', ['createdAt']),
 
+  // One row per member email: the current sign-in code and session, stored only as hashes.
+  memberCodes: defineTable({
+    email: v.string(),
+    codeHash: v.optional(v.string()),
+    expiresAt: v.number(),
+    tries: v.number(),
+    sentAt: v.number(),
+    windowStart: v.number(),
+    sent: v.number(),
+    sessionHash: v.optional(v.string()),
+    sessionExpiresAt: v.optional(v.number()),
+  })
+    .index('by_email', ['email'])
+    .index('by_session', ['sessionHash']),
+
   // Order requests from /pedido. The buyer sends product and delivery details; freight is quoted
   // afterwards (shippingQuote) and nothing is charged until they accept the total.
   orderRequests: defineTable({

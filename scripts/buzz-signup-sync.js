@@ -8,6 +8,9 @@
  * to the `cama-pilates-signups` channel in Buzz Desktop.
  */
 
+import { readFileSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
 import { ConvexClient } from 'convex/browser';
 import { execFileSync } from 'child_process';
 import path from 'path';
@@ -35,6 +38,9 @@ const CONVEX_ENDPOINTS = [
 ];
 
 const notifiedIds = new Set();
+
+// The same value as SIGNUP_SYNC_KEY in Convex.
+const SYNC_KEY = readFileSync(join(homedir(), '.config/camapilates/signup-sync.key'), 'utf8').trim();
 
 function sendBuzzMessage(content) {
   try {
@@ -118,7 +124,7 @@ function formatLeadCard(lead, envName = '') {
 
 async function processUnnotifiedSignups(client, envName) {
   try {
-    const unnotified = await client.query('certificationPreRegistrations:getUnnotifiedSignups');
+    const unnotified = await client.query('certificationPreRegistrations:getUnnotifiedSignups', { key: SYNC_KEY });
     if (!unnotified || unnotified.length === 0) return;
 
     for (const lead of unnotified) {
@@ -131,7 +137,7 @@ async function processUnnotifiedSignups(client, envName) {
       const ok = sendBuzzMessage(card);
       if (ok) {
         console.log(`[BuzzSync][${envName}] ✓ Buzz message sent and accepted!`);
-        await client.mutation('certificationPreRegistrations:markSignupNotified', { id: lead._id });
+        await client.mutation('certificationPreRegistrations:markSignupNotified', { key: SYNC_KEY, id: lead._id });
       } else {
         console.warn(`[BuzzSync][${envName}] ✗ Failed to send message for lead ${lead._id}`);
         notifiedIds.delete(lead._id); // allow retry
@@ -178,7 +184,7 @@ async function startDaemon() {
       await processUnnotifiedSignups(client, endpoint.name);
 
       // 2. Real-time subscription
-      client.onUpdate('certificationPreRegistrations:getUnnotifiedSignups', {}, async (signups) => {
+      client.onUpdate('certificationPreRegistrations:getUnnotifiedSignups', { key: SYNC_KEY }, async (signups) => {
         if (signups && signups.length > 0) {
           console.log(`[BuzzSync][${endpoint.name}] Real-time trigger: ${signups.length} candidate(s) detected`);
           await processUnnotifiedSignups(client, endpoint.name);

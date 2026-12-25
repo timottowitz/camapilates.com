@@ -1,5 +1,5 @@
 import { v } from 'convex/values';
-import { mutation, query } from './_generated/server';
+import { mutation, query, internalMutation, internalQuery } from './_generated/server';
 
 const ALLOWED_PHOTO_TYPES = new Set(['profile', 'action', 'studio', 'certificate']);
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -620,7 +620,7 @@ export const saveDraft = mutation({
 });
 
 // List recent claims with photos (for debugging/admin)
-export const listRecentWithPhotos = query({
+export const listRecentWithPhotos = internalQuery({
   args: {},
   handler: async (ctx) => {
     const claims = await ctx.db.query('teacherClaims').order('desc').take(20);
@@ -644,7 +644,7 @@ export const listRecentWithPhotos = query({
 });
 
 // Sync photos from a claim to teacherPhotos table
-export const syncPhotos = mutation({
+export const syncPhotos = internalMutation({
   args: {
     claimId: v.id('teacherClaims'),
   },

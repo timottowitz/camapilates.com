@@ -227,6 +227,7 @@ const AdminTeacherClaims: React.FC = () => {
         if (result.accountCreated && result.setupToken && result.email) {
           try {
             await sendWelcomeEmailAction({
+              token,
               email: result.email,
               teacherName: result.teacherName || 'Instructor',
               setupToken: result.setupToken,
@@ -260,6 +261,7 @@ const AdminTeacherClaims: React.FC = () => {
         if (result.accountCreated && result.setupToken && result.email) {
           try {
             await sendWelcomeEmailAction({
+              token,
               email: result.email,
               teacherName: result.teacherName || 'Instructor',
               setupToken: result.setupToken,

@@ -1,5 +1,5 @@
 import { v } from 'convex/values';
-import { mutation, query, internalQuery } from './_generated/server';
+import { mutation, query, internalQuery, internalMutation } from './_generated/server';
 import { Doc, Id } from './_generated/dataModel';
 import { getAdminUserId } from './lib/adminAuth';
 import { internal, api } from './_generated/api';
@@ -553,7 +553,7 @@ export const approveAll = mutation({
 });
 
 // List all claims with photos (internal use - for finding claims to sync)
-export const listClaimsWithPhotos = query({
+export const listClaimsWithPhotos = internalQuery({
   args: {},
   handler: async (ctx) => {
     const claims = await ctx.db.query('teacherClaims').order('desc').take(50);
@@ -574,7 +574,7 @@ export const listClaimsWithPhotos = query({
 });
 
 // Sync photos from a claim to teacherPhotos (internal use - no auth required)
-export const syncPhotosFromClaimInternal = mutation({
+export const syncPhotosFromClaimInternal = internalMutation({
   args: {
     claimId: v.id('teacherClaims'),
   },
