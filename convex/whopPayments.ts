@@ -1,11 +1,11 @@
 import { v } from 'convex/values';
-import { mutation, query } from './_generated/server';
+import { internalMutation, query } from './_generated/server';
 import { getAdminUserId } from './lib/adminAuth';
 
 /**
- * Record payment completed via Whop checkout
+ * Records a payment Whop reports as paid. Internal: a browser's word is never enough.
  */
-export const recordPayment = mutation({
+export const recordPayment = internalMutation({
   args: {
     email: v.string(),
     fullName: v.optional(v.string()),
@@ -20,6 +20,11 @@ export const recordPayment = mutation({
     source: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
+    if (args.receiptId) {
+      const seen = await ctx.db.query('whopPayments').withIndex('by_receipt', (q) => q.eq('receiptId', args.receiptId)).first();
+      if (seen) return { success: true, paymentId: seen._id };
+    }
+
     const paymentId = await ctx.db.insert('whopPayments', {
       email: args.email.toLowerCase().trim(),
       fullName: args.fullName,
@@ -75,21 +80,6 @@ export const recordPayment = mutation({
     }
 
     return { success: true, paymentId };
-  },
-});
-
-/**
- * Get payments for a given email
- */
-export const getPaymentsByEmail = query({
-  args: { email: v.string() },
-  handler: async (ctx, args) => {
-    if (!args.email.trim()) return [];
-    return await ctx.db
-      .query('whopPayments')
-      .withIndex('by_email', (q) => q.eq('email', args.email.toLowerCase().trim()))
-      .order('desc')
-      .collect();
   },
 });
 

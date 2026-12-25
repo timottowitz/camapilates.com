@@ -556,6 +556,7 @@ export default defineSchema({
   })
     .index('by_email', ['email'])
     .index('by_plan', ['planId'])
+    .index('by_receipt', ['receiptId'])
     .index('by_created', ['createdAt']),
 
   // Order requests from /pedido. The buyer sends product and delivery details; freight is quoted

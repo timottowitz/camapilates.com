@@ -61,7 +61,6 @@ export const WhopCheckoutModal: React.FC<WhopCheckoutModalProps> = ({
   const [waitlistSubmitted, setWaitlistSubmitted] = useState(false);
   const [waitlistError, setWaitlistError] = useState('');
 
-  const recordPayment = useMutation(api.whopPayments.recordPayment);
   const submitWaitlist = useMutation(api.certificationPreRegistrations.submitServiceWaitlist);
 
   // Sync if prop changes
@@ -80,21 +79,9 @@ export const WhopCheckoutModal: React.FC<WhopCheckoutModalProps> = ({
     Object.values(WHOP_CONFIG.plans).find((p) => p.id === activePlanId) ||
     WHOP_CONFIG.plans.apartado;
 
-  const handleComplete = async (purchasedPlanId: string, receiptId?: string, result?: any) => {
+  // The sale itself is recorded by the server, which asks Whop (convex/whopSync.ts).
+  const handleComplete = async (purchasedPlanId: string) => {
     try {
-      await recordPayment({
-        email: prefill.email || 'alumna@camadepilates.com',
-        fullName: prefill.fullName,
-        phone: prefill.phone,
-        planId: purchasedPlanId,
-        planName: activePlan.name,
-        amount: activePlan.price,
-        currency: 'MXN',
-        receiptId: receiptId || (result as any)?.receipt_id,
-        cohort,
-        source: 'whop-modal',
-      });
-
       // Save local access token for instant webapp unlocks
       try {
         localStorage.setItem(
@@ -110,11 +97,10 @@ export const WhopCheckoutModal: React.FC<WhopCheckoutModalProps> = ({
         );
       } catch (_) {}
 
-      setCompleted(true);
-    } catch (e) {
-      console.error('Error saving payment record:', e);
-      setCompleted(true);
+    } catch (_) {
+      // The purchase stands even if this browser can't store anything.
     }
+    setCompleted(true);
   };
 
   const handleWebinarChannel = () => {

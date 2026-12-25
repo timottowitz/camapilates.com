@@ -60,6 +60,7 @@ import type * as testGooglePlaces from "../testGooglePlaces.js";
 import type * as topics from "../topics.js";
 import type * as whopApi from "../whopApi.js";
 import type * as whopPayments from "../whopPayments.js";
+import type * as whopSync from "../whopSync.js";
 
 /**
  * A utility for referencing Convex functions in your app's API.
@@ -117,6 +118,7 @@ declare const fullApi: ApiFromModules<{
   topics: typeof topics;
   whopApi: typeof whopApi;
   whopPayments: typeof whopPayments;
+  whopSync: typeof whopSync;
 }>;
 export declare const api: FilterApi<
   typeof fullApi,

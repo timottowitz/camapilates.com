@@ -14,7 +14,7 @@ import { SITE_URL, TEAM_EMAIL, TEAM_WHATSAPP, emailShell, escapeHtml, sendEmail,
 const WHOP_API = 'https://api.whop.com/api/v1';
 // Pinned, so Whop keeps answering in the shape this file was written against.
 const WHOP_API_VERSION = '2026-11-17';
-const WHOP_ACCOUNT_ID = 'biz_3eUPkeAdggRnrP';
+export const WHOP_ACCOUNT_ID = 'biz_3eUPkeAdggRnrP';
 // The hidden Whop product "Pedido Edelweiss Pilates". Every payment link is a single-use price on it.
 const ORDER_PRODUCT_ID = 'prod_xK5YwNU9ZexOx';
 // No instalments or financing are offered, so those methods are switched off at checkout.
@@ -46,18 +46,23 @@ type WhopCheckout = {
   variant?: { id?: string } | null;
   plan?: { id?: string } | null;
 };
+// Whop sends amounts as { amount: "400.00", currency } in the version pinned above; a bare number
+// or string is accepted too.
+type Money = number | string | { amount?: number | string | null } | null;
+export const money = (value: Money | undefined): number => Number(typeof value === 'object' ? value?.amount : value);
+
 type WhopPayment = {
   id?: string;
   status?: string;
   substatus?: string;
   currency?: string;
-  total?: number | string | null;
+  total?: Money;
   paid_at?: string | null;
   checkout_configuration_id?: string | null;
   metadata?: Record<string, unknown> | null;
 };
 
-async function whop(path: string, init?: { method: string; body?: unknown }): Promise<{ ok: boolean; status: number; body: unknown }> {
+export async function whop(path: string, init?: { method: string; body?: unknown }): Promise<{ ok: boolean; status: number; body: unknown }> {
   const key = process.env.WHOP_API_KEY;
   if (!key) throw new ConvexError('WHOP_API_KEY no está configurada en Convex.');
   const response = await fetch(`${WHOP_API}${path}`, {
@@ -89,7 +94,7 @@ const openTotal = (order: Order) => (order.payments ?? []).reduce((sum, link) =>
 // to more than the order.
 const chargeable = (order: Order) => Math.max(0, outstanding(order) - openTotal(order));
 
-function isPaid(payment: WhopPayment): boolean {
+export function isPaid(payment: WhopPayment): boolean {
   return payment.status === 'paid' && !REFUNDED.includes(payment.substatus ?? '');
 }
 
@@ -251,7 +256,7 @@ function matchesLink(payment: WhopPayment, order: Order, link: PaymentLink): boo
     isPaid(payment) &&
     forThisOrder &&
     (payment.currency ?? '').toLowerCase() === order.currency.toLowerCase() &&
-    Number(payment.total) >= link.amount
+    money(payment.total) >= link.amount
   );
 }
 
@@ -369,26 +374,6 @@ export const syncOpen = internalAction({
         return;
       }
     }
-  },
-});
-
-// For the webhook: looks the payment up at Whop instead of believing the request, and settles the
-// order it belongs to. `paid` tells the caller whether Whop really has this payment as paid.
-export const confirmPayment = internalAction({
-  args: { paymentId: v.string() },
-  handler: async (ctx, { paymentId }): Promise<{ paid: boolean; forOrder: boolean }> => {
-    if (!/^pay_[A-Za-z0-9]+$/.test(paymentId)) return { paid: false, forOrder: false };
-    const result = await whop(`/payments/${paymentId}`);
-    if (!result.ok) return { paid: false, forOrder: false };
-    const payment = result.body as WhopPayment;
-    if (!isPaid(payment)) return { paid: false, forOrder: false };
-
-    const orderNumber = payment.metadata?.order_number;
-    if (typeof orderNumber !== 'string') return { paid: true, forOrder: false };
-    const order: Order | null = await ctx.runQuery(internal.orderPayments.getByNumber, { orderNumber });
-    if (!order) return { paid: true, forOrder: false };
-    await syncOrder(ctx, order);
-    return { paid: true, forOrder: true };
   },
 });
 
