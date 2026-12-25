@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './test';
 import course from '../src/content/online-course.json' with { type: 'json' };
 
 test.describe('Online course', () => {

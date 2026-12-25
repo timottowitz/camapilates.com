@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './test';
 
 const routes = [
   '/estudios-de-pilates',
@@ -9,9 +9,6 @@ const routes = [
 test.describe('Studios pages load without runtime errors', () => {
   for (const path of routes) {
     test(`no page errors on ${path}`, async ({ page }) => {
-      // GitHub's runners are turned away by the backend's bot filter. There the live connection is
-      // stubbed: these tests are about the page's own errors. Local runs use the real backend.
-      if (process.env.CI) await page.routeWebSocket(/convex\.camadepilates\.com/, () => {});
       const errors: string[] = [];
       const consoleErrors: string[] = [];
       const failedRequests: string[] = [];

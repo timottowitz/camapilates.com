@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './test';
 
 test.describe('Studios navigation', () => {
   test('City directory -> studio detail loads', async ({ page }) => {
