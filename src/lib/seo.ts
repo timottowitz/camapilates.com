@@ -19,6 +19,7 @@ import { getVersionedImageUrl } from '@/hooks/useVersionedImage';
 import { allProducts } from '@/lib/shop/catalog';
 import shopPolicy from '@/content/shop-policy.json';
 import courseOffer from '@/content/certification/courseOffer.json';
+import onlineCourse from '@/content/online-course.json';
 
 export const DEFAULTS = {
   siteName: (import.meta as any).env?.VITE_SITE_NAME || 'Edelweiss Pilates',
@@ -180,6 +181,35 @@ export function generateBreadcrumbSchema(items: Array<{ name: string; url?: stri
       name: item.name,
       ...(item.url && { item: item.url.startsWith('http') ? item.url : `${origin}${item.url}` }),
     })),
+  };
+}
+
+export function generateOnlineCourseSchema() {
+  const url = `${getOrigin()}${onlineCourse.path}`;
+  const totalMinutes = Math.ceil(onlineCourse.lessons.reduce((sum, lesson) => sum + lesson.seconds, 0) / 60);
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: onlineCourse.name,
+    description: onlineCourse.summary,
+    url,
+    image: onlineCourse.image,
+    inLanguage: 'es-MX',
+    provider: { '@type': 'Organization', name: 'Edelweiss Pilates', sameAs: getOrigin() },
+    offers: {
+      '@type': 'Offer',
+      category: 'Paid',
+      price: onlineCourse.price,
+      priceCurrency: onlineCourse.currency,
+      availability: 'https://schema.org/InStock',
+      url,
+    },
+    hasCourseInstance: {
+      '@type': 'CourseInstance',
+      courseMode: 'Online',
+      courseWorkload: `PT${totalMinutes}M`,
+    },
   };
 }
 

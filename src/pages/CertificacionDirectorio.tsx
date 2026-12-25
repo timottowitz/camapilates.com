@@ -25,7 +25,7 @@ const FAQ = [
   {
     question: '¿Edelweiss Pilates imparte cursos de certificación?',
     answer:
-      'Por ahora no impartimos cursos propios. Reunimos en un solo lugar las academias que forman instructoras en México y equipamos con Reformers a quienes abren o hacen crecer su estudio.',
+      'Por ahora no impartimos certificaciones propias. Reunimos en un solo lugar las academias que forman instructoras en México y equipamos con Reformers a quienes abren o hacen crecer su estudio.',
   },
   {
     question: '¿Qué necesito para abrir mi estudio después de certificarme?',

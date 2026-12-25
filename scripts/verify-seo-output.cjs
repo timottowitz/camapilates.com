@@ -69,6 +69,13 @@ requireText(certification, 'href="/estudios-de-pilates/monterrey"', 'certificaci
 requireText(certification, 'href="/reformer-para-estudio"', 'certificacion-pilates/monterrey.html');
 rejectText(certification, 'Keywords:', 'certificacion-pilates/monterrey.html');
 
+const onlineCourse = JSON.parse(fs.readFileSync(path.join(root, 'src', 'content', 'online-course.json'), 'utf8'));
+const onlineCoursePage = read('curso-pilates-online.html');
+requireCanonical(onlineCoursePage, `https://camadepilates.com${onlineCourse.path}`, 'curso-pilates-online.html');
+requireText(onlineCoursePage, `$${onlineCourse.price} ${onlineCourse.currency}`, 'curso-pilates-online.html');
+requireText(onlineCoursePage, onlineCourse.checkoutUrl, 'curso-pilates-online.html');
+requireText(onlineCoursePage, '"@type":"Course"', 'curso-pilates-online.html');
+
 const monterreyDirectory = read('estudios-de-pilates/monterrey.html');
 requireText(
   monterreyDirectory,

@@ -78,6 +78,11 @@ const sitemapData: SitemapSection[] = [
     icon: GraduationCap,
     links: [
       {
+        title: 'Curso de Pilates en Línea',
+        path: '/curso-pilates-online',
+        description: 'Seis lecciones cortas en video para empezar, con acceso de por vida.',
+      },
+      {
         title: 'Certificación Pilates Reformer México',
         path: '/certificacion-pilates',
         description: 'Programa oficial de 28h básica o 48h completa con máquina individual garantizada.',

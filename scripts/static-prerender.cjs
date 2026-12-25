@@ -1561,6 +1561,7 @@ async function main() {
   const prices = reformerPrices(prods);
   const studioData = readStudios();
   const routeMeta = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'content', 'route-meta.json'), 'utf8'));
+  const onlineCourse = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'content', 'online-course.json'), 'utf8'));
   // Same switch the app reads: while we don't run our own course, certification pages are a directory.
   const { offerOwnCourses } = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'content', 'certification', 'courseOffer.json'), 'utf8'));
   
@@ -2692,7 +2693,55 @@ async function main() {
       <p class="text-lg text-gray-600 max-w-2xl">${htmlEscape(meta.description)}</p>
     </section>`;
 
-    if (route === '/services') {
+    let schemaHtml = '';
+
+    if (route === onlineCourse.path) {
+      const price = `$${onlineCourse.price.toLocaleString('es-MX')} ${onlineCourse.currency}`;
+      const totalMinutes = Math.ceil(onlineCourse.lessons.reduce((sum, lesson) => sum + lesson.seconds, 0) / 60);
+      head.ogImage = onlineCourse.image;
+      body = `
+      <section class="container mx-auto px-4 py-12">
+        <h1 class="text-3xl font-bold text-gray-900 mb-4">Curso de Pilates en línea para empezar con buenas bases</h1>
+        <p class="text-lg text-gray-600 max-w-2xl mb-6">${htmlEscape(onlineCourse.summary)}</p>
+        <p class="mb-6"><strong>${price}</strong>. Un solo pago, acceso de por vida.</p>
+        <p class="mb-10"><a href="${htmlEscape(onlineCourse.checkoutUrl)}" class="px-5 py-2.5 rounded-lg border border-gray-300 font-semibold">Comprar el curso</a></p>
+        <h2 class="text-2xl font-bold text-gray-900 mb-4">Las seis lecciones</h2>
+        <ol class="mb-10">
+          ${onlineCourse.lessons.map((lesson) => `<li class="mb-4"><h3 class="font-semibold">${htmlEscape(lesson.title)}</h3><p>${htmlEscape(lesson.summary)}</p></li>`).join('\n')}
+        </ol>
+        <h2 class="text-2xl font-bold text-gray-900 mb-4">Antes de comprar</h2>
+        ${onlineCourse.faq.map((item) => `<h3 class="font-semibold">${htmlEscape(item.question)}</h3><p class="mb-4">${htmlEscape(item.answer)}</p>`).join('\n')}
+        <p><a href="/certificacion-pilates" class="underline">Directorio de certificaciones de Pilates</a></p>
+      </section>`;
+      // Keep aligned with generateOnlineCourseSchema in src/lib/seo.ts.
+      schemaHtml = wrapJsonLdInGraph([
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${origin}/` },
+            { '@type': 'ListItem', position: 2, name: 'Curso de Pilates en línea' },
+          ],
+        },
+        {
+          '@type': 'Course',
+          name: onlineCourse.name,
+          description: onlineCourse.summary,
+          url: `${origin}${route}`,
+          image: onlineCourse.image,
+          inLanguage: 'es-MX',
+          provider: { '@type': 'Organization', name: 'Edelweiss Pilates', sameAs: origin },
+          offers: {
+            '@type': 'Offer',
+            category: 'Paid',
+            price: onlineCourse.price,
+            priceCurrency: onlineCourse.currency,
+            availability: 'https://schema.org/InStock',
+            url: `${origin}${route}`,
+          },
+          hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: `PT${totalMinutes}M` },
+        },
+      ], `${origin}${route}`);
+    } else if (route === '/services') {
       body = `
       <section class="container mx-auto px-4 py-12">
         <h1 class="text-3xl font-bold text-gray-900 mb-4">${htmlEscape(meta.title)}</h1>
@@ -2748,7 +2797,7 @@ async function main() {
         </div>
       </section>`;
     }
-    writeFileForRoute(route, baseHtml(template, head, body));
+    writeFileForRoute(route, baseHtml(template, head, body).replace('</head>', () => `${schemaHtml}\n</head>`));
   }
 
   console.log('Static prerender complete.');

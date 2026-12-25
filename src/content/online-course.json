@@ -1,0 +1,40 @@
+{
+  "path": "/curso-pilates-online",
+  "name": "Pilates Completo · Empieza aquí",
+  "summary": "Seis lecciones cortas en video para entender Pilates antes de tu primera serie: qué es, cómo cuidarte y cómo avanzar a tu ritmo.",
+  "price": 400,
+  "currency": "MXN",
+  "checkoutUrl": "https://whop.com/checkout/plan_YzaZpRKnkEZ63",
+  "image": "https://assets-2-prod.whop.com/public/uploads/2026-12-25/f80e2428-37e3-45d5-a9c2-d1c30864a41d/image.jpg",
+  "imageAlt": "Animación de línea de una figura en equilibrio sobre la cadera, con la columna marcada con puntos",
+  "lessons": [
+    { "title": "Qué es Pilates", "seconds": 46, "summary": "De dónde viene el método y en qué se distingue el tapete del reformer." },
+    { "title": "Los seis principios", "seconds": 55, "summary": "Centro, concentración, control, precisión, respiración y fluidez, cada uno con un movimiento." },
+    { "title": "Primero, no hacer daño", "seconds": 46, "summary": "Cuándo consultar a tu médico, qué esfuerzo es normal y qué señales piden parar." },
+    { "title": "Modificar en vez de abandonar", "seconds": 42, "summary": "Tres maneras de adaptar el estiramiento de una pierna cuando todavía no te sale." },
+    { "title": "Niveles y progresión", "seconds": 47, "summary": "Qué se trabaja en cada nivel y cómo saber que ya puedes pasar al siguiente." },
+    { "title": "Con qué frecuencia practicar", "seconds": 40, "summary": "Cuántos días por semana, cuánto tiempo por sesión y qué hacer si solo tienes cinco minutos." }
+  ],
+  "faq": [
+    {
+      "question": "¿Cuánto dura el curso?",
+      "answer": "Son seis videos de menos de un minuto cada uno, menos de cinco minutos en total. Cada lección trae además un resumen por escrito para repasar."
+    },
+    {
+      "question": "¿Qué significa acceso de por vida?",
+      "answer": "Haces un solo pago y puedes volver a las lecciones cuando quieras. No es una suscripción y no hay cargos mensuales."
+    },
+    {
+      "question": "¿Necesito un reformer?",
+      "answer": "No. Este curso explica las bases del método y no requiere equipo."
+    },
+    {
+      "question": "¿Me certifica como instructora?",
+      "answer": "No. Es un curso introductorio para quien empieza a practicar. Si quieres dar clases, consulta nuestro directorio de certificaciones."
+    },
+    {
+      "question": "¿Dónde veo las lecciones?",
+      "answer": "En Whop, la plataforma donde se hace el pago. Al comprar entras con tu correo y las ves desde el celular o la computadora."
+    }
+  ]
+}

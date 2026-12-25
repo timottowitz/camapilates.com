@@ -52,6 +52,7 @@ const EdelweissNav: React.FC<EdelweissNavProps> = ({ darkBackground = false }) =
     { to: '/estudios-de-pilates', label: 'Estudios' },
     { to: '/instructores-pilates', label: 'Instructores' },
     { to: '/certificacion-pilates', label: 'Certificación' },
+    { to: '/curso-pilates-online', label: 'Curso online' },
     { to: '/app', label: 'Campus' },
     { to: '/shop', label: 'Tienda', children: collectionLinks },
     { to: '/blog', label: 'Blog' },
@@ -141,7 +142,7 @@ const EdelweissNav: React.FC<EdelweissNavProps> = ({ darkBackground = false }) =
                     <div key={link.to} className="relative group">
                       <Link
                         to={link.to}
-                        className="relative block px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.15em] transition-colors duration-200 hover:opacity-70"
+                        className="relative block whitespace-nowrap px-2 py-2 text-[11px] font-semibold uppercase tracking-[0.08em] xl:px-4 xl:tracking-[0.15em] transition-colors duration-200 hover:opacity-70"
                         style={active ? { color: accentColor } : undefined}
                         aria-haspopup={link.children ? 'menu' : undefined}
                       >
@@ -154,7 +155,7 @@ const EdelweissNav: React.FC<EdelweissNavProps> = ({ darkBackground = false }) =
                               animate={{ opacity: 1, scaleX: 1 }}
                               exit={{ opacity: 0, scaleX: 0 }}
                               transition={{ type: 'spring', stiffness: 500, damping: 35 }}
-                              className="absolute bottom-0 left-4 right-4 h-[2px] rounded-full"
+                              className="absolute bottom-0 left-2 right-2 h-[2px] xl:left-4 xl:right-4 rounded-full"
                               style={{ backgroundColor: accentColor }}
                             />
                           )}

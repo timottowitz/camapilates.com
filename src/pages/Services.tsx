@@ -77,7 +77,7 @@ const Services = () => {
                 }
               : {
                   title: "Capacitación",
-                  desc: "Por ahora no impartimos cursos propios. Reunimos en un directorio las academias que forman instructoras en México.",
+                  desc: "Por ahora no impartimos certificaciones propias. Reunimos en un directorio las academias que forman instructoras en México.",
                   link: "/certificacion-pilates",
                   linkText: "Ver Directorio"
                 }

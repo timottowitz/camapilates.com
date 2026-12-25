@@ -87,6 +87,7 @@ const CertificacionPilates = lazyWithRetry(() =>
 const CertificacionPilatesCity = lazyWithRetry(() => import('./pages/CertificacionPilatesCity'));
 const CertificacionWebinar = lazyWithRetry(() => import('./pages/CertificacionWebinar'));
 const WebappExperience = lazyWithRetry(() => import('./pages/WebappExperience'));
+const CursoOnline = lazyWithRetry(() => import('./pages/CursoOnline'));
 const LegalTerms = lazyWithRetry(() => import('./pages/LegalTerms'));
 const LegalPrivacy = lazyWithRetry(() => import('./pages/LegalPrivacy'));
 const Support = lazyWithRetry(() => import('./pages/Support'));
@@ -167,6 +168,7 @@ const App = () => (
               <Route path="/certificacion-pilates" element={<Suspense fallback={<PageLoader />}><CertificacionPilates /></Suspense>} />
               <Route path="/certificacion-pilates/webinar" element={courseOffer.offerOwnCourses ? <Suspense fallback={<PageLoader />}><CertificacionWebinar /></Suspense> : <Navigate to="/certificacion-pilates" replace />} />
               <Route path="/webinar" element={courseOffer.offerOwnCourses ? <Suspense fallback={<PageLoader />}><CertificacionWebinar /></Suspense> : <Navigate to="/certificacion-pilates" replace />} />
+              <Route path="/curso-pilates-online" element={<Suspense fallback={<PageLoader />}><CursoOnline /></Suspense>} />
               <Route path="/app" element={<Suspense fallback={<PageLoader />}><WebappExperience /></Suspense>} />
               <Route path="/campus" element={<Suspense fallback={<PageLoader />}><WebappExperience /></Suspense>} />
               <Route path="/comunidad" element={<Suspense fallback={<PageLoader />}><WebappExperience /></Suspense>} />
