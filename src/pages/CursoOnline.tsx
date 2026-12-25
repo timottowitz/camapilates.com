@@ -59,7 +59,12 @@ const CursoOnline: React.FC = () => {
               <span translate="no" className="notranslate block font-serif text-4xl text-[#F1E9DC]">{price}</span>
               <span className="mt-1 block text-[#F1E9DC]/75">Un solo pago, acceso de por vida</span>
             </p>
-            <BuyButton placement="hero" />
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+              <BuyButton placement="hero" />
+              <a href="#vista-previa" className="inline-flex min-h-[44px] items-center font-medium text-[#F1E9DC] underline underline-offset-4 hover:text-[#F6A88C]">
+                Ver {course.previews.length} lecciones gratis
+              </a>
+            </div>
             <p className="mt-4 text-sm text-[#F1E9DC]/70">Pagas y ves las lecciones en Whop.</p>
           </div>
           <img
@@ -69,6 +74,39 @@ const CursoOnline: React.FC = () => {
             height={840}
             className="w-full rounded-lg border border-[#F1E9DC]/15"
           />
+        </div>
+      </section>
+
+      <section id="vista-previa" className="scroll-mt-24 bg-[#EAE8E4]">
+        <div className="mx-auto max-w-[1400px] px-6 py-20 md:px-12 md:py-24">
+          <h2 className="mb-3 font-serif text-3xl text-[#2A2624] md:text-5xl">Mira antes de comprar</h2>
+          <p className="mb-10 max-w-2xl text-lg text-[#5D5550]">
+            Tres lecciones completas del curso, gratis y sin registro. Así se ven y así suenan las demás.
+          </p>
+          <ul className="m-0 grid list-none gap-10 p-0 lg:grid-cols-3 lg:gap-8">
+            {course.previews.map((preview) => (
+              <li key={preview.title}>
+                <video
+                  controls
+                  playsInline
+                  preload="none"
+                  poster={preview.poster}
+                  src={preview.video}
+                  aria-label={`Lección de muestra: ${preview.title}`}
+                  onPlay={(event) => {
+                    for (const other of document.querySelectorAll('video')) if (other !== event.currentTarget) other.pause();
+                    track('course_preview_play', { lesson: preview.title });
+                  }}
+                  className="aspect-video w-full rounded-lg bg-[#25302D]"
+                />
+                <p className="mb-0 mt-4 text-sm text-[#A8482A]">
+                  {preview.chapter} · {lessonLength(preview.seconds)}
+                </p>
+                <h3 className="m-0 mt-1 font-serif text-2xl text-[#2A2624]">{preview.title}</h3>
+                <p className="mb-0 mt-2 text-[#5D5550]">{preview.summary}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

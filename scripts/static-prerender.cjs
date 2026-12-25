@@ -2705,6 +2705,8 @@ async function main() {
         <p class="text-lg text-gray-600 max-w-2xl mb-6">${htmlEscape(onlineCourse.summary)}</p>
         <p class="mb-6"><strong>${price}</strong>. Un solo pago, acceso de por vida.</p>
         <p class="mb-10"><a href="${htmlEscape(onlineCourse.checkoutUrl)}" class="px-5 py-2.5 rounded-lg border border-gray-300 font-semibold">Comprar el curso</a></p>
+        <h2 class="text-2xl font-bold text-gray-900 mb-2">Mira antes de comprar</h2>
+        ${onlineCourse.previews.map((preview) => `<h3 class="font-semibold">${htmlEscape(preview.title)}</h3><p class="mb-2">${htmlEscape(preview.summary)}</p><video class="mb-8 w-full" controls playsinline preload="none" poster="${htmlEscape(preview.poster)}" src="${htmlEscape(preview.video)}"></video>`).join('\n')}
         ${onlineCourse.chapters.map((chapter) => `<h2 class="text-2xl font-bold text-gray-900 mb-2">${htmlEscape(chapter.title)}</h2><p class="mb-3">${htmlEscape(chapter.summary)}</p><ol class="mb-10">${chapter.lessons.map((lesson) => `<li class="mb-2"><h3 class="font-semibold">${htmlEscape(lesson.title)}</h3>${lesson.summary ? `<p>${htmlEscape(lesson.summary)}</p>` : ''}</li>`).join('')}</ol>`).join('\n')}
         <h2 class="text-2xl font-bold text-gray-900 mb-4">Antes de comprar</h2>
         ${onlineCourse.faq.map((item) => `<h3 class="font-semibold">${htmlEscape(item.question)}</h3><p class="mb-4">${htmlEscape(item.answer)}</p>`).join('\n')}

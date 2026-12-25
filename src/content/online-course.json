@@ -7,6 +7,32 @@
   "checkoutUrl": "https://whop.com/checkout/plan_YzaZpRKnkEZ63",
   "image": "https://assets-2-prod.whop.com/public/uploads/2026-12-25/f80e2428-37e3-45d5-a9c2-d1c30864a41d/image.jpg",
   "imageAlt": "Animación de línea de una figura en equilibrio sobre la cadera, con la columna marcada con puntos",
+  "previews": [
+    {
+      "title": "Los seis principios",
+      "chapter": "Empieza aquí",
+      "seconds": 55,
+      "summary": "Las seis ideas que acompañan cada ejercicio, una por una.",
+      "video": "https://convex.camadepilates.com/api/storage/e287f2b2-1f33-4179-8494-f0d9e6aac7e5",
+      "poster": "https://convex.camadepilates.com/api/storage/ebad6b54-4f75-477a-8e84-4e0c51fabcee"
+    },
+    {
+      "title": "Dedos en V",
+      "chapter": "Footwork",
+      "seconds": 34,
+      "summary": "La primera posición de pies en la barra, con la respiración y el error que conviene evitar.",
+      "video": "https://convex.camadepilates.com/api/storage/a76c461a-4737-4502-ad42-a3972d80e028",
+      "poster": "https://convex.camadepilates.com/api/storage/c4aa1270-45e2-4cec-badb-a6ecec2f49ab"
+    },
+    {
+      "title": "El cien en reformer",
+      "chapter": "Acostado con correas",
+      "seconds": 29,
+      "summary": "El ejercicio clásico con correas, cómo hacerlo más retador y cuándo recoger las piernas.",
+      "video": "https://convex.camadepilates.com/api/storage/f9cc164b-afec-4495-8924-f30f834edac6",
+      "poster": "https://convex.camadepilates.com/api/storage/e4450709-2ba7-4a0e-906a-5ff94a66ac8f"
+    }
+  ],
   "chapters": [
     {
       "title": "Empieza aquí",
