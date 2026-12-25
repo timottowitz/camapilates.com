@@ -1,7 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 import LuxuryLayout from '@/components/layout/LuxuryLayout';
 import course from '@/content/online-course.json';
 import { track } from '@/lib/analytics/track';
@@ -9,6 +9,10 @@ import { requireRouteMeta } from '@/lib/routeMeta';
 import { generateBreadcrumbSchema, generateOnlineCourseSchema, getOrigin } from '@/lib/seo';
 
 const price = `$${course.price.toLocaleString('es-MX')} ${course.currency}`;
+
+type Lesson = { title: string; seconds: number; summary?: string };
+
+const lessonCount = course.chapters.reduce((sum, chapter) => sum + chapter.lessons.length, 0);
 
 const lessonLength = (seconds: number) => `0:${String(seconds).padStart(2, '0')}`;
 
@@ -69,22 +73,35 @@ const CursoOnline: React.FC = () => {
       </section>
 
       <section className="mx-auto max-w-[1100px] px-6 py-20 md:px-12 md:py-28">
-        <h2 className="mb-3 font-serif text-3xl text-[#2A2624] md:text-5xl">Las seis lecciones</h2>
+        <h2 className="mb-3 font-serif text-3xl text-[#2A2624] md:text-5xl">Las {lessonCount} lecciones</h2>
         <p className="mb-10 max-w-2xl text-lg text-[#5D5550]">
-          Videos de menos de un minuto, animados y narrados en español, con un resumen por escrito.
+          {course.chapters.length} capítulos, en el orden en que conviene verlos. Abre cada uno para ver sus videos.
         </p>
-        <ol className="m-0 list-none border-t border-[#2A2624]/15 p-0">
-          {course.lessons.map((lesson, index) => (
-            <li key={lesson.title} className="grid grid-cols-[2rem_minmax(0,1fr)_auto] gap-x-4 border-b border-[#2A2624]/15 py-6 md:grid-cols-[3rem_minmax(0,1fr)_auto]">
-              <span className="font-serif text-2xl text-[#A8482A]" aria-hidden="true">{index + 1}</span>
-              <div>
-                <h3 className="m-0 font-serif text-xl text-[#2A2624] md:text-2xl">{lesson.title}</h3>
-                <p className="mb-0 mt-1 text-[#5D5550]">{lesson.summary}</p>
-              </div>
-              <span className="pt-1 text-sm tabular-nums text-[#5D5550]">{lessonLength(lesson.seconds)}</span>
-            </li>
+        <div className="border-t border-[#2A2624]/15">
+          {course.chapters.map((chapter, index) => (
+            <details key={chapter.title} open={index === 0} className="group border-b border-[#2A2624]/15">
+              <summary className="grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 py-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8482A] [&::-webkit-details-marker]:hidden">
+                <div>
+                  <h3 className="m-0 font-serif text-xl text-[#2A2624] md:text-3xl">{chapter.title}</h3>
+                  <p className="mb-0 mt-1 text-[#5D5550]">{chapter.summary}</p>
+                  <p className="mb-0 mt-1 text-sm text-[#A8482A]">{chapter.lessons.length} lecciones</p>
+                </div>
+                <ChevronDown className="h-5 w-5 text-[#2A2624] transition-transform group-open:rotate-180" aria-hidden="true" />
+              </summary>
+              <ol className="m-0 list-none p-0 pb-6">
+                {chapter.lessons.map((lesson: Lesson) => (
+                  <li key={lesson.title} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 border-t border-[#2A2624]/10 py-3">
+                    <div>
+                      <h4 className="m-0 text-base font-medium text-[#2A2624]">{lesson.title}</h4>
+                      {lesson.summary && <p className="mb-0 mt-1 text-[#5D5550]">{lesson.summary}</p>}
+                    </div>
+                    <span className="text-sm tabular-nums text-[#5D5550]">{lessonLength(lesson.seconds)}</span>
+                  </li>
+                ))}
+              </ol>
+            </details>
           ))}
-        </ol>
+        </div>
       </section>
 
       <section className="bg-[#EAE8E4]">

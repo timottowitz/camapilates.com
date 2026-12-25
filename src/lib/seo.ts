@@ -186,7 +186,7 @@ export function generateBreadcrumbSchema(items: Array<{ name: string; url?: stri
 
 export function generateOnlineCourseSchema() {
   const url = `${getOrigin()}${onlineCourse.path}`;
-  const totalMinutes = Math.ceil(onlineCourse.lessons.reduce((sum, lesson) => sum + lesson.seconds, 0) / 60);
+  const totalMinutes = Math.ceil(onlineCourse.chapters.flatMap((chapter) => chapter.lessons).reduce((sum, lesson) => sum + lesson.seconds, 0) / 60);
 
   return {
     '@context': 'https://schema.org',

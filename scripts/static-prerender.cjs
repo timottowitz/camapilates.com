@@ -2697,7 +2697,7 @@ async function main() {
 
     if (route === onlineCourse.path) {
       const price = `$${onlineCourse.price.toLocaleString('es-MX')} ${onlineCourse.currency}`;
-      const totalMinutes = Math.ceil(onlineCourse.lessons.reduce((sum, lesson) => sum + lesson.seconds, 0) / 60);
+      const totalMinutes = Math.ceil(onlineCourse.chapters.flatMap((chapter) => chapter.lessons).reduce((sum, lesson) => sum + lesson.seconds, 0) / 60);
       head.ogImage = onlineCourse.image;
       body = `
       <section class="container mx-auto px-4 py-12">
@@ -2705,10 +2705,7 @@ async function main() {
         <p class="text-lg text-gray-600 max-w-2xl mb-6">${htmlEscape(onlineCourse.summary)}</p>
         <p class="mb-6"><strong>${price}</strong>. Un solo pago, acceso de por vida.</p>
         <p class="mb-10"><a href="${htmlEscape(onlineCourse.checkoutUrl)}" class="px-5 py-2.5 rounded-lg border border-gray-300 font-semibold">Comprar el curso</a></p>
-        <h2 class="text-2xl font-bold text-gray-900 mb-4">Las seis lecciones</h2>
-        <ol class="mb-10">
-          ${onlineCourse.lessons.map((lesson) => `<li class="mb-4"><h3 class="font-semibold">${htmlEscape(lesson.title)}</h3><p>${htmlEscape(lesson.summary)}</p></li>`).join('\n')}
-        </ol>
+        ${onlineCourse.chapters.map((chapter) => `<h2 class="text-2xl font-bold text-gray-900 mb-2">${htmlEscape(chapter.title)}</h2><p class="mb-3">${htmlEscape(chapter.summary)}</p><ol class="mb-10">${chapter.lessons.map((lesson) => `<li class="mb-2"><h3 class="font-semibold">${htmlEscape(lesson.title)}</h3>${lesson.summary ? `<p>${htmlEscape(lesson.summary)}</p>` : ''}</li>`).join('')}</ol>`).join('\n')}
         <h2 class="text-2xl font-bold text-gray-900 mb-4">Antes de comprar</h2>
         ${onlineCourse.faq.map((item) => `<h3 class="font-semibold">${htmlEscape(item.question)}</h3><p class="mb-4">${htmlEscape(item.answer)}</p>`).join('\n')}
         <p><a href="/certificacion-pilates" class="underline">Directorio de certificaciones de Pilates</a></p>

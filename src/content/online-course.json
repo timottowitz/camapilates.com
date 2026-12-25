@@ -1,32 +1,364 @@
 {
   "path": "/curso-pilates-online",
-  "name": "Pilates Completo · Empieza aquí",
-  "summary": "Seis lecciones cortas en video para entender Pilates antes de tu primera serie: qué es, cómo cuidarte y cómo avanzar a tu ritmo.",
+  "name": "Pilates Completo · Reformer para principiantes",
+  "summary": "73 lecciones cortas en video, animadas y narradas en español: las bases del método y el nivel principiante de reformer, ejercicio por ejercicio.",
   "price": 400,
   "currency": "MXN",
   "checkoutUrl": "https://whop.com/checkout/plan_YzaZpRKnkEZ63",
   "image": "https://assets-2-prod.whop.com/public/uploads/2026-12-25/f80e2428-37e3-45d5-a9c2-d1c30864a41d/image.jpg",
   "imageAlt": "Animación de línea de una figura en equilibrio sobre la cadera, con la columna marcada con puntos",
-  "lessons": [
-    { "title": "Qué es Pilates", "seconds": 46, "summary": "De dónde viene el método y en qué se distingue el tapete del reformer." },
-    { "title": "Los seis principios", "seconds": 55, "summary": "Centro, concentración, control, precisión, respiración y fluidez, cada uno con un movimiento." },
-    { "title": "Primero, no hacer daño", "seconds": 46, "summary": "Cuándo consultar a tu médico, qué esfuerzo es normal y qué señales piden parar." },
-    { "title": "Modificar en vez de abandonar", "seconds": 42, "summary": "Tres maneras de adaptar el estiramiento de una pierna cuando todavía no te sale." },
-    { "title": "Niveles y progresión", "seconds": 47, "summary": "Qué se trabaja en cada nivel y cómo saber que ya puedes pasar al siguiente." },
-    { "title": "Con qué frecuencia practicar", "seconds": 40, "summary": "Cuántos días por semana, cuánto tiempo por sesión y qué hacer si solo tienes cinco minutos." }
+  "chapters": [
+    {
+      "title": "Empieza aquí",
+      "summary": "Las bases del método antes de tu primera serie.",
+      "lessons": [
+        {
+          "title": "Qué es Pilates",
+          "seconds": 46,
+          "summary": "De dónde viene el método y en qué se distingue el tapete del reformer."
+        },
+        {
+          "title": "Los seis principios",
+          "seconds": 55,
+          "summary": "Centro, concentración, control, precisión, respiración y fluidez, cada uno con un movimiento."
+        },
+        {
+          "title": "Primero, no hacer daño",
+          "seconds": 46,
+          "summary": "Cuándo consultar a tu médico, qué esfuerzo es normal y qué señales piden parar."
+        },
+        {
+          "title": "Modificar en vez de abandonar",
+          "seconds": 42,
+          "summary": "Tres maneras de adaptar el estiramiento de una pierna cuando todavía no te sale."
+        },
+        {
+          "title": "Niveles y progresión",
+          "seconds": 47,
+          "summary": "Qué se trabaja en cada nivel y cómo saber que ya puedes pasar al siguiente."
+        },
+        {
+          "title": "Con qué frecuencia practicar",
+          "seconds": 40,
+          "summary": "Cuántos días por semana, cuánto tiempo por sesión y qué hacer si solo tienes cinco minutos."
+        }
+      ]
+    },
+    {
+      "title": "Conocer el reformer",
+      "summary": "Partes, muelles, ajustes y cómo subir y bajar con seguridad.",
+      "lessons": [
+        {
+          "title": "Mat, reformer y otros aparatos",
+          "seconds": 21
+        },
+        {
+          "title": "Las partes del reformer",
+          "seconds": 21
+        },
+        {
+          "title": "Los muelles y sus colores",
+          "seconds": 19
+        },
+        {
+          "title": "Menos muelle, más estabilidad",
+          "seconds": 17
+        },
+        {
+          "title": "Carro en casa y engranajes",
+          "seconds": 20
+        },
+        {
+          "title": "Altura de la barra",
+          "seconds": 17
+        },
+        {
+          "title": "El reposacabezas",
+          "seconds": 18
+        },
+        {
+          "title": "Elevadores y largo de cuerdas",
+          "seconds": 17
+        },
+        {
+          "title": "Hombreras y espacio del cuello",
+          "seconds": 17
+        },
+        {
+          "title": "Caja larga y caja corta",
+          "seconds": 17
+        },
+        {
+          "title": "Meter y sacar los pies",
+          "seconds": 24
+        },
+        {
+          "title": "Subir y bajar con seguridad",
+          "seconds": 18
+        },
+        {
+          "title": "Revisión antes de la clase",
+          "seconds": 22
+        },
+        {
+          "title": "Del mat al reformer",
+          "seconds": 14
+        }
+      ]
+    },
+    {
+      "title": "Footwork",
+      "summary": "La serie de pies en la barra, posición por posición.",
+      "lessons": [
+        {
+          "title": "Preparar el footwork",
+          "seconds": 33
+        },
+        {
+          "title": "Dedos en V",
+          "seconds": 34
+        },
+        {
+          "title": "Dedos en paralelo",
+          "seconds": 28
+        },
+        {
+          "title": "Arcos",
+          "seconds": 25
+        },
+        {
+          "title": "Talones",
+          "seconds": 26
+        },
+        {
+          "title": "Segunda posición",
+          "seconds": 27
+        },
+        {
+          "title": "Rotación interna",
+          "seconds": 32
+        },
+        {
+          "title": "Subir y bajar talones",
+          "seconds": 25
+        },
+        {
+          "title": "Correr en el reformer",
+          "seconds": 28
+        },
+        {
+          "title": "Footwork a una pierna",
+          "seconds": 24
+        },
+        {
+          "title": "Combinación de ballet",
+          "seconds": 28
+        },
+        {
+          "title": "Footwork de lado",
+          "seconds": 26
+        },
+        {
+          "title": "Puente en el reformer",
+          "seconds": 25
+        }
+      ]
+    },
+    {
+      "title": "Acostado con correas",
+      "summary": "Brazos y piernas acostada sobre el carro.",
+      "lessons": [
+        {
+          "title": "Hombros en las correas",
+          "seconds": 22
+        },
+        {
+          "title": "Dorsales: brazos abajo y arriba",
+          "seconds": 24
+        },
+        {
+          "title": "Alas de pollo",
+          "seconds": 28
+        },
+        {
+          "title": "Ángeles",
+          "seconds": 22
+        },
+        {
+          "title": "Círculos de brazos",
+          "seconds": 19
+        },
+        {
+          "title": "Tríceps acostado",
+          "seconds": 26
+        },
+        {
+          "title": "Abrazo acostado",
+          "seconds": 25
+        },
+        {
+          "title": "El cien en reformer",
+          "seconds": 29
+        },
+        {
+          "title": "Control del rango",
+          "seconds": 31
+        },
+        {
+          "title": "Rana",
+          "seconds": 22
+        },
+        {
+          "title": "Bajar y subir piernas",
+          "seconds": 26
+        },
+        {
+          "title": "Abrir y cerrar",
+          "seconds": 21
+        },
+        {
+          "title": "Rectángulos",
+          "seconds": 21
+        },
+        {
+          "title": "Círculos de piernas",
+          "seconds": 24
+        },
+        {
+          "title": "Triple estiramiento de cadera",
+          "seconds": 22
+        }
+      ]
+    },
+    {
+      "title": "Sentado y caja",
+      "summary": "Remo, caja larga y corta, masaje de estómago y rodillas.",
+      "lessons": [
+        {
+          "title": "Preparar la serie de remo",
+          "seconds": 23
+        },
+        {
+          "title": "Abrazar el árbol",
+          "seconds": 17
+        },
+        {
+          "title": "Remo de frente",
+          "seconds": 20
+        },
+        {
+          "title": "La caja larga",
+          "seconds": 19
+        },
+        {
+          "title": "Expansión de pecho",
+          "seconds": 21
+        },
+        {
+          "title": "Romboides",
+          "seconds": 18
+        },
+        {
+          "title": "La reina",
+          "seconds": 19
+        },
+        {
+          "title": "Charlie Chaplin",
+          "seconds": 21
+        },
+        {
+          "title": "Natación sobre la caja",
+          "seconds": 20
+        },
+        {
+          "title": "Roll down con correas",
+          "seconds": 24
+        },
+        {
+          "title": "Sirena",
+          "seconds": 17
+        },
+        {
+          "title": "Elefante",
+          "seconds": 23
+        },
+        {
+          "title": "Flexión de pie",
+          "seconds": 20
+        },
+        {
+          "title": "Masaje de estómago: preparación",
+          "seconds": 22
+        },
+        {
+          "title": "Masaje redondo",
+          "seconds": 22
+        },
+        {
+          "title": "Masaje plano",
+          "seconds": 18
+        },
+        {
+          "title": "Estiramiento de psoas",
+          "seconds": 21
+        },
+        {
+          "title": "Rodillas: espalda redonda",
+          "seconds": 22
+        },
+        {
+          "title": "Rodillas: espalda plana",
+          "seconds": 18
+        },
+        {
+          "title": "La caja corta, con seguridad",
+          "seconds": 18
+        },
+        {
+          "title": "Caja corta redonda",
+          "seconds": 17
+        },
+        {
+          "title": "Torsión con bastón",
+          "seconds": 21
+        },
+        {
+          "title": "Flexión lateral",
+          "seconds": 17
+        }
+      ]
+    },
+    {
+      "title": "Tu clase de principiante",
+      "summary": "Cómo pasar de un ejercicio a otro y armar una clase completa.",
+      "lessons": [
+        {
+          "title": "Transiciones",
+          "seconds": 18
+        },
+        {
+          "title": "Tu clase de 45 minutos",
+          "seconds": 22
+        }
+      ]
+    }
   ],
   "faq": [
     {
       "question": "¿Cuánto dura el curso?",
-      "answer": "Son seis videos de menos de un minuto cada uno, menos de cinco minutos en total. Cada lección trae además un resumen por escrito para repasar."
+      "answer": "Son 73 videos de menos de un minuto cada uno, unos 29 minutos en total. Están pensados para ver una lección, practicarla y volver cuando la necesites."
     },
     {
       "question": "¿Qué significa acceso de por vida?",
       "answer": "Haces un solo pago y puedes volver a las lecciones cuando quieras. No es una suscripción y no hay cargos mensuales."
     },
     {
+      "question": "¿Incluye niveles intermedio y avanzado?",
+      "answer": "No. Hoy incluye la introducción y el nivel principiante de reformer. Tampoco incluye una serie de Pilates en tapete."
+    },
+    {
       "question": "¿Necesito un reformer?",
-      "answer": "No. Este curso explica las bases del método y no requiere equipo."
+      "answer": "Para la primera parte, no: explica las bases del método. Los cinco capítulos siguientes son ejercicios en reformer y necesitas acceso a uno, en casa o en un estudio."
     },
     {
       "question": "¿Me certifica como instructora?",

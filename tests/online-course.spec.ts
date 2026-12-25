@@ -7,8 +7,12 @@ test.describe('Online course', () => {
 
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Curso de Pilates en línea');
     await expect(page.getByText(`$${course.price} ${course.currency}`).first()).toBeVisible();
-    for (const lesson of course.lessons) {
-      await expect(page.getByRole('heading', { name: lesson.title })).toBeVisible();
+    for (const chapter of course.chapters) {
+      const section = page.locator('details').filter({ has: page.getByRole('heading', { level: 3, name: chapter.title, exact: true }) });
+      if ((await section.getAttribute('open')) === null) await section.locator('summary').click();
+      for (const lesson of chapter.lessons) {
+        await expect(section.getByRole('heading', { level: 4, name: lesson.title, exact: true })).toBeVisible();
+      }
     }
     for (const link of await page.getByRole('link', { name: 'Comprar el curso' }).all()) {
       await expect(link).toHaveAttribute('href', course.checkoutUrl);

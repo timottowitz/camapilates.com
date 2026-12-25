@@ -80,7 +80,7 @@ const sitemapData: SitemapSection[] = [
       {
         title: 'Curso de Pilates en Línea',
         path: '/curso-pilates-online',
-        description: 'Seis lecciones cortas en video para empezar, con acceso de por vida.',
+        description: '73 lecciones cortas en video de reformer principiante, con acceso de por vida.',
       },
       {
         title: 'Certificación Pilates Reformer México',
