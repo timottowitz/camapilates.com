@@ -23,8 +23,8 @@ const DailyLessonPromo: React.FC<{ compact?: boolean; className?: string }> = ({
         </h2>
         <p className="mb-0 mt-3 text-base leading-relaxed text-[#C9C6BC]">
           {compact
-            ? 'Repasa ejercicios de Reformer desde el celular. Es un complemento para practicar: no es una certificación ni da constancia.'
-            : 'Aprende desde el celular. Cada día te toca un episodio corto con varios ejercicios de Reformer, explicados con dibujo animado y voz: abres, eliges, lo ves y guardas tus favoritos.'}
+            ? 'Ideas para tu próxima clase, des clase o la tomes: abre un episodio y velo en menos de 3 minutos, sin relleno. Es un complemento para practicar, no una certificación ni una constancia.'
+            : 'Inspiración para tus días de estudio. ¿Vas a dar clase o a tomarla? Abre la web app, toca un episodio y velo en menos de 3 minutos. Es una forma muy eficiente de aprender: sin relleno, cada ejercicio de Reformer va al grano, con dibujo animado y voz.'}
         </p>
         <p className="mb-0 mt-2 text-sm text-[#C9C6BC]">
           Los primeros {daily.freeDays} días son gratis. El curso completo cuesta {price}, un solo pago.

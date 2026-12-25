@@ -207,6 +207,9 @@ const Hoy: React.FC = () => {
 
         {tab === 'hoy' && (
           <>
+            <p className="mb-4 mt-0 text-sm leading-relaxed text-[#F1E9DC]/70">
+              Ideas para tu próxima clase, sin relleno. Toca un ejercicio y velo en menos de un minuto.
+            </p>
             <div className="-mx-4 mb-5 flex snap-x gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Elegir día">
               {daily.days.map((item, index) => {
                 const number = index + 1;
