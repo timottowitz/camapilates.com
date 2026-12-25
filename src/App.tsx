@@ -102,6 +102,8 @@ const MiPerfil = lazyWithRetry(() => import('./pages/instructores-pilates/MiPerf
 const EditarPerfil = lazyWithRetry(() => import('./pages/instructores-pilates/EditarPerfil'));
 const ResetPassword = lazyWithRetry(() => import('./pages/instructores-pilates/ResetPassword'));
 
+const Hoy = lazyWithRetry(() => import('./pages/Hoy'));
+
 import GAListener from "@/components/analytics/GAListener";
 import FloatingCart21 from "@/components/commerce21/FloatingCart21";
 import FloatingWhatsApp from "@/components/ui/FloatingWhatsApp";
@@ -126,7 +128,7 @@ const PageLoader = () => (
 // The order flow is one focused task with its own help link, so the floating promos stay out of it.
 const FloatingExtras = () => {
   const { pathname } = useLocation();
-  if (pathname.startsWith('/pedido/')) return null;
+  if (pathname.startsWith('/pedido/') || pathname === '/hoy') return null;
   return (
     <>
       <FloatingCart21 />
@@ -170,6 +172,7 @@ const App = () => (
               <Route path="/webinar" element={courseOffer.offerOwnCourses ? <Suspense fallback={<PageLoader />}><CertificacionWebinar /></Suspense> : <Navigate to="/certificacion-pilates" replace />} />
               <Route path="/curso-pilates-online" element={<Suspense fallback={<PageLoader />}><CursoOnline /></Suspense>} />
               <Route path="/app" element={<Suspense fallback={<PageLoader />}><WebappExperience /></Suspense>} />
+              <Route path="/hoy" element={<Suspense fallback={<PageLoader />}><Hoy /></Suspense>} />
               <Route path="/campus" element={<Suspense fallback={<PageLoader />}><WebappExperience /></Suspense>} />
               <Route path="/comunidad" element={<Suspense fallback={<PageLoader />}><WebappExperience /></Suspense>} />
               <Route path="/certificacion-pilates/:city" element={<Suspense fallback={<PageLoader />}><CertificacionPilatesCity /></Suspense>} />

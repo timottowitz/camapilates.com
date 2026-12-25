@@ -1,0 +1,109 @@
+{
+  "path": "/hoy",
+  "freeDays": 3,
+  "days": [
+    {
+      "title": "Tu primera clase",
+      "lessons": [
+        "footwork/dedos-en-v",
+        "correas/cien",
+        "correas/rana",
+        "sentado/elefante",
+        "sentado/sirena"
+      ]
+    },
+    {
+      "title": "Piernas y control",
+      "lessons": [
+        "footwork/dedos-en-paralelo",
+        "footwork/correr",
+        "correas/rango",
+        "correas/circulos-de-piernas",
+        "sentado/preparar-masaje",
+        "sentado/masaje-redondo"
+      ]
+    },
+    {
+      "title": "Espalda y cadera",
+      "lessons": [
+        "footwork/puente",
+        "correas/circulos-de-brazos",
+        "sentado/natacion",
+        "sentado/abrazar-arbol",
+        "sentado/psoas"
+      ]
+    },
+    {
+      "title": "Talones y remo",
+      "lessons": [
+        "footwork/preparar",
+        "footwork/talones",
+        "correas/dorsales",
+        "correas/triceps",
+        "sentado/preparar-remo",
+        "sentado/remo-frente"
+      ]
+    },
+    {
+      "title": "La caja larga",
+      "lessons": [
+        "footwork/arcos",
+        "correas/angeles",
+        "correas/abrazo",
+        "sentado/caja-larga",
+        "sentado/expansion-pecho",
+        "sentado/romboides"
+      ]
+    },
+    {
+      "title": "Cadera abierta",
+      "lessons": [
+        "footwork/segunda",
+        "correas/bajar-subir",
+        "correas/abrir-cerrar",
+        "sentado/la-reina",
+        "sentado/charlie-chaplin"
+      ]
+    },
+    {
+      "title": "Columna en movimiento",
+      "lessons": [
+        "footwork/rotacion-interna",
+        "correas/rectangulos",
+        "correas/triple-cadera",
+        "sentado/roll-down",
+        "sentado/flexion-de-pie"
+      ]
+    },
+    {
+      "title": "Hombros ligeros",
+      "lessons": [
+        "footwork/talones-suben-bajan",
+        "correas/hombros",
+        "correas/alas-de-pollo",
+        "sentado/masaje-plano",
+        "clase/transiciones"
+      ]
+    },
+    {
+      "title": "Equilibrio",
+      "lessons": [
+        "footwork/una-pierna",
+        "sentado/rodillas-redonda",
+        "sentado/rodillas-plana",
+        "clase/clase-de-principiantes"
+      ]
+    },
+    {
+      "title": "Cintura y costado",
+      "lessons": [
+        "footwork/de-lado",
+        "footwork/ballet",
+        "sentado/caja-corta",
+        "sentado/caja-corta-redonda",
+        "sentado/torsion-baston",
+        "sentado/flexion-lateral"
+      ]
+    }
+  ]
+}

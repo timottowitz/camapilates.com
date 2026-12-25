@@ -115,11 +115,14 @@ export const confirmCode = mutation({
   },
 });
 
+// The address a signed-in browser belongs to, or null once the session is unknown or expired.
+export async function sessionEmail(ctx: QueryCtx, session: string): Promise<string | null> {
+  const sessionHash = await sha256(session);
+  const row = await ctx.db.query('memberCodes').withIndex('by_session', (q) => q.eq('sessionHash', sessionHash)).first();
+  return row && (row.sessionExpiresAt ?? 0) > Date.now() ? row.email : null;
+}
+
 export const hasSession = internalQuery({
   args: { session: v.string() },
-  handler: async (ctx, { session }) => {
-    const sessionHash = await sha256(session);
-    const row = await ctx.db.query('memberCodes').withIndex('by_session', (q) => q.eq('sessionHash', sessionHash)).first();
-    return Boolean(row && (row.sessionExpiresAt ?? 0) > Date.now());
-  },
+  handler: async (ctx, { session }) => Boolean(await sessionEmail(ctx, session)),
 });

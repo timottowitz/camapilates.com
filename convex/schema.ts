@@ -539,6 +539,13 @@ export default defineSchema({
     .index('by_submitted', ['submittedAt']),
 
   // Whop Payments & Enrollments
+  // Daily session videos. Served only through course.videos, which decides who gets the file.
+  courseVideos: defineTable({
+    lessonId: v.string(),
+    videoId: v.id('_storage'),
+    posterId: v.id('_storage'),
+  }).index('by_lesson', ['lessonId']),
+
   whopPayments: defineTable({
     email: v.string(),
     fullName: v.optional(v.string()),

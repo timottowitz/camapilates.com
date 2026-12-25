@@ -52,6 +52,7 @@ const EdelweissNav: React.FC<EdelweissNavProps> = ({ darkBackground = false }) =
     { to: '/estudios-de-pilates', label: 'Estudios' },
     { to: '/instructores-pilates', label: 'Instructores' },
     { to: '/certificacion-pilates', label: 'Certificación' },
+    { to: '/hoy', label: 'Hoy' },
     { to: '/curso-pilates-online', label: 'Curso online' },
     { to: '/app', label: 'Campus' },
     { to: '/shop', label: 'Tienda', children: collectionLinks },

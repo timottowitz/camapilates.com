@@ -14,7 +14,8 @@
       "seconds": 55,
       "summary": "Las seis ideas que acompañan cada ejercicio, una por una.",
       "video": "https://convex.camadepilates.com/api/storage/e287f2b2-1f33-4179-8494-f0d9e6aac7e5",
-      "poster": "https://convex.camadepilates.com/api/storage/ebad6b54-4f75-477a-8e84-4e0c51fabcee"
+      "poster": "https://convex.camadepilates.com/api/storage/ebad6b54-4f75-477a-8e84-4e0c51fabcee",
+      "id": "empieza-aqui/seis-principios"
     },
     {
       "title": "Dedos en V",
@@ -22,7 +23,8 @@
       "seconds": 34,
       "summary": "La primera posición de pies en la barra, con la respiración y el error que conviene evitar.",
       "video": "https://convex.camadepilates.com/api/storage/a76c461a-4737-4502-ad42-a3972d80e028",
-      "poster": "https://convex.camadepilates.com/api/storage/c4aa1270-45e2-4cec-badb-a6ecec2f49ab"
+      "poster": "https://convex.camadepilates.com/api/storage/c4aa1270-45e2-4cec-badb-a6ecec2f49ab",
+      "id": "footwork/dedos-en-v"
     },
     {
       "title": "El cien en reformer",
@@ -30,7 +32,8 @@
       "seconds": 29,
       "summary": "El ejercicio clásico con correas, cómo hacerlo más retador y cuándo recoger las piernas.",
       "video": "https://convex.camadepilates.com/api/storage/f9cc164b-afec-4495-8924-f30f834edac6",
-      "poster": "https://convex.camadepilates.com/api/storage/e4450709-2ba7-4a0e-906a-5ff94a66ac8f"
+      "poster": "https://convex.camadepilates.com/api/storage/e4450709-2ba7-4a0e-906a-5ff94a66ac8f",
+      "id": "correas/cien"
     }
   ],
   "chapters": [
@@ -41,32 +44,38 @@
         {
           "title": "Qué es Pilates",
           "seconds": 46,
-          "summary": "De dónde viene el método y en qué se distingue el tapete del reformer."
+          "summary": "De dónde viene el método y en qué se distingue el tapete del reformer.",
+          "id": "empieza-aqui/que-es-pilates"
         },
         {
           "title": "Los seis principios",
           "seconds": 55,
-          "summary": "Centro, concentración, control, precisión, respiración y fluidez, cada uno con un movimiento."
+          "summary": "Centro, concentración, control, precisión, respiración y fluidez, cada uno con un movimiento.",
+          "id": "empieza-aqui/seis-principios"
         },
         {
           "title": "Primero, no hacer daño",
           "seconds": 46,
-          "summary": "Cuándo consultar a tu médico, qué esfuerzo es normal y qué señales piden parar."
+          "summary": "Cuándo consultar a tu médico, qué esfuerzo es normal y qué señales piden parar.",
+          "id": "empieza-aqui/no-hacer-dano"
         },
         {
           "title": "Modificar en vez de abandonar",
           "seconds": 42,
-          "summary": "Tres maneras de adaptar el estiramiento de una pierna cuando todavía no te sale."
+          "summary": "Tres maneras de adaptar el estiramiento de una pierna cuando todavía no te sale.",
+          "id": "empieza-aqui/modificar"
         },
         {
           "title": "Niveles y progresión",
           "seconds": 47,
-          "summary": "Qué se trabaja en cada nivel y cómo saber que ya puedes pasar al siguiente."
+          "summary": "Qué se trabaja en cada nivel y cómo saber que ya puedes pasar al siguiente.",
+          "id": "empieza-aqui/niveles"
         },
         {
           "title": "Con qué frecuencia practicar",
           "seconds": 40,
-          "summary": "Cuántos días por semana, cuánto tiempo por sesión y qué hacer si solo tienes cinco minutos."
+          "summary": "Cuántos días por semana, cuánto tiempo por sesión y qué hacer si solo tienes cinco minutos.",
+          "id": "empieza-aqui/frecuencia"
         }
       ]
     },
@@ -76,59 +85,87 @@
       "lessons": [
         {
           "title": "Mat, reformer y otros aparatos",
-          "seconds": 21
+          "seconds": 21,
+          "id": "conocer/aparatos",
+          "summary": "Pilates empezó en el suelo, sobre una colchoneta, con tu propio peso."
         },
         {
           "title": "Las partes del reformer",
-          "seconds": 21
+          "seconds": 21,
+          "id": "conocer/partes",
+          "summary": "El marco es la estructura que sostiene todo."
         },
         {
           "title": "Los muelles y sus colores",
-          "seconds": 19
+          "seconds": 19,
+          "id": "conocer/muelles",
+          "summary": "Cada muelle que conectas suma resistencia."
         },
         {
           "title": "Menos muelle, más estabilidad",
-          "seconds": 17
+          "seconds": 17,
+          "id": "conocer/menos-muelle",
+          "summary": "Quitar muelle no siempre hace el ejercicio más fácil."
         },
         {
           "title": "Carro en casa y engranajes",
-          "seconds": 20
+          "seconds": 20,
+          "id": "conocer/carro-en-casa",
+          "summary": "Carro en casa es la posición donde descansa, sin que hagas fuerza."
         },
         {
           "title": "Altura de la barra",
-          "seconds": 17
+          "seconds": 17,
+          "id": "conocer/altura-de-barra",
+          "summary": "Con la barra alta, la cadera se flexiona más."
         },
         {
           "title": "El reposacabezas",
-          "seconds": 18
+          "seconds": 18,
+          "id": "conocer/reposacabezas",
+          "summary": "Arriba, el reposacabezas apoya el cuello."
         },
         {
           "title": "Elevadores y largo de cuerdas",
-          "seconds": 17
+          "seconds": 17,
+          "id": "conocer/elevadores",
+          "summary": "Los elevadores suben o bajan las poleas."
         },
         {
           "title": "Hombreras y espacio del cuello",
-          "seconds": 17
+          "seconds": 17,
+          "id": "conocer/hombreras",
+          "summary": "Los hombros se apoyan contra las hombreras."
         },
         {
           "title": "Caja larga y caja corta",
-          "seconds": 17
+          "seconds": 17,
+          "id": "conocer/las-cajas",
+          "summary": "Es la misma caja, usada en dos direcciones."
         },
         {
           "title": "Meter y sacar los pies",
-          "seconds": 24
+          "seconds": 24,
+          "id": "conocer/pies-en-correas",
+          "summary": "Para meter los pies, dobla las rodillas hacia ti."
         },
         {
           "title": "Subir y bajar con seguridad",
-          "seconds": 18
+          "seconds": 18,
+          "id": "conocer/subir-y-bajar",
+          "summary": "Para subir, apoya primero una mano y después la otra."
         },
         {
           "title": "Revisión antes de la clase",
-          "seconds": 22
+          "seconds": 22,
+          "id": "conocer/revision",
+          "summary": "Antes de la clase, revisa que los muelles no tengan huecos ni óxido."
         },
         {
           "title": "Del mat al reformer",
-          "seconds": 14
+          "seconds": 14,
+          "id": "conocer/del-mat-al-reformer",
+          "summary": "Este es el puente en el mat."
         }
       ]
     },
@@ -138,55 +175,81 @@
       "lessons": [
         {
           "title": "Preparar el footwork",
-          "seconds": 33
+          "seconds": 33,
+          "id": "footwork/preparar",
+          "summary": "Antes de empujar, acomódate. Acuéstate con la cabeza apoyada, los hombros contra las hombreras y los pies en la barra."
         },
         {
           "title": "Dedos en V",
-          "seconds": 34
+          "seconds": 34,
+          "id": "footwork/dedos-en-v",
+          "summary": "Primera posición: talones juntos, puntas separadas, y la parte delantera del pie sobre la barra."
         },
         {
           "title": "Dedos en paralelo",
-          "seconds": 28
+          "seconds": 28,
+          "id": "footwork/dedos-en-paralelo",
+          "summary": "Pies en paralelo, separados al ancho de tu cadera, sobre la parte delantera del pie."
         },
         {
           "title": "Arcos",
-          "seconds": 25
+          "seconds": 25,
+          "id": "footwork/arcos",
+          "summary": "Arcos: apoya el centro del pie en la barra y abrázala con los dedos, como un mono en una rama."
         },
         {
           "title": "Talones",
-          "seconds": 26
+          "seconds": 26,
+          "id": "footwork/talones",
+          "summary": "Ahora los talones sobre la barra, con los pies flexionados y los dedos hacia ti."
         },
         {
           "title": "Segunda posición",
-          "seconds": 27
+          "seconds": 27,
+          "id": "footwork/segunda",
+          "summary": "Segunda posición: talones en los extremos de la barra, con las piernas rotadas hacia afuera."
         },
         {
           "title": "Rotación interna",
-          "seconds": 32
+          "seconds": 32,
+          "id": "footwork/rotacion-interna",
+          "summary": "Rotación interna: arcos en la barra, pies más abiertos que la cadera, y puntas hacia adentro."
         },
         {
           "title": "Subir y bajar talones",
-          "seconds": 25
+          "seconds": 25,
+          "id": "footwork/talones-suben-bajan",
+          "summary": "Para las pantorrillas: empuja hasta estirar las piernas y quédate afuera."
         },
         {
           "title": "Correr en el reformer",
-          "seconds": 28
+          "seconds": 28,
+          "id": "footwork/correr",
+          "summary": "Correr en el reformer. Empieza con las piernas estiradas y los talones altos."
         },
         {
           "title": "Footwork a una pierna",
-          "seconds": 24
+          "seconds": 24,
+          "id": "footwork/una-pierna",
+          "summary": "Ahora una sola pierna. Baja un poco la carga."
         },
         {
           "title": "Combinación de ballet",
-          "seconds": 28
+          "seconds": 28,
+          "id": "footwork/ballet",
+          "summary": "Combinación de ballet. Es un reto: hazla cuando el ejercicio a una pierna ya te salga estable."
         },
         {
           "title": "Footwork de lado",
-          "seconds": 26
+          "seconds": 26,
+          "id": "footwork/de-lado",
+          "summary": "Footwork de lado. Lo vas a ver desde arriba."
         },
         {
           "title": "Puente en el reformer",
-          "seconds": 25
+          "seconds": 25,
+          "id": "footwork/puente",
+          "summary": "Puente en el reformer. Apoya los pies en la barra, y deja los hombros y la cabeza en el carro."
         }
       ]
     },
@@ -196,63 +259,93 @@
       "lessons": [
         {
           "title": "Hombros en las correas",
-          "seconds": 22
+          "seconds": 22,
+          "id": "correas/hombros",
+          "summary": "Antes de trabajar en las correas, piensa en tus hombros."
         },
         {
           "title": "Dorsales: brazos abajo y arriba",
-          "seconds": 24
+          "seconds": 24,
+          "id": "correas/dorsales",
+          "summary": "Acostado boca arriba, toma las asas y apunta los brazos al techo."
         },
         {
           "title": "Alas de pollo",
-          "seconds": 28
+          "seconds": 28,
+          "id": "correas/alas-de-pollo",
+          "summary": "Con las asas hasta el antebrazo, abre los codos a la altura de los hombros, en forma de W."
         },
         {
           "title": "Ángeles",
-          "seconds": 22
+          "seconds": 22,
+          "id": "correas/angeles",
+          "summary": "Empieza con los brazos en cruz, las palmas al techo y las piernas en mesa."
         },
         {
           "title": "Círculos de brazos",
-          "seconds": 19
+          "seconds": 19,
+          "id": "correas/circulos-de-brazos",
+          "summary": "Apunta los brazos al techo."
         },
         {
           "title": "Tríceps acostado",
-          "seconds": 26
+          "seconds": 26,
+          "id": "correas/triceps",
+          "summary": "Codos doblados en ángulo recto, pegados a las costillas, y las manos al techo."
         },
         {
           "title": "Abrazo acostado",
-          "seconds": 25
+          "seconds": 25,
+          "id": "correas/abrazo",
+          "summary": "Abre los brazos en cruz, con los codos redondeados."
         },
         {
           "title": "El cien en reformer",
-          "seconds": 29
+          "seconds": 29,
+          "id": "correas/cien",
+          "summary": "Sube las piernas a mesa y apunta los brazos al techo."
         },
         {
           "title": "Control del rango",
-          "seconds": 31
+          "seconds": 31,
+          "id": "correas/rango",
+          "summary": "Con los pies en las correas, el límite lo marca tu sacro: tiene que seguir pesado."
         },
         {
           "title": "Rana",
-          "seconds": 22
+          "seconds": 22,
+          "id": "correas/rana",
+          "summary": "Con los pies en las correas, junta los talones y abre las rodillas."
         },
         {
           "title": "Bajar y subir piernas",
-          "seconds": 26
+          "seconds": 26,
+          "id": "correas/bajar-subir",
+          "summary": "Piernas estiradas y paralelas, con las rodillas apenas suaves."
         },
         {
           "title": "Abrir y cerrar",
-          "seconds": 21
+          "seconds": 21,
+          "id": "correas/abrir-cerrar",
+          "summary": "Piernas estiradas y rotadas hacia afuera, en diagonal."
         },
         {
           "title": "Rectángulos",
-          "seconds": 21
+          "seconds": 21,
+          "id": "correas/rectangulos",
+          "summary": "Piernas juntas y paralelas, con la cadera flexionada."
         },
         {
           "title": "Círculos de piernas",
-          "seconds": 24
+          "seconds": 24,
+          "id": "correas/circulos-de-piernas",
+          "summary": "Talones juntos, puntas separadas y las rodillas estiradas."
         },
         {
           "title": "Triple estiramiento de cadera",
-          "seconds": 22
+          "seconds": 22,
+          "id": "correas/triple-cadera",
+          "summary": "Acostado, apoya un pie en la barra baja y mete el otro en la correa."
         }
       ]
     },
@@ -262,95 +355,141 @@
       "lessons": [
         {
           "title": "Preparar la serie de remo",
-          "seconds": 23
+          "seconds": 23,
+          "id": "sentado/preparar-remo",
+          "summary": "Para el remo, siéntate alta sobre los isquiones, con las piernas cruzadas."
         },
         {
           "title": "Abrazar el árbol",
-          "seconds": 17
+          "seconds": 17,
+          "id": "sentado/abrazar-arbol",
+          "summary": "Abre los brazos redondos, como si rodearas un árbol."
         },
         {
           "title": "Remo de frente",
-          "seconds": 20
+          "seconds": 20,
+          "id": "sentado/remo-frente",
+          "summary": "Empieza con las manos cerca de las rodillas."
         },
         {
           "title": "La caja larga",
-          "seconds": 19
+          "seconds": 19,
+          "id": "sentado/caja-larga",
+          "summary": "La caja larga se coloca sobre el carro y te da altura."
         },
         {
           "title": "Expansión de pecho",
-          "seconds": 21
+          "seconds": 21,
+          "id": "sentado/expansion-pecho",
+          "summary": "Siéntate en la caja con los brazos rectos al frente, sosteniendo las correas."
         },
         {
           "title": "Romboides",
-          "seconds": 18
+          "seconds": 18,
+          "id": "sentado/romboides",
+          "summary": "Cruza las cuerdas y abre los codos, formando un rombo."
         },
         {
           "title": "La reina",
-          "seconds": 19
+          "seconds": 19,
+          "id": "sentado/la-reina",
+          "summary": "Siéntate a horcajadas en la caja, mirando hacia las poleas."
         },
         {
           "title": "Charlie Chaplin",
-          "seconds": 21
+          "seconds": 21,
+          "id": "sentado/charlie-chaplin",
+          "summary": "Boca abajo en la caja, con la cadera en el borde y las piernas largas."
         },
         {
           "title": "Natación sobre la caja",
-          "seconds": 20
+          "seconds": 20,
+          "id": "sentado/natacion",
+          "summary": "Boca abajo, estira los brazos al frente y levanta un poco el pecho."
         },
         {
           "title": "Roll down con correas",
-          "seconds": 24
+          "seconds": 24,
+          "id": "sentado/roll-down",
+          "summary": "Siéntate mirando hacia atrás, con los pies en la cabecera y las asas en las manos."
         },
         {
           "title": "Sirena",
-          "seconds": 17
+          "seconds": 17,
+          "id": "sentado/sirena",
+          "summary": "Siéntate de lado en el carro, con una mano en la barra."
         },
         {
           "title": "Elefante",
-          "seconds": 23
+          "seconds": 23,
+          "id": "sentado/elefante",
+          "summary": "Pon los pies planos, con los talones contra las hombreras y las manos en la barra."
         },
         {
           "title": "Flexión de pie",
-          "seconds": 20
+          "seconds": 20,
+          "id": "sentado/flexion-de-pie",
+          "summary": "De pie sobre el carro, deja caer el tronco hacia delante."
         },
         {
           "title": "Masaje de estómago: preparación",
-          "seconds": 22
+          "seconds": 22,
+          "id": "sentado/preparar-masaje",
+          "summary": "Para el masaje de estómago, siéntate en la orilla del carro, cerca de la barra."
         },
         {
           "title": "Masaje redondo",
-          "seconds": 22
+          "seconds": 22,
+          "id": "sentado/masaje-redondo",
+          "summary": "Redondea la espalda y apoya las manos en el frente del carro."
         },
         {
           "title": "Masaje plano",
-          "seconds": 18
+          "seconds": 18,
+          "id": "sentado/masaje-plano",
+          "summary": "Lleva las manos atrás, a las hombreras, con los codos flexionados."
         },
         {
           "title": "Estiramiento de psoas",
-          "seconds": 21
+          "seconds": 21,
+          "id": "sentado/psoas",
+          "summary": "Pon el pie delantero en el piso, las manos en la barra y la otra rodilla sobre el carro."
         },
         {
           "title": "Rodillas: espalda redonda",
-          "seconds": 22
+          "seconds": 22,
+          "id": "sentado/rodillas-redonda",
+          "summary": "De rodillas, con las manos en la barra, redondea toda la espalda."
         },
         {
           "title": "Rodillas: espalda plana",
-          "seconds": 18
+          "seconds": 18,
+          "id": "sentado/rodillas-plana",
+          "summary": "Ahora con la espalda neutra y los isquiones hacia atrás."
         },
         {
           "title": "La caja corta, con seguridad",
-          "seconds": 18
+          "seconds": 18,
+          "id": "sentado/caja-corta",
+          "summary": "La caja corta va atravesada, y los pies van bajo la cincha."
         },
         {
           "title": "Caja corta redonda",
-          "seconds": 17
+          "seconds": 17,
+          "id": "sentado/caja-corta-redonda",
+          "summary": "Cruza los brazos sobre las costillas."
         },
         {
           "title": "Torsión con bastón",
-          "seconds": 21
+          "seconds": 21,
+          "id": "sentado/torsion-baston",
+          "summary": "Coloca el bastón detrás de la nuca, con los antebrazos apoyados."
         },
         {
           "title": "Flexión lateral",
-          "seconds": 17
+          "seconds": 17,
+          "id": "sentado/flexion-lateral",
+          "summary": "Sube el bastón por encima de la cabeza, con las manos separadas."
         }
       ]
     },
@@ -360,11 +499,15 @@
       "lessons": [
         {
           "title": "Transiciones",
-          "seconds": 18
+          "seconds": 18,
+          "id": "clase/transiciones",
+          "summary": "Para una clase fluida, agrupa los ejercicios por posición."
         },
         {
           "title": "Tu clase de 45 minutos",
-          "seconds": 22
+          "seconds": 22,
+          "id": "clase/clase-de-principiantes",
+          "summary": "Una clase de cuarenta y cinco minutos empieza acostada, con el footwork."
         }
       ]
     }
@@ -392,7 +535,7 @@
     },
     {
       "question": "¿Dónde veo las lecciones?",
-      "answer": "En Whop, la plataforma donde se hace el pago. Al comprar entras con tu correo y las ves desde el celular o la computadora."
+      "answer": "En Whop, la plataforma donde se hace el pago, o en camadepilates.com/hoy, donde entras con un código que llega al mismo correo con el que compraste."
     }
   ]
 }

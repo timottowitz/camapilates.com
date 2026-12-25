@@ -1,0 +1,22 @@
+{
+  "name": "Una sesión al día",
+  "short_name": "Sesión diaria",
+  "start_url": "/hoy",
+  "scope": "/hoy",
+  "display": "standalone",
+  "background_color": "#1F2A27",
+  "theme_color": "#1F2A27",
+  "lang": "es-MX",
+  "icons": [
+    {
+      "src": "/brand/hoy-icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/brand/hoy-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

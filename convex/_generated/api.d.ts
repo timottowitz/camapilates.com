@@ -22,6 +22,7 @@ import type * as cache from "../cache.js";
 import type * as certificationPreRegistrations from "../certificationPreRegistrations.js";
 import type * as cities from "../cities.js";
 import type * as contextualGeneration from "../contextualGeneration.js";
+import type * as course from "../course.js";
 import type * as crons from "../crons.js";
 import type * as googlePlaces from "../googlePlaces.js";
 import type * as http from "../http.js";
@@ -81,6 +82,7 @@ declare const fullApi: ApiFromModules<{
   certificationPreRegistrations: typeof certificationPreRegistrations;
   cities: typeof cities;
   contextualGeneration: typeof contextualGeneration;
+  course: typeof course;
   crons: typeof crons;
   googlePlaces: typeof googlePlaces;
   http: typeof http;

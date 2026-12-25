@@ -51,6 +51,7 @@ const LuxuryLayout = ({ children, className = "", noPadding = false, headerTheme
                         <div>
                             <h4 className="text-xs uppercase tracking-[0.2em] mb-5 text-white/50 font-semibold">Certificaciones</h4>
                             <ul className="space-y-3 text-sm text-white/80">
+                                <li><Link to="/hoy" className="hover:text-white transition-colors">Una sesión al día</Link></li>
                                 <li><Link to="/curso-pilates-online" className="hover:text-white transition-colors">Curso de Pilates en Línea</Link></li>
                                 <li><Link to="/certificacion-pilates" className="hover:text-white transition-colors">Directorio de Certificaciones</Link></li>
                                 <li><Link to="/certificacion-pilates/monterrey" className="hover:text-white transition-colors">Certificación en Monterrey</Link></li>
