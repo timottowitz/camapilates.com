@@ -1,4 +1,4 @@
-import { test, expect } from './test';
+import { test, expect } from '@playwright/test';
 
 // Walks the order flow up to the last step. It never submits: this suite runs against the live
 // backend, and a submitted order would land in the team's inbox.
