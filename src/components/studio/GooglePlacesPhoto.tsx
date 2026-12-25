@@ -150,11 +150,9 @@ const GooglePlacesPhotoWithConvex: React.FC<GooglePlacesPhotoProps & { placeId: 
         </TooltipProvider>
       )}
 
-      <img
-        src="/powered-by-google.png"
-        alt="Powered by Google"
-        className="absolute bottom-2 left-2 h-4"
-      />
+      <span className="absolute bottom-2 left-2 rounded bg-black/60 px-1.5 py-0.5 text-[10px] text-white">
+        Powered by Google
+      </span>
     </div>
   );
 };
@@ -183,11 +181,6 @@ const GooglePlacesPhotoFallback: React.FC<GooglePlacesPhotoProps> = ({
         alt={studioName}
         className="w-full h-full object-cover"
         loading="lazy"
-      />
-      <img
-        src="/powered-by-google.png"
-        alt="Powered by Google"
-        className="absolute bottom-2 left-2 h-4"
       />
     </div>
   );

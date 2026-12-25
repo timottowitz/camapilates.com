@@ -148,6 +148,10 @@ http.route({
   }),
 });
 
+// Blog image queries need an admin session; without one they return nothing.
+const bearer = (request: Request) =>
+  (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
+
 /**
  * Serve images with proper cache-control headers
  * This endpoint allows Cloudflare to cache images properly
@@ -206,7 +210,7 @@ http.route({
     const slug = url.searchParams.get('slug') || '';
     if (!slug) return new Response(JSON.stringify({ error: 'slug required' }), { status: 400, headers: { 'content-type': 'application/json' } });
 
-    const meta = await ctx.runQuery(api.images.getImageMeta, { slug });
+    const meta = await ctx.runQuery(api.images.getImageMeta, { slug, token: bearer(request) });
     // Map to stable keys expected by existing clients
     const body = {
       slug: meta.slug,
@@ -218,7 +222,7 @@ http.route({
       status: 200,
       headers: {
         'content-type': 'application/json',
-        'cache-control': 'public, max-age=60, s-maxage=300, stale-while-revalidate=300',
+        'cache-control': 'private, no-store',
         'access-control-allow-origin': '*',
       },
     });
@@ -232,14 +236,14 @@ http.route({
 http.route({
   path: '/api/images/list',
   method: 'GET',
-  handler: httpAction(async (ctx) => {
-    const res = await ctx.runQuery(api.images.listImages, {});
+  handler: httpAction(async (ctx, request) => {
+    const res = await ctx.runQuery(api.images.listImages, { token: bearer(request) });
     const items = (res.items || []).map((it: any) => ({ slug: it.slug, hero_url: it.heroUrl, updated_at: it.updatedAt || undefined }));
     return new Response(JSON.stringify({ items }), {
       status: 200,
       headers: {
         'content-type': 'application/json',
-        'cache-control': 'public, max-age=60, s-maxage=300, stale-while-revalidate=300',
+        'cache-control': 'private, no-store',
         'access-control-allow-origin': '*',
       },
     });

@@ -234,11 +234,6 @@ const GoogleReviewsInner: React.FC<{ googlePlaceId: string; reviewsPerPage: numb
 
       {/* Google Attribution */}
       <div className="mt-6 flex items-center justify-center gap-2 text-xs text-[#5D5550]/60">
-        <img
-          src="/powered-by-google.png"
-          alt="Powered by Google"
-          className="h-4"
-        />
         <span>Reviews from Google</span>
       </div>
     </section>
